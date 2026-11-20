@@ -4,13 +4,9 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.runningFold
-import kotlinx.coroutines.flow.stateIn
 import ua.kpi.energyforecast.pw06.data.AndroidResources
-import ua.kpi.energyforecast.pw06.domain.ResourceSample
-import ua.kpi.energyforecast.pw06.domain.appendSample
+import ua.kpi.energyforecast.pw06.data.shareResourceHistory
 
 enum class ThemeChoice(val label: String) {
     SYSTEM("Системна"), LIGHT("Світла"), DARK("Темна")
@@ -23,9 +19,7 @@ class ResourceViewModel(app: Application) : AndroidViewModel(app) {
     )
     val theme = chosen.asStateFlow()
 
-    val history = AndroidResources(app).samples()
-        .runningFold(emptyList<ResourceSample>()) { previous, sample -> previous.appendSample(sample) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(0, 0), emptyList())
+    val history = AndroidResources(app).samples().shareResourceHistory(viewModelScope)
 
     fun chooseTheme(theme: ThemeChoice) {
         chosen.value = theme

@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val collectCoverage = providers.gradleProperty("pw06Coverage").map { it.toBoolean() }.orElse(false)
+
 android {
     namespace = "ua.kpi.energyforecast.pw06"
     compileSdk { version = release(37) }
@@ -19,6 +21,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures { compose = true; buildConfig = true }
+    buildTypes {
+        debug {
+            enableUnitTestCoverage = collectCoverage.get()
+            enableAndroidTestCoverage = collectCoverage.get()
+        }
+    }
 }
 
 dependencies {

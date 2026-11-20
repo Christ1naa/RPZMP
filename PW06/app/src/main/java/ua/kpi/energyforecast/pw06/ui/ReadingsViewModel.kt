@@ -28,8 +28,8 @@ data class ReadingsState(
     val notice: String? = null
 )
 
-class ReadingsViewModel(app: Application) : AndroidViewModel(app) {
-    private val store = EnergyReadingStore(File(app.filesDir, "energy-readings-v1.json"))
+class ReadingsViewModel internal constructor(app: Application, private val store: EnergyReadingStore) : AndroidViewModel(app) {
+    constructor(app: Application) : this(app, EnergyReadingStore(File(app.filesDir, "energy-readings-v1.json")))
     private val resolver = app.contentResolver
     private val mutable = MutableStateFlow(ReadingsState())
     val state = mutable.asStateFlow()
