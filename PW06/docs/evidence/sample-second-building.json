@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "readings": [
+    { "building": "Корпус Б", "date": "2026-10-01", "kwh": 14 }
+  ]
+}
