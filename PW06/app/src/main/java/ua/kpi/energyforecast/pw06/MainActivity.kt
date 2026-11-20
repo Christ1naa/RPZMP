@@ -17,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
@@ -32,10 +33,6 @@ class MainActivity : ComponentActivity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = true
-            isAppearanceLightNavigationBars = true
-        }
         detailId = (savedInstanceState?.getInt("detail_id", -1) ?: intent.getIntExtra("alert_id", -1)).takeIf { it > 0 }
         val center = AlertCenter.get(this)
         center.restore()
@@ -55,7 +52,15 @@ class MainActivity : ComponentActivity() {
                 } as T
         })[ForecastViewModel::class.java]
         setContent {
-            MaterialTheme {
+            val resources: ResourceViewModel = viewModel()
+            val theme by resources.theme.collectAsStateWithLifecycle()
+            EnergyTheme(theme) { isDark ->
+                SideEffect {
+                    WindowCompat.getInsetsController(window, window.decorView).apply {
+                        isAppearanceLightStatusBars = !isDark
+                        isAppearanceLightNavigationBars = !isDark
+                    }
+                }
                 val model = forecast
                 val dashboard: DashboardViewModel = viewModel()
                 val state by model.state.collectAsStateWithLifecycle()
@@ -71,7 +76,7 @@ class MainActivity : ComponentActivity() {
                         Text("Прогноз споживання електроенергії", style = MaterialTheme.typography.headlineSmall)
                         Text("PW06 • Варіант 1")
                         listOf("Прогноз і графіки", "Сенсори", "Власні компоненти", "Сповіщення", "Історія та файли",
-                            "Вкладення", "PDF-звіт").forEachIndexed { index, name ->
+                            "Вкладення", "PDF-звіт", "Ресурси пристрою").forEachIndexed { index, name ->
                             OutlinedButton({ page = index }, Modifier.fillMaxWidth(), enabled = page != index) { Text(name) }
                         }
                         when (page) {
@@ -90,6 +95,7 @@ class MainActivity : ComponentActivity() {
                             4 -> ReadingsPanel(viewModel())
                             5 -> AttachmentsPanel(viewModel(), viewModel())
                             6 -> EnergyReportPanel(viewModel(), viewModel())
+                            7 -> ResourcesPanel(resources, theme)
                         }
                     }
                 }

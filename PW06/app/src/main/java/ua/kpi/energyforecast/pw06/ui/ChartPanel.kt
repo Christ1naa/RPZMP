@@ -11,8 +11,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.input.pointer.pointerInput
@@ -60,8 +60,9 @@ fun EnergyChart(points: List<ChartPoint>, mode: Int, animated: Boolean = false) 
     Text("Y: енергія, кВт·год (0…${energy(max)}). X: інтервали / категорії")
     Text(when(mode) { 0 -> "Легенда: синя лінія. Натисніть точку."; 1 -> "Легенда: зелені стовпчики. Натисніть стовпчик."; else -> "Легенда: синя лінія, зелені стовпчики. Натисніть точку або стовпчик." })
     val density = LocalDensity.current
-    val paint = remember(density) { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-        color = android.graphics.Color.BLACK
+    val palette = MaterialTheme.colorScheme
+    val paint = remember(density, palette.onSurface) { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = palette.onSurface.toArgb()
         textSize = with(density) { 11.sp.toPx() }
     } }
     // Одна координатна модель для малювання та hit testing; адаптується до ширини.
@@ -78,11 +79,11 @@ fun EnergyChart(points: List<ChartPoint>, mode: Int, animated: Boolean = false) 
         fun at(i: Int) = Offset(left + step * (i + 0.5f), bottom - (points[i].kwh / max).toFloat() * (bottom - top) * growth)
         for (i in 0..4) {
             val y = bottom - (bottom - top) * i / 4
-            drawLine(Color.LightGray, Offset(left, y), Offset(right, y), 1.dp.toPx())
+            drawLine(palette.outlineVariant, Offset(left, y), Offset(right, y), 1.dp.toPx())
             drawContext.canvas.nativeCanvas.drawText(String.format(Locale.forLanguageTag("uk-UA"), "%.1f", max * i / 4), 0f, y + paint.textSize * 0.3f, paint)
         }
-        drawLine(Color.DarkGray, Offset(left, top), Offset(left, bottom), 2.dp.toPx())
-        drawLine(Color.DarkGray, Offset(left, bottom), Offset(right, bottom), 2.dp.toPx())
+        drawLine(palette.outline, Offset(left, top), Offset(left, bottom), 2.dp.toPx())
+        drawLine(palette.outline, Offset(left, bottom), Offset(right, bottom), 2.dp.toPx())
         listOf(0, points.lastIndex / 2, points.lastIndex).distinct().forEach { i ->
             val label = points[i].label
             val width = paint.measureText(label)
@@ -91,12 +92,12 @@ fun EnergyChart(points: List<ChartPoint>, mode: Int, animated: Boolean = false) 
         }
         points.indices.forEach { i ->
             val p = at(i)
-            if (mode != 0) drawRect(Color(0xFF278C72).copy(alpha = 0.65f), Offset(p.x - step * 0.3f, p.y), Size(step * 0.6f, bottom - p.y))
+            if (mode != 0) drawRect(palette.tertiary.copy(alpha = 0.65f), Offset(p.x - step * 0.3f, p.y), Size(step * 0.6f, bottom - p.y))
             if (mode != 1) {
-                if (i > 0) drawLine(Color(0xFF235FC1), at(i - 1), p, 2.dp.toPx())
-                drawCircle(Color(0xFF235FC1), 3.dp.toPx(), p)
+                if (i > 0) drawLine(palette.primary, at(i - 1), p, 2.dp.toPx())
+                drawCircle(palette.primary, 3.dp.toPx(), p)
             }
-            if (selected == i) drawLine(Color.Black, Offset(p.x, top), Offset(p.x, bottom), 2.dp.toPx())
+            if (selected == i) drawLine(palette.onSurface, Offset(p.x, top), Offset(p.x, bottom), 2.dp.toPx())
         }
     }
     Text("X: ${points.first().label} → ${points.last().label}; поділки сітки Y: ${(0..4).joinToString { energy(max * it / 4) }}")

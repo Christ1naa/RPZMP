@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -26,7 +27,8 @@ private data class VectorDisplay(
     val hasAccel: Boolean,
     val hasGyro: Boolean,
     val alternate: Boolean,
-    val focus: Int
+    val focus: Int,
+    val dark: Boolean
 )
 
 @Composable
@@ -49,17 +51,23 @@ fun SensorVisuals(sensors: SensorPanelState, style: DashboardState, update: (Das
     val av = accel?.let { normalizedVector(it.values[0], it.values[1], 9.81f, style.scale) } ?: (0f to 0f)
     val gv = gyro?.let { normalizedVector(it.values[0], it.values[1], 2f, style.scale) } ?: (0f to 0f)
     // Усі вектори й акценти мають спільний перехід. Дуга бере модуль уже анімованого вектора.
-    val motion = updateTransition(VectorDisplay(av, gv, accel != null, gyro != null, style.alternate, focus), label = "sensor dashboard")
+    val palette = MaterialTheme.colorScheme
+    val dark = palette.surface.luminance() < 0.5f
+    val motion = updateTransition(VectorDisplay(av, gv, accel != null, gyro != null, style.alternate, focus, dark), label = "sensor dashboard")
     val ax = motion.animateFloat({ tween(150) }, label = "accelX") { it.accel.first }
     val ay = motion.animateFloat({ tween(150) }, label = "accelY") { it.accel.second }
     val gx = motion.animateFloat({ tween(150) }, label = "gyroX") { it.gyro.first }
     val gy = motion.animateFloat({ tween(150) }, label = "gyroY") { it.gyro.second }
     val firstColor = motion.animateColor({ tween(150) }, label = "accel color") {
-        val color = if (it.alternate) Color(0xFF793F99) else Color(0xFF235FC1)
+        val color = if (it.alternate) {
+            if (it.dark) Color(0xFFE4ACFF) else Color(0xFF793F99)
+        } else if (it.dark) Color(0xFFA9C7FF) else Color(0xFF235FC1)
         color.copy(alpha = if (!it.hasAccel) 0f else if (it.focus == 2) 0.32f else 1f)
     }
     val secondColor = motion.animateColor({ tween(150) }, label = "gyro color") {
-        val color = if (it.alternate) Color(0xFF257243) else Color(0xFFB34A18)
+        val color = if (it.alternate) {
+            if (it.dark) Color(0xFF7CD8B6) else Color(0xFF257243)
+        } else if (it.dark) Color(0xFFFFB284) else Color(0xFFB34A18)
         color.copy(alpha = if (!it.hasGyro) 0f else if (it.focus == 1) 0.32f else 1f)
     }
     Text("Коло — нахил / XY-прискорення; дуга 0–100% шкали XY; лінії — два нормовані вектори.")
@@ -68,9 +76,9 @@ fun SensorVisuals(sensors: SensorPanelState, style: DashboardState, update: (Das
     }) {
         val r = minOf(size.width, size.height) * 0.36f
         val c = center
-        drawCircle(Color.LightGray, r, c, style = Stroke(2.dp.toPx()))
-        drawLine(Color.Gray, c - Offset(r, 0f), c + Offset(r, 0f))
-        drawLine(Color.Gray, c - Offset(0f, r), c + Offset(0f, r))
+        drawCircle(palette.outline, r, c, style = Stroke(2.dp.toPx()))
+        drawLine(palette.outlineVariant, c - Offset(r, 0f), c + Offset(r, 0f))
+        drawLine(palette.outlineVariant, c - Offset(0f, r), c + Offset(0f, r))
         val accent = firstColor.value
         val second = secondColor.value
         if (accent.alpha > 0f) {
