@@ -120,7 +120,7 @@ private fun ReadingFilters(state: ReadingsState, apply: (String?, String, String
 }
 
 @Composable
-private fun ReadingField(
+internal fun ReadingField(
     text: String, change: (String) -> Unit, label: String, enabled: Boolean, limit: Int,
     keyboard: KeyboardType = KeyboardType.Text
 ) {
@@ -130,7 +130,7 @@ private fun ReadingField(
 }
 
 @Composable
-private fun <T> ReadingPages(items: List<T>, size: Int, label: String, content: @Composable (List<T>) -> Unit) {
+internal fun <T> ReadingPages(items: List<T>, size: Int, label: String, content: @Composable (List<T>) -> Unit) {
     if (items.isEmpty()) return
     var requestedPage by remember(items) { mutableIntStateOf(0) }
     val pages = (items.lastIndex / size) + 1
