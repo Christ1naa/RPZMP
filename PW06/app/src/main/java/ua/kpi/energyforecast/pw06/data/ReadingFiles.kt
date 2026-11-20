@@ -2,6 +2,7 @@ package ua.kpi.energyforecast.pw06.data
 
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
