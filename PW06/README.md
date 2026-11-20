@@ -7,7 +7,7 @@
 Відкрийте `PW06` як окремий Android-проєкт. Для збірки потрібні JDK 25 і Android SDK 37.0. Із каталогу `PW06` у PowerShell:
 
 ```powershell
-.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
+.\gradlew.bat :app:testStandardDebugUnitTest :app:lintStandardDebug :app:assembleStandardDebug :app:assembleStandardDebugAndroidTest
 ```
 
 Остання задача збирає інструментальні тести. Для їх запуску потрібен Android-пристрій або емулятор.
@@ -49,3 +49,7 @@ building,date,kwh
 ## Комплексне тестування (заняття 25)
 
 Запустіть `.\verify.ps1` для JVM-тестів і покриття або `.\verify.ps1 -WithDevice` для додаткового запуску на Android. Перелік сценаріїв і фактичні результати наведено у [звіті про тестування](docs/testing.md).
+
+## Реліз (заняття 27)
+
+Проєкт має `standardRelease` та `demoRelease` з R8 і скороченням ресурсів. Команди збірки, підпис і сценарій перевірки наведено у [довідці релізу](docs/release.md). Для захисту підготовлено [звіт ПР6](docs/PW06_Report.md) і [презентацію](docs/PW06_Defense.html).

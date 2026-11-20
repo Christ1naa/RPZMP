@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnergyForecast · Захист ПР6</title>
+<style>
+*{box-sizing:border-box}html{scroll-snap-type:y mandatory}body{margin:0;background:#0f1831;color:#edf4ff;font:20px system-ui,sans-serif}
+section{min-height:100vh;scroll-snap-align:start;padding:clamp(35px,8vw,120px);display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #344865}
+section:nth-child(even){background:#f0f6ff;color:#142340}p{max-width:50rem;line-height:1.5}h1,h2{font-size:clamp(40px,7vw,96px);line-height:1;letter-spacing:-.045em;margin:14px 0 26px;max-width:70rem}
+.label{font-size:.72em;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#85e4cd}section:nth-child(even) .label{color:#006656}
+.cards{display:flex;gap:14px;flex-wrap:wrap;max-width:65rem}.cards div{border:1px solid #637e9f;border-radius:12px;padding:16px 20px;min-width:9rem;line-height:1.35}.cards strong{display:block;font-size:1.7em}
+li{margin:12px 0;line-height:1.35}a{color:inherit;text-underline-offset:4px}
+@media print{@page{size:13.33in 7.5in;margin:0}html{scroll-snap-type:none}section{break-after:page;min-height:7.5in;padding:.8in;print-color-adjust:exact;-webkit-print-color-adjust:exact}section:last-child{break-after:auto}h1,h2{font-size:58px}}
+</style>
+<section><span class="label">КПІ ім. Ігоря Сікорського · Група ТВ-з31</span><h1>EnergyForecast</h1><p>Захист практичної роботи №6 · Варіант 1<br>Вахрушева Христина Костянтинівна</p></section>
+<section><span class="label">Мета</span><h2>Від показника до звіту</h2><p>Історія споживання для кількох об’єктів. Користувач уточнює період, переглядає графік, додає документ і формує PDF.</p><div class="cards"><div>Ввести або імпортувати</div><div>Вибрати об’єкт і дати</div><div>Зберегти звіт</div></div></section>
+<section><span class="label">Архітектура</span><h2>Kotlin і Jetpack Compose</h2><ul><li>ViewModel і StateFlow передають стан екранам.</li><li>Доменний шар валідує дані, фільтрує історію й планує сторінки.</li><li>Локальне сховище містить історію, вкладення й останній PDF.</li><li>Корутини виконують читання і створення файлів поза UI-потоком.</li></ul></section>
+<section><span class="label">Заняття 21–24 і 26</span><h2>Ключові сценарії</h2><ul><li>Графіки, вектори датчиків та анімації.</li><li>CSV і JSON із перевіркою та відхиленням конфліктів.</li><li>Фото, PDF і текстовий перегляд DOCX.</li><li>Багатосторінковий PDF за об’єктом і періодом.</li><li>Моніторинг CPU, пам’яті й батареї та збереження теми.</li></ul></section>
+<section><span class="label">Заняття 25</span><h2>Результати тестів</h2><div class="cards"><div><strong>44/44</strong>JVM-тести</div><div><strong>99,37%</strong>рядків JVM</div><div><strong>80,00%</strong>гілок JVM</div></div><p>Покриття стосується вибірки JVM-коду. Інструментальні тести підготовлено. Їх виконання і покриття Android очікують підтвердження.</p></section>
+<section><span class="label">Заняття 27</span><h2>Підписаний реліз</h2><ul><li>Standard і Demo встановлюються як різні пакети.</li><li>R8 оптимізував код, Gradle скоротив ресурси.</li><li>Зібрано два підписані APK та стандартний AAB.</li><li>Кадри й перевірка ключових сценаріїв на телефоні очікують підключення.</li></ul><p><a href="PW06_Report.md">Звіт ПР6</a> · <a href="evidence/capture-plan.md">Сценарій демонстрації</a></p></section>
+</html>

@@ -4,6 +4,12 @@ plugins {
 }
 
 val collectCoverage = providers.gradleProperty("pw06Coverage").map { it.toBoolean() }.orElse(false)
+val releaseSigning = listOf("PW06_KEYSTORE", "PW06_STORE_PASSWORD", "PW06_KEY_ALIAS", "PW06_KEY_PASSWORD")
+    .associateWith { providers.environmentVariable(it).orNull }
+val signingAvailable = releaseSigning.values.all { !it.isNullOrBlank() }
+require(signingAvailable || releaseSigning.values.all { it.isNullOrBlank() }) {
+    "Set all four PW06 signing environment variables or leave them unset."
+}
 
 android {
     namespace = "ua.kpi.energyforecast.pw06"
@@ -20,11 +26,38 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures { compose = true; buildConfig = false }
+    flavorDimensions += "edition"
+    productFlavors {
+        create("standard") {
+            dimension = "edition"
+            manifestPlaceholders["displayName"] = "EnergyForecast PW06"
+        }
+        create("demo") {
+            dimension = "edition"
+            applicationIdSuffix = ".demo"
+            versionNameSuffix = "-demo"
+            manifestPlaceholders["displayName"] = "EnergyForecast Demo"
+        }
+    }
+    signingConfigs {
+        if (signingAvailable) create("pw06Release") {
+            storeFile = file(releaseSigning.getValue("PW06_KEYSTORE")!!)
+            storePassword = releaseSigning.getValue("PW06_STORE_PASSWORD")
+            keyAlias = releaseSigning.getValue("PW06_KEY_ALIAS")
+            keyPassword = releaseSigning.getValue("PW06_KEY_PASSWORD")
+        }
+    }
     buildTypes {
         debug {
             enableUnitTestCoverage = collectCoverage.get()
             enableAndroidTestCoverage = collectCoverage.get()
+        }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            if (signingAvailable) signingConfig = signingConfigs.getByName("pw06Release")
         }
     }
 }
