@@ -1,0 +1,64 @@
+package ua.kpi.energyforecast.pw06.data
+
+import java.io.File
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import ua.kpi.energyforecast.pw06.domain.EnergyReading
+import ua.kpi.energyforecast.pw06.domain.readingDate
+
+class ReadingFilesTest {
+    @get:Rule val directory = TemporaryFolder()
+    private val first = EnergyReading("Будівля \"А\", Київ", readingDate("2026-11-01"), 12.5)
+    private val second = first.copy(date = readingDate("2026-11-02"), kwh = 0.0)
+
+    @Test fun csvRoundTripPreservesUnicodeCommasQuotesAndCrlf() {
+        val csv = ReadingFiles.encode(listOf(first, second), ReadingFormat.CSV)
+        assertEquals(listOf(first, second), ReadingFiles.decode("\uFEFF" + csv.replace("\n", "\r\n")))
+    }
+
+    @Test fun jsonRoundTripPreservesNumbersAndStrings() {
+        val json = ReadingFiles.encode(listOf(first, second), ReadingFormat.JSON)
+        assertEquals(listOf(first, second), ReadingFiles.decode(json))
+    }
+
+    @Test fun csvRejectsBrokenRowsDatesAndDuplicateKeys() {
+        val header = "building,date,kwh\n"
+        for (rows in listOf("A,2026-02-29,1", "A,2026-11-01,-1", "A,2026-11-01,1e309",
+            "\"A,2026-11-01,1", "A,2026-11-01,1\nA,2026-11-01,2")) {
+            assertThrows(IllegalArgumentException::class.java) { ReadingFiles.decode(header + rows) }
+        }
+    }
+
+    @Test fun jsonRejectsWrongVersionWrongTypeAndMalformedStructure() {
+        for (json in listOf(
+            """{"version":2,"readings":[]}""",
+            """{"version":1,"readings":[{"building":"A","date":"2026-11-01","kwh":"12.5"}]}""",
+            """{"version":1,"readings":["""
+        )) {
+            assertThrows(IllegalArgumentException::class.java) { ReadingFiles.decode(json) }
+        }
+    }
+
+    @Test fun malformedUtf8IsRejected() {
+        assertThrows(IllegalArgumentException::class.java) {
+            ReadingFiles.read(byteArrayOf(0xC3.toByte(), 0x28).inputStream())
+        }
+    }
+
+    @Test fun repeatImportIsIdempotentAndConflictsDoNotChangeSavedRecords() {
+        val file = File(directory.root, "readings.json")
+        val store = EnergyReadingStore(file)
+        assertTrue(store.load().isEmpty())
+        store.save(listOf(first))
+        val persisted = EnergyReadingStore(file).load()
+        assertEquals(listOf(first, second), ReadingFiles.merge(persisted, listOf(first, second)))
+        assertThrows(IllegalArgumentException::class.java) {
+            ReadingFiles.merge(persisted, listOf(second, first.copy(kwh = 17.0)))
+        }
+        assertEquals(listOf(first), EnergyReadingStore(file).load())
+        store.save(listOf(first, second))
+        assertEquals(listOf(first, second), EnergyReadingStore(file).load())
+    }
+}

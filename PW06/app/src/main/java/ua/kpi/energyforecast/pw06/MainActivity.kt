@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
                     Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("Прогноз споживання електроенергії", style = MaterialTheme.typography.headlineSmall)
                         Text("PW06 • Варіант 1")
-                        listOf("Прогноз і графіки", "Сенсори", "Власні компоненти", "Сповіщення").forEachIndexed { index, name ->
+                        listOf("Прогноз і графіки", "Сенсори", "Власні компоненти", "Сповіщення", "Історія та файли").forEachIndexed { index, name ->
                             OutlinedButton({ page = index }, Modifier.fillMaxWidth(), enabled = page != index) { Text(name) }
                         }
                         when (page) {
@@ -86,6 +86,7 @@ class MainActivity : ComponentActivity() {
                                 Text("Актуальні сенсори: " + sensorState.snapshots.joinToString { "${it.kind.title}: ${it.status}, ${it.readings.lastOrNull()?.magnitude ?: "—"} ${it.kind.unit}" })
                                 AlertPanel(center, detailId)
                             }
+                            4 -> ReadingsPanel(viewModel())
                         }
                     }
                 }

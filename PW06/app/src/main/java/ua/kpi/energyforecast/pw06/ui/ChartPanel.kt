@@ -1,5 +1,7 @@
 package ua.kpi.energyforecast.pw06.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
@@ -48,10 +50,13 @@ fun ChartPanel(state: DashboardState, all: List<ChartPoint>, update: (DashboardS
     EnergyChart(zones, 1)
 }
 @Composable
-fun EnergyChart(points: List<ChartPoint>, mode: Int) {
+fun EnergyChart(points: List<ChartPoint>, mode: Int, animated: Boolean = false) {
     var selected by rememberSaveable(points) { mutableIntStateOf(-1) }
     val max = (points.maxOfOrNull { it.kwh } ?: 0.0).coerceAtLeast(1.0)
     if (points.isEmpty()) { Text("Немає даних"); return }
+    // One animation drives both series so the bars, points and line agree in every frame.
+    val reveal = remember(points, animated) { Animatable(if (animated) 0f else 1f) }
+    LaunchedEffect(reveal) { if (animated) reveal.animateTo(1f, tween(380)) }
     Text("Y: енергія, кВт·год (0…${energy(max)}). X: інтервали / категорії")
     Text(when(mode) { 0 -> "Легенда: синя лінія. Натисніть точку."; 1 -> "Легенда: зелені стовпчики. Натисніть стовпчик."; else -> "Легенда: синя лінія, зелені стовпчики. Натисніть точку або стовпчик." })
     val density = LocalDensity.current
@@ -69,7 +74,8 @@ fun EnergyChart(points: List<ChartPoint>, mode: Int) {
         val left = 56.dp.toPx(); val right = size.width - 12.dp.toPx()
         val top = 12.dp.toPx(); val bottom = size.height - 30.dp.toPx()
         val step = (right - left) / points.size
-        fun at(i: Int) = Offset(left + step * (i + 0.5f), bottom - (points[i].kwh / max).toFloat() * (bottom - top))
+        val growth = reveal.value
+        fun at(i: Int) = Offset(left + step * (i + 0.5f), bottom - (points[i].kwh / max).toFloat() * (bottom - top) * growth)
         for (i in 0..4) {
             val y = bottom - (bottom - top) * i / 4
             drawLine(Color.LightGray, Offset(left, y), Offset(right, y), 1.dp.toPx())
