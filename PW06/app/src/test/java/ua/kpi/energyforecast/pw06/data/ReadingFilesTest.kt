@@ -13,6 +13,24 @@ class ReadingFilesTest {
     private val first = EnergyReading("Будівля \"А\", Київ", readingDate("2026-11-01"), 12.5)
     private val second = first.copy(date = readingDate("2026-11-02"), kwh = 0.0)
 
+    @Test fun recoveryPreservesCorruptBytesAndRejectsAnInvalidReplacement() {
+        val file = File(directory.root, "history.json")
+        val broken = byteArrayOf(123, 0, 0xff.toByte())
+        file.writeBytes(broken)
+        val store = EnergyReadingStore(file)
+        assertThrows(IllegalArgumentException::class.java) {
+            store.recover("not CSV or JSON".byteInputStream())
+        }
+        assertArrayEquals(broken, file.readBytes())
+        assertEquals(listOf(file), directory.root.listFiles()!!.toList())
+
+        val replacement = ReadingFiles.encode(listOf(first), ReadingFormat.CSV)
+        assertEquals(listOf(first), store.recover(replacement.byteInputStream()))
+        assertEquals(listOf(first), store.load())
+        val backup = directory.root.listFiles()!!.single { it.name.startsWith("energy-readings-corrupt-") }
+        assertArrayEquals(broken, backup.readBytes())
+    }
+
     @Test fun csvRoundTripPreservesUnicodeCommasQuotesAndCrlf() {
         val csv = ReadingFiles.encode(listOf(first, second), ReadingFormat.CSV)
         assertEquals(listOf(first, second), ReadingFiles.decode("\uFEFF" + csv.replace("\n", "\r\n")))

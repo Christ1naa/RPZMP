@@ -32,11 +32,13 @@ import kotlinx.coroutines.withContext
 import org.json.JSONException
 import ua.kpi.energyforecast.pw06.data.Attachment
 import ua.kpi.energyforecast.pw06.data.AttachmentKind
+import ua.kpi.energyforecast.pw06.data.AttachmentListing
 import ua.kpi.energyforecast.pw06.data.AttachmentPreview
 import ua.kpi.energyforecast.pw06.data.AttachmentStore
 
 data class AttachmentsState(
-    val items: List<Attachment> = emptyList(), val busy: Boolean = false, val error: String? = null
+    val items: List<Attachment> = emptyList(), val busy: Boolean = false, val error: String? = null,
+    val unreadable: Int = 0
 )
 
 class AttachmentsViewModel(app: Application) : AndroidViewModel(app) {
@@ -46,16 +48,16 @@ class AttachmentsViewModel(app: Application) : AndroidViewModel(app) {
 
     init { reload() }
 
-    fun reload() = change("Не вдалося прочитати вкладення.") { store.list() }
+    fun reload() = change("Не вдалося прочитати вкладення.") { store.scan() }
 
     fun attach(building: String, uri: Uri) = change("Не вдалося відкрити або зберегти вкладення.") {
         store.import(building, uri)
-        store.list()
+        store.scan()
     }
 
     fun rename(attachment: Attachment, name: String) = change("Не вдалося перейменувати файл.") {
         store.rename(attachment, name)
-        store.list()
+        store.scan()
     }
 
     suspend fun thumbnail(attachment: Attachment): Bitmap? = withContext(Dispatchers.IO) {
@@ -65,13 +67,14 @@ class AttachmentsViewModel(app: Application) : AndroidViewModel(app) {
     suspend fun preview(attachment: Attachment, page: Int): AttachmentPreview =
         withContext(Dispatchers.IO) { store.preview(attachment, page) }
 
-    private fun change(failure: String, operation: () -> List<Attachment>) {
+    private fun change(failure: String, operation: () -> AttachmentListing) {
         val previous = mutable.value
         if (previous.busy) return
         mutable.value = previous.copy(busy = true, error = null)
         viewModelScope.launch {
             mutable.value = try {
-                AttachmentsState(withContext(Dispatchers.IO) { operation() })
+                val listing = withContext(Dispatchers.IO) { operation() }
+                AttachmentsState(items = listing.items, unreadable = listing.unreadable)
             } catch (e: IllegalArgumentException) {
                 previous.copy(error = e.message ?: failure)
             } catch (e: IOException) {
@@ -112,6 +115,9 @@ fun AttachmentsPanel(readings: ReadingsViewModel, model: AttachmentsViewModel) {
     }, enabled = selected != null && !state.busy) { Text("Додати фото або документ") }
     Text("JPEG, PNG, WebP, PDF або DOCX · до 20 МіБ")
     if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+    if (state.unreadable > 0) {
+        Text("Не вдалося прочитати вкладення: ${state.unreadable}. Їхні файли залишилися у сховищі.")
+    }
     state.error?.let {
         Text(it, color = MaterialTheme.colorScheme.error)
         OutlinedButton(model::reload) { Text("Оновити список") }

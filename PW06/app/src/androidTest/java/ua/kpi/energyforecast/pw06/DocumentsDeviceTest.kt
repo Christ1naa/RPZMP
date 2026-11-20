@@ -23,6 +23,19 @@ class DocumentsDeviceTest {
 
     @After fun deleteFixtures() { work.deleteRecursively() }
 
+    @Test fun unreadableMetadataDoesNotHideOtherAttachments() {
+        val first = LocalDate.of(2026, 11, 1)
+        val source = File(work, "report.pdf")
+        EnergyPdf().write(EnergyReport("A", first, first, "", "", listOf(EnergyReading("A", first, 2.0))), source)
+        val damaged = store.import("A", Uri.fromFile(source))
+        val healthy = store.import("A", Uri.fromFile(source))
+        val brokenMetadata = File(File(directory, damaged.id), "metadata.json").apply { writeText("{broken") }
+        val listing = store.scan()
+        assertEquals(listOf(healthy), listing.items)
+        assertEquals(1, listing.unreadable)
+        assertEquals("{broken", brokenMetadata.readText())
+    }
+
     @Test fun reportRendersAllPagesAndSurvivesAttachmentRename() {
         val first = LocalDate.of(2026, 11, 1)
         val rows = (0L..30L).map { EnergyReading("Корпус А", first.plusDays(it), 20.0 + it) }

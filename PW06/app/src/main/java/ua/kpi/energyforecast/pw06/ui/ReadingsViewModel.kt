@@ -25,7 +25,8 @@ data class ReadingsState(
     val ready: Boolean = false,
     val busy: Boolean = false,
     val error: String? = null,
-    val notice: String? = null
+    val notice: String? = null,
+    val canRecover: Boolean = false
 )
 
 class ReadingsViewModel internal constructor(app: Application, private val store: EnergyReadingStore) : AndroidViewModel(app) {
@@ -37,8 +38,12 @@ class ReadingsViewModel internal constructor(app: Application, private val store
     init { reload() }
 
     fun reload() = perform("Не вдалося прочитати локальну історію.", requiresReady = false) { previous ->
-        val all = withContext(Dispatchers.IO) { store.load() }
-        project(previous, all = all).copy(ready = true)
+        try {
+            val all = withContext(Dispatchers.IO) { store.load() }
+            project(previous, all = all).copy(ready = true, canRecover = false)
+        } catch (_: IllegalArgumentException) {
+            previous.copy(ready = false, canRecover = true, error = "Локальна історія пошкоджена.")
+        }
     }
 
     fun add(building: String, date: String, kwh: String) = perform("Не вдалося зберегти показник.") { previous ->
@@ -63,7 +68,17 @@ class ReadingsViewModel internal constructor(app: Application, private val store
             project(previous, filter = filter)
         }
 
-    fun importFile(uri: Uri) = perform("Не вдалося прочитати або зберегти імпортований файл.") { previous ->
+    fun importFile(uri: Uri) = perform("Не вдалося прочитати або зберегти імпортований файл.", requiresReady = false) { previous ->
+        if (!previous.ready) {
+            if (!previous.canRecover) return@perform previous
+            val recovered = withContext(Dispatchers.IO) {
+                val input = resolver.openInputStream(uri) ?: throw IOException("Файл недоступний.")
+                input.use(store::recover)
+            }
+            return@perform project(previous, all = recovered, filter = ReadingFilter()).copy(
+                ready = true, canRecover = false, notice = "Історію відновлено. Пошкоджений файл збережено окремо."
+            )
+        }
         val updated = withContext(Dispatchers.IO) {
             val input = resolver.openInputStream(uri) ?: throw IOException("Файл недоступний.")
             val incoming = input.use(ReadingFiles::read)

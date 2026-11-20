@@ -21,6 +21,7 @@ import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.util.UUID
 import java.util.zip.ZipFile
 import org.json.JSONObject
+import org.json.JSONException
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserException
 
@@ -30,6 +31,8 @@ data class Attachment(
     val id: String, val building: String, val kind: AttachmentKind, val name: String,
     val addedAt: Long, val size: Long
 )
+
+data class AttachmentListing(val items: List<Attachment>, val unreadable: Int)
 
 sealed interface AttachmentPreview {
     data class Image(val bitmap: Bitmap, val pageCount: Int? = null) : AttachmentPreview
@@ -41,18 +44,32 @@ class AttachmentStore(private val root: File, private val resolver: ContentResol
         override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount
     }
 
-    fun list(): List<Attachment> {
-        val files = storage().listFiles() ?: throw IOException("Сховище вкладень недоступне.")
-        return files.filter { it.isDirectory && runCatching { UUID.fromString(it.name).toString() }.getOrNull() == it.name }
-            .map { directory ->
+    private fun attachmentDirectories(): List<File> =
+        (storage().listFiles() ?: throw IOException("Сховище вкладень недоступне."))
+            .filter { it.isDirectory && runCatching { UUID.fromString(it.name).toString() }.getOrNull() == it.name }
+
+    fun list(): List<Attachment> = scan().items
+
+    fun scan(): AttachmentListing {
+        val directories = attachmentDirectories()
+        val items = directories.mapNotNull { directory ->
+            try {
                 val obj = JSONObject(File(directory, "metadata.json").readText())
                 Attachment(directory.name, obj.getString("building"), AttachmentKind.valueOf(obj.getString("kind")),
                     obj.getString("name"), obj.getLong("addedAt"), obj.getLong("size"))
+            } catch (_: IOException) {
+                null
+            } catch (_: JSONException) {
+                null
+            } catch (_: IllegalArgumentException) {
+                null
             }
+        }
+        return AttachmentListing(items, directories.size - items.size)
     }
 
     fun import(building: String, uri: Uri): Attachment {
-        require(list().size < 200) { "Досягнуто ліміту 200 вкладень." }
+        require(attachmentDirectories().size < 200) { "Досягнуто ліміту 200 вкладень." }
         val staging = Files.createTempDirectory(storage().toPath(), ".import-").toFile()
         val id = UUID.randomUUID().toString()
         try {

@@ -143,6 +143,22 @@ class EnergyReadingStore(private val file: File) {
     fun load(): List<EnergyReading> =
         if (file.exists()) file.inputStream().use(ReadingFiles::read) else emptyList()
 
+    /** Reject invalid input before touching history, then preserve the original bytes before replacement. */
+    fun recover(input: InputStream): List<EnergyReading> {
+        val readings = ReadingFiles.read(input)
+        require(readings.isNotEmpty()) { "Для відновлення потрібен файл із показниками." }
+        if (!file.isFile) throw IOException("Пошкоджений файл історії відсутній.")
+        val backup = Files.createTempFile(file.toPath().parent, "energy-readings-corrupt-", ".json")
+        try {
+            Files.copy(file.toPath(), backup, REPLACE_EXISTING)
+        } catch (e: IOException) {
+            Files.deleteIfExists(backup)
+            throw e
+        }
+        save(readings)
+        return readings
+    }
+
     /** The old file stays intact if writing or the final atomic rename fails. */
     fun save(readings: List<EnergyReading>) {
         val temporary = Files.createTempFile(file.toPath().parent, "readings-", ".tmp")

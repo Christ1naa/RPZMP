@@ -36,7 +36,13 @@ fun ReadingsPanel(model: ReadingsViewModel) {
     state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     state.notice?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
     if (!state.ready) {
-        if (!state.busy) Button(model::reload) { Text("Повторити читання") }
+        if (!state.busy) {
+            Button(model::reload) { Text("Повторити читання") }
+            if (state.canRecover) {
+                Text("Виберіть резервний CSV або JSON. Пошкоджений файл буде збережено окремо.")
+                OutlinedButton({ importer.launch(arrayOf("*/*")) }) { Text("Відновити з CSV або JSON") }
+            }
+        }
         return
     }
 
