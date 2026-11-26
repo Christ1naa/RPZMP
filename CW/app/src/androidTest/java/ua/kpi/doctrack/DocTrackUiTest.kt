@@ -14,19 +14,28 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import ua.kpi.doctrack.data.local.DocTrackDatabase
+import ua.kpi.doctrack.data.local.RoomRecordRepository
 import ua.kpi.doctrack.model.DocumentRecord
 import ua.kpi.doctrack.model.RecordCurrency
 import ua.kpi.doctrack.model.RecordType
 import ua.kpi.doctrack.ui.DocTrackApp
+import ua.kpi.doctrack.ui.RecordsViewModel
 import ua.kpi.doctrack.ui.screens.RecordFormScreen
 import ua.kpi.doctrack.ui.theme.DocTrackTheme
 
@@ -34,6 +43,30 @@ import ua.kpi.doctrack.ui.theme.DocTrackTheme
 @RunWith(AndroidJUnit4::class)
 class DocTrackUiTest {
     @get:Rule val compose = createComposeRule()
+    private var database: DocTrackDatabase? = null
+    private val viewModels = ViewModelStore()
+
+    @After
+    fun closeDatabase() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { viewModels.clear() }
+        database?.close()
+    }
+
+    private fun startRecordApp(restoration: StateRestorationTester) {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val db = Room.inMemoryDatabaseBuilder(context, DocTrackDatabase::class.java).build()
+        database = db
+        val factory = viewModelFactory { initializer { RecordsViewModel(RoomRecordRepository(db)) } }
+        val viewModel = ViewModelProvider.create(viewModels, factory)[RecordsViewModel::class]
+        restoration.setContent { DocTrackTheme { DocTrackApp(viewModel) } }
+        waitForText(text(R.string.form_add_action))
+    }
+
+    private fun waitForText(label: String) {
+        compose.waitUntil(5_000) {
+            compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
 
     private fun text(id: Int) =
         InstrumentationRegistry.getInstrumentation().targetContext.getString(id)
@@ -113,7 +146,7 @@ class DocTrackUiTest {
 
     @Test fun newRecordSurvivesNavigationAndStateRestoration() {
         val restoration = StateRestorationTester(compose)
-        restoration.setContent { DocTrackTheme { DocTrackApp() } }
+        startRecordApp(restoration)
         compose.onNodeWithText(text(R.string.nav_server)).performClick()
         compose.onNodeWithText(text(R.string.server_empty_title)).assertIsDisplayed()
         compose.onNodeWithText(text(R.string.nav_records)).performClick()
@@ -121,7 +154,7 @@ class DocTrackUiTest {
         field(R.string.form_title).performScrollTo().performTextInput("Saved UI record")
         field(R.string.form_valid_until).performScrollTo().performTextInput("03.11.2026")
         click(R.string.form_save)
-        // Opening the saved record verifies the shared list and the details route together.
+        waitForText(text(R.string.form_add_action))
         compose.onNode(hasScrollToIndexAction())
             .performScrollToNode(hasText("Saved UI record"))
         compose.onNodeWithText("Saved UI record").performClick()
@@ -129,5 +162,31 @@ class DocTrackUiTest {
         compose.onNodeWithText("Saved UI record").assertIsDisplayed()
         click(R.string.form_edit_action)
         field(R.string.form_title).assertTextContains("Saved UI record")
+    }
+
+    @Test fun paidBillDisappearsFromDeadlinesAndRemainsInRecords() {
+        startRecordApp(StateRestorationTester(compose))
+        click(R.string.form_add_action)
+        click(R.string.record_type_bill)
+        field(R.string.form_title).performScrollTo().performTextInput("Shared bill")
+        field(R.string.form_pay_until).performScrollTo().performTextInput("01.01.2020")
+        field(R.string.form_amount).performScrollTo().performTextInput("35,50")
+        click(R.string.form_save)
+        waitForText(text(R.string.form_add_action))
+
+        compose.onNodeWithText(text(R.string.nav_deadlines)).performClick()
+        waitForText("Shared bill")
+        compose.onNodeWithText("Shared bill").performClick()
+        click(R.string.form_edit_action)
+        click(R.string.record_paid)
+        click(R.string.form_save)
+        waitForText(text(R.string.form_edit_action))
+        waitForText(text(R.string.record_paid))
+        click(R.string.details_back)
+        waitForText(text(R.string.deadlines_empty_title))
+        compose.onNodeWithText("Shared bill").assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.nav_records)).performClick()
+        waitForText("Shared bill")
+        compose.onNodeWithText("Shared bill").assertIsDisplayed()
     }
 }

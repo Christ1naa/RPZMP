@@ -54,12 +54,6 @@ fun RecordsScreen(
                 Text(stringResource(R.string.form_add_action))
             }
         }
-        item(key = "header_notice") {
-            Text(
-                text = stringResource(R.string.records_memory_notice),
-                style = MaterialTheme.typography.bodySmall
-            )
-        }
         if (records.isEmpty()) {
             item(key = "empty_title") {
                 Text(

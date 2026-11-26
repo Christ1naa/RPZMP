@@ -13,6 +13,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.error as semanticsError
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -67,7 +69,9 @@ fun RecordFormScreen(
     record: DocumentRecord?,
     onSave: (DocumentRecord) -> Unit,
     onCancel: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isSaving: Boolean = false,
+    saveFailed: Boolean = false
 ) {
     val initial = remember(record?.id) { RecordFormInput.from(record) }
     var input by rememberSaveable(record?.id, stateSaver = formInputSaver) {
@@ -81,7 +85,9 @@ fun RecordFormScreen(
     }
     val errors = if (submitted) result.errors else emptyMap()
     val requestCancel: () -> Unit = {
-        if (input != initial) confirmDiscard = true else onCancel()
+        if (!isSaving) {
+            if (input != initial) confirmDiscard = true else onCancel()
+        }
     }
 
     BackHandler(onBack = requestCancel)
@@ -110,7 +116,7 @@ fun RecordFormScreen(
             .verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        TextButton(onClick = requestCancel) {
+        TextButton(onClick = requestCancel, enabled = !isSaving) {
             Text(stringResource(R.string.form_cancel))
         }
         Text(
@@ -120,7 +126,6 @@ fun RecordFormScreen(
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineSmall
         )
-        Text(stringResource(R.string.records_memory_notice))
         Text(stringResource(R.string.form_type), style = MaterialTheme.typography.titleMedium)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -130,6 +135,7 @@ fun RecordFormScreen(
                 FilterChip(
                     selected = input.type == type,
                     onClick = { input = input.copy(type = type) },
+                    enabled = !isSaving,
                     label = {
                         Text(stringResource(
                             if (type == RecordType.BILL) R.string.record_type_bill
@@ -140,19 +146,19 @@ fun RecordFormScreen(
             }
         }
         FormTextField(input.title, { input = input.copy(title = it) },
-            R.string.form_title, errors[RecordFormField.TITLE])
+            R.string.form_title, errors[RecordFormField.TITLE], enabled = !isSaving)
         FormTextField(input.issuer, { input = input.copy(issuer = it) },
-            R.string.form_issuer)
+            R.string.form_issuer, enabled = !isSaving)
         FormTextField(input.issuedOn, { input = input.copy(issuedOn = it) },
-            R.string.form_issued_on, errors[RecordFormField.ISSUED_ON])
+            R.string.form_issued_on, errors[RecordFormField.ISSUED_ON], enabled = !isSaving)
         FormTextField(input.deadline, { input = input.copy(deadline = it) },
             if (input.type == RecordType.BILL) R.string.form_pay_until
-            else R.string.form_valid_until, errors[RecordFormField.DEADLINE])
+            else R.string.form_valid_until, errors[RecordFormField.DEADLINE], enabled = !isSaving)
 
         if (input.type == RecordType.BILL) {
             FormTextField(input.amount, { input = input.copy(amount = it) },
                 R.string.form_amount, errors[RecordFormField.AMOUNT],
-                keyboardType = KeyboardType.Decimal)
+                keyboardType = KeyboardType.Decimal, enabled = !isSaving)
             Text(stringResource(R.string.form_currency),
                 style = MaterialTheme.typography.titleMedium)
             FlowRow(
@@ -163,6 +169,7 @@ fun RecordFormScreen(
                     FilterChip(
                         selected = input.currency == currency,
                         onClick = { input = input.copy(currency = currency) },
+                        enabled = !isSaving,
                         label = { Text(currency.name) }
                     )
                 }
@@ -171,28 +178,39 @@ fun RecordFormScreen(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                     .toggleable(
                         value = input.isPaid,
+                        enabled = !isSaving,
                         role = Role.Checkbox,
                         onValueChange = { input = input.copy(isPaid = it) }
                     ).padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Checkbox(checked = input.isPaid, onCheckedChange = null)
+                Checkbox(checked = input.isPaid, onCheckedChange = null, enabled = !isSaving)
                 Text(stringResource(R.string.record_paid))
             }
         }
         FormTextField(input.note, { input = input.copy(note = it) },
-            R.string.form_note, singleLine = false)
+            R.string.form_note, singleLine = false, enabled = !isSaving)
         errors[RecordFormField.TYPE]?.let {
             Text(stringResource(it.messageRes()), color = MaterialTheme.colorScheme.error)
+        }
+        if (saveFailed) {
+            Text(
+                text = stringResource(R.string.record_save_error),
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+            )
         }
         Button(
             onClick = {
                 submitted = true
                 result.record?.let(onSave)
             },
-            modifier = Modifier.fillMaxWidth()
-        ) { Text(stringResource(R.string.form_save)) }
+            modifier = Modifier.fillMaxWidth(),
+            enabled = !isSaving
+        ) {
+            Text(stringResource(if (isSaving) R.string.record_saving else R.string.form_save))
+        }
     }
 }
 
@@ -203,12 +221,14 @@ private fun FormTextField(
     @StringRes labelRes: Int,
     error: RecordFormError? = null,
     singleLine: Boolean = true,
-    keyboardType: KeyboardType = KeyboardType.Text
+    keyboardType: KeyboardType = KeyboardType.Text,
+    enabled: Boolean = true
 ) {
     val errorMessage = error?.let { stringResource(it.messageRes()) }
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
+        enabled = enabled,
         label = { Text(stringResource(labelRes)) },
         isError = error != null,
         supportingText = {

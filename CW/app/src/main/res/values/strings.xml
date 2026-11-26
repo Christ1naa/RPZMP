@@ -38,7 +38,11 @@
     <string name="details_amount">Сума: %1$s</string>
     <string name="details_note">Примітка</string>
     <string name="records_title">Документи та рахунки</string>
-    <string name="records_memory_notice">Навчальний режим: зміни тимчасові. Постійне збереження ще не підключено.</string>
+    <string name="records_loading">Завантаження записів…</string>
+    <string name="records_load_error">Не вдалося завантажити записи.</string>
+    <string name="records_retry">Повторити</string>
+    <string name="record_saving">Збереження…</string>
+    <string name="record_save_error">Не вдалося зберегти запис. Спробуйте ще раз.</string>
     <string name="form_add_action">Додати запис</string>
     <string name="form_edit_action">Редагувати</string>
     <string name="form_create_title">Новий запис</string>
