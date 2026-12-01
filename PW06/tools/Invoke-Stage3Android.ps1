@@ -68,6 +68,12 @@ $record['tests']=$results
 $record['passed']=@($results | Where-Object status -eq 0).Count
 $record['failed']=@($results | Where-Object {$_.status -in @(-1,-2)}).Count
 $record['skipped']=@($results | Where-Object {$_.status -in @(-3,-4)}).Count
+$raw=Get-Content (Join-Path $run 'instrumentation.txt') -Raw -Encoding UTF8
+$record['runnerCompleted']=($raw -match '(?m)^INSTRUMENTATION_CODE: -1\s*$')
+$declared=([regex]::Matches($raw,'INSTRUMENTATION_STATUS: numtests=(\d+)') |
+    ForEach-Object {[int]$_.Groups[1].Value} | Measure-Object -Maximum).Maximum
+$record['declaredTests']=[int]$declared
+$record['unaccountedTests']=[Math]::Max(0,[int]$declared-$results.Count)
 $record | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $run 'command.json') -Encoding UTF8
 $xml=New-Object Xml.XmlDocument
 $suite=$xml.CreateElement('testsuite'); $xml.AppendChild($suite) | Out-Null
@@ -84,4 +90,5 @@ foreach($item in $results) {
 $xml.Save((Join-Path $run 'protocol-results.xml'))
 Write-Output "Passed=$($record.passed) Failed=$($record.failed) Skipped=$($record.skipped)"
 if($record.failed -gt 0 -or $results.Count -eq 0) { exit 1 }
+if(!$record.runnerCompleted -or $record.unaccountedTests -gt 0) { exit 3 }
 if($Coverage -and $record.coveragePullExit -ne 0) { exit 2 }

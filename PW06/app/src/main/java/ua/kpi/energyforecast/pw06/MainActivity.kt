@@ -37,7 +37,8 @@ class MainActivity : ComponentActivity() {
         val center = AlertCenter.get(this)
         center.restore()
         val preferences = SensorPreferences(applicationContext)
-        val repository = SensorRepository(AndroidSensorBackend(getSystemService(SENSOR_SERVICE) as SensorManager))
+        // The sensor ViewModel survives rotation; its manager must not retain this Activity.
+        val repository = SensorRepository(AndroidSensorBackend(applicationContext.getSystemService(SENSOR_SERVICE) as SensorManager))
         val sensors = ViewModelProvider(this, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T =

@@ -36,7 +36,7 @@ if ($Rerun) { $arguments += '--rerun-tasks' }
 $arguments += $ExtraArguments
 if($ScenarioSelectionFile) {
     $selection=Get-Content -LiteralPath $ScenarioSelectionFile -Raw -Encoding UTF8 | ConvertFrom-Json
-    $arguments += '-Pandroid.testInstrumentationRunnerArguments.class='+$selection.normalSelectors
+    $arguments += '-Pandroid.testInstrumentationRunnerArguments.notAnnotation=ua.kpi.energyforecast.pw06.RequiresScenarioArguments'
 }
 Push-Location -LiteralPath $project
 try {
@@ -57,6 +57,17 @@ try {
     & (Join-Path $project 'gradlew.bat') @arguments 2>&1 | Out-File (Join-Path $run 'gradle.txt') -Encoding UTF8
     $code = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
+    if($ScenarioSelectionFile) {
+        $expected=@($selection.scenarios | Where-Object {!$_.special}).Count
+        $actual=0
+        Get-ChildItem 'app\build\outputs\androidTest-results\connected' -Force -Recurse -Filter 'TEST-*.xml' -ErrorAction SilentlyContinue | ForEach-Object {
+            [xml]$result=Get-Content -LiteralPath $_.FullName
+            $actual+=$result.SelectNodes('//testcase').Count
+        }
+        $record['expectedAndroidTests']=$expected
+        $record['actualAndroidTests']=$actual
+        if($actual -ne $expected -and $code -eq 0) { $code=2 }
+    }
     $record['exitCode'] = $code
     $record['finishedUtc'] = [DateTime]::UtcNow.ToString('o')
     $record | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $run 'command.json') -Encoding UTF8

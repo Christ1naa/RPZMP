@@ -11,7 +11,7 @@ import ua.kpi.energyforecast.pw06.notifications.AlertCenter
 /** Окремий запуск після основної регресії. Після тесту канал Прогноз залишається заблокованим;
  * чисте перевстановлення тестового пакета повертає початкові канали. */
 class NotificationPolicyDeviceTest {
-    @Test fun blockedChannelIsReportedWithoutFalseDelivery() {
+    @RequiresScenarioArguments @Test fun blockedChannelIsReportedWithoutFalseDelivery() {
         org.junit.Assume.assumeTrue("Окремий запуск: зниження важливості каналу незворотне з коду застосунку",
             InstrumentationRegistry.getArguments().getString("channelPolicy") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext

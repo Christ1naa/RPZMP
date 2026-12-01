@@ -14,7 +14,7 @@ import ua.kpi.energyforecast.pw06.notifications.AlertCenter
 /** Окремий запуск після pm revoke, з -e permissionDenied true.
  * Звичайна регресія пропускає сценарій; неправильна передумова явного запуску є помилкою. */
 class PermissionDeniedDeviceTest {
-    @Test fun deniedPermissionIsRecordedWithoutFalseDelivery() {
+    @RequiresScenarioArguments @Test fun deniedPermissionIsRecordedWithoutFalseDelivery() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         assumeTrue("POST_NOTIFICATIONS доступний з API 33", Build.VERSION.SDK_INT >= 33)
         assumeTrue("Потрібен окремий запуск -e permissionDenied true",

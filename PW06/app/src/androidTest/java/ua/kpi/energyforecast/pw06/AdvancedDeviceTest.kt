@@ -152,7 +152,7 @@ class AdvancedDeviceTest {
         screenshot("13-zone-tooltip")
     }
     /** Кадри лише фактичного UI фізичного пристрою, без підставних сенсорних значень. */
-    @Test fun physicalSensorsAndQueryScreenshots() {
+    @RequiresScenarioArguments @Test fun physicalSensorsAndQueryScreenshots() {
         Assume.assumeTrue("Окремий сценарій отримання доказів", InstrumentationRegistry.getArguments().getString("screenshotPrefix") != null)
         val original = SensorPreferences(context).read()
         try {
@@ -175,7 +175,7 @@ class AdvancedDeviceTest {
             ui.onNodeWithText("Збігів:", substring=true).performScrollTo()
             screenshot("20-filter-sort")
         } finally { SensorPreferences(context).write(original) }
-    }    @Test fun physicalReportSupplement() {
+    }    @RequiresScenarioArguments @Test fun physicalReportSupplement() {
         Assume.assumeTrue("Окремий сценарій отримання доказів", InstrumentationRegistry.getArguments().getString("screenshotPrefix") != null)
         ui.onNodeWithText("Сенсори", substring=false).performScrollTo().performClick()
         ui.onNodeWithText("Поріг (рад/с)").performScrollTo()
@@ -199,7 +199,7 @@ class AdvancedDeviceTest {
             ui.onNodeWithText("Контрольний запис для звіту; локальне нагадування", substring=true).performScrollTo()
             screenshot("25-event-details")
         } finally { center.act(item.id, item.revision, AlertAction.CANCEL) }
-    }    @Test fun physicalThresholdEvidence() {
+    }    @RequiresScenarioArguments @Test fun physicalThresholdEvidence() {
         Assume.assumeTrue("Окремий сценарій отримання доказів", InstrumentationRegistry.getArguments().getString("screenshotPrefix") != null)
         val original = SensorPreferences(context).read()
         try {
@@ -210,12 +210,12 @@ class AdvancedDeviceTest {
             screenshot("29-threshold-exceeded")
         } finally { SensorPreferences(context).write(original) }
     }
-    @Test fun physicalPermissionDeniedEvidence() {
+    @RequiresScenarioArguments @Test fun physicalPermissionDeniedEvidence() {
         Assume.assumeTrue("Окремий сценарій отримання доказів", InstrumentationRegistry.getArguments().getString("screenshotPrefix") != null)
         ui.onNodeWithText("Сповіщення", substring=false).performScrollTo().performClick()
         ui.onNodeWithText("Прогноз: системний дозвіл або канал заблокований").performScrollTo().assertIsDisplayed()
         screenshot("30-permission-denied")
-    }    @Test fun physicalSnoozeAndConfirmEvidence() {
+    }    @RequiresScenarioArguments @Test fun physicalSnoozeAndConfirmEvidence() {
         Assume.assumeTrue("Окремий п'ятихвилинний сценарій доказів", InstrumentationRegistry.getArguments().getString("screenshotPrefix") != null)
         val center = AlertCenter.get(context)
         val manager = context.getSystemService(NotificationManager::class.java)

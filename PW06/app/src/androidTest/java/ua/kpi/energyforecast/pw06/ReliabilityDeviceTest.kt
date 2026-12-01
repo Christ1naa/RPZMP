@@ -11,7 +11,7 @@ import ua.kpi.energyforecast.pw06.ui.SensorSettings
 
 /** Фази запускаються в різних процесах; між prepare/verify виконується справжній reboot. */
 class ReliabilityDeviceTest {
-    @Test fun persistedSettingsAndRebootDelivery() {
+    @RequiresScenarioArguments @Test fun persistedSettingsAndRebootDelivery() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val phase = InstrumentationRegistry.getArguments().getString("phase")
         org.junit.Assume.assumeTrue("Потрібен окремий двофазний запуск з reboot", phase in listOf("prepare", "verify"))
