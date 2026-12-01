@@ -4,12 +4,14 @@ import android.content.ContentResolver
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.Matrix
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
 import android.util.LruCache
 import android.util.Xml
+import androidx.exifinterface.media.ExifInterface
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
@@ -187,8 +189,25 @@ private fun decodePhoto(file: File, edge: Int, bounds: BitmapFactory.Options = p
     require(bounds.outWidth > 0 && bounds.outHeight > 0) { "Зображення пошкоджено." }
     var sample = 1
     while (maxOf(bounds.outWidth, bounds.outHeight) / sample > edge) sample *= 2
-    return BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })
+    val bitmap = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })
         ?: throw IOException("Зображення неможливо відкрити.")
+    // Sample first to bound both allocations. Camera JPEGs commonly store portrait
+    // orientation in EXIF instead of rotating pixels. Apply the same rule to cached
+    // thumbnails and previews; never rewrite the imported original or its metadata.
+    val transform = Matrix()
+    try {
+        val exif = ExifInterface(file)
+        if (exif.isFlipped) transform.postScale(-1f, 1f)
+        transform.postRotate(exif.rotationDegrees.toFloat())
+    } catch (_: IOException) {
+        // A decodable image with unreadable optional EXIF still remains viewable.
+    }
+    if (transform.isIdentity) return bitmap
+    return try {
+        Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, transform, true)
+    } finally {
+        bitmap.recycle()
+    }
 }
 
 private inline fun <T> withPdf(file: File, block: (PdfRenderer) -> T): T {

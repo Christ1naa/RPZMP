@@ -1,6 +1,8 @@
 package ua.kpi.energyforecast.pw06
 
 import android.graphics.Bitmap
+import android.graphics.Color
+import androidx.exifinterface.media.ExifInterface
 import android.net.Uri
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
@@ -22,6 +24,59 @@ class DocumentsDeviceTest {
     private val store = AttachmentStore(directory, app.contentResolver)
 
     @After fun deleteFixtures() { work.deleteRecursively() }
+
+    @Test fun cameraExifOrientationsAffectBothThumbnailAndPreviewWithoutRewritingTheOriginal() {
+        // Distinct corner colors verify rotation AND reflection, not dimensions alone.
+        val red=Color.RED; val green=Color.GREEN; val blue=Color.BLUE; val yellow=Color.YELLOW
+        val expected=listOf(
+            listOf(red,green,blue,yellow), listOf(green,red,yellow,blue),
+            listOf(yellow,blue,green,red), listOf(blue,yellow,red,green),
+            listOf(red,blue,green,yellow), listOf(blue,red,yellow,green),
+            listOf(yellow,green,blue,red), listOf(green,yellow,red,blue))
+        for (orientation in 1..8) {
+            val file=File(work,"orientation-$orientation.jpg")
+            writeCornerPhoto(file)
+            ExifInterface(file).apply { setAttribute(ExifInterface.TAG_ORIENTATION,orientation.toString());saveAttributes() }
+            val original=file.readBytes()
+            val item=store.import("Camera",Uri.fromFile(file))
+            for(bitmap in listOf(store.thumbnail(item),(store.preview(item,0) as AttachmentPreview.Image).bitmap)) {
+                assertEquals("Orientation $orientation",orientation>=5,bitmap.height>bitmap.width)
+                val colors=listOf(bitmap.getPixel(bitmap.width/4,bitmap.height/4),bitmap.getPixel(bitmap.width*3/4,bitmap.height/4),
+                    bitmap.getPixel(bitmap.width/4,bitmap.height*3/4),bitmap.getPixel(bitmap.width*3/4,bitmap.height*3/4))
+                expected[orientation-1].zip(colors).forEach { (want,actual) ->
+                    assertTrue("Orientation $orientation: corner color",kotlin.math.abs(Color.red(want)-Color.red(actual))<20 &&
+                        kotlin.math.abs(Color.green(want)-Color.green(actual))<20 && kotlin.math.abs(Color.blue(want)-Color.blue(actual))<20)
+                }
+            }
+            assertArrayEquals(original,File(File(directory,item.id),"content").readBytes())
+            assertArrayEquals(original,file.readBytes())
+        }
+    }
+
+    @Test fun damagedOptionalExifDoesNotDiscardADecodablePhoto() {
+        val file=File(work,"damaged-exif.jpg")
+        writeCornerPhoto(file)
+        val jpeg=file.readBytes()
+        val badExif=byteArrayOf(0xff.toByte(),0xd8.toByte(),0xff.toByte(),0xe1.toByte(),0,12,
+            'E'.code.toByte(),'x'.code.toByte(),'i'.code.toByte(),'f'.code.toByte(),0,0,0,0,0,0)
+        file.writeBytes(badExif+jpeg.drop(2))
+        val item=store.import("Camera",Uri.fromFile(file))
+        val image=(store.preview(item,0) as AttachmentPreview.Image).bitmap
+        assertEquals(800,image.width);assertEquals(400,image.height)
+        assertArrayEquals(file.readBytes(),File(File(directory,item.id),"content").readBytes())
+        assertEquals(listOf(item),store.scan().items)
+    }
+
+    private fun writeCornerPhoto(file: File) {
+        val bitmap=Bitmap.createBitmap(800,400,Bitmap.Config.ARGB_8888)
+        val canvas=android.graphics.Canvas(bitmap)
+        val paint=android.graphics.Paint()
+        listOf(Color.RED,Color.GREEN,Color.BLUE,Color.YELLOW).forEachIndexed { index,color ->
+            paint.color=color;val left=(index%2)*400f;val top=(index/2)*200f
+            canvas.drawRect(left,top,left+400,top+200,paint)
+        }
+        file.outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.JPEG,100,it)) };bitmap.recycle()
+    }
 
     @Test fun rejectedFormatsLeaveNoPartialAttachmentOrDamageToTheHealthyFile() {
         val date = LocalDate.of(2026, 11, 1)
