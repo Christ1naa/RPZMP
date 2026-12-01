@@ -1,0 +1,208 @@
+{
+    "sourceCommit":  "0940e413cfef49d4cb85f30f38fd91732168f5e2",
+    "evidenceLocation":  "C:\\Projects\\PW06-stage2-evidence-20261201",
+    "releaseSigned":  false,
+    "baseline":  "07c74c5f414954257d46980aacbaec44e2ee3443",
+    "artifacts":  [
+                      {
+                          "path":  "outputs/apk/androidTest/standard/debug/app-standard-debug-androidTest.apk",
+                          "sha256":  "574598f4b6e0f46e6668fa0bfd1802ad606cb448d5d202910c7095a515dcf6eb",
+                          "bytes":  1188854
+                      },
+                      {
+                          "path":  "outputs/apk/demo/debug/app-demo-debug.apk",
+                          "sha256":  "be5dd1aa86b9c52d8f843aeb8759de36aa449d31d92ef272122278feef415661",
+                          "bytes":  11539313
+                      },
+                      {
+                          "path":  "outputs/apk/demo/release/app-demo-release-unsigned.apk",
+                          "sha256":  "2ed92a6050d609c5e29ea9c039b581e3c4b8f1248d130b5599c80c3d28c68bc3",
+                          "bytes":  1352919
+                      },
+                      {
+                          "path":  "outputs/apk/standard/debug/app-standard-debug.apk",
+                          "sha256":  "efd24b113bcb4add137198466aa85110c52f89f6577b5c75bb5e766857973ca4",
+                          "bytes":  11539296
+                      },
+                      {
+                          "path":  "outputs/apk/standard/release/app-standard-release-unsigned.apk",
+                          "sha256":  "8b0360520aeb31c5d4dd95b150dc9761ab541e418c28d3363e336101a7ca1f0a",
+                          "bytes":  1352911
+                      },
+                      {
+                          "path":  "outputs/bundle/standardRelease/app-standard-release.aab",
+                          "sha256":  "82a04e56b2f4f1c28e4b4b1adc026bd77f616e93e66964a8a9a5b7d5f71c8d82",
+                          "bytes":  3406286
+                      }
+                  ],
+    "coverageGenerated":  false,
+    "androidTestsExecuted":  false,
+    "gradle":  "9.6.0",
+    "androidPlatform":  "37.0",
+    "lint":  {
+                 "standardDebug":  {
+                                       "hints":  1,
+                                       "errors":  0,
+                                       "warnings":  30
+                                   },
+                 "demoDebug":  {
+                                   "hints":  1,
+                                   "errors":  0,
+                                   "warnings":  30
+                               }
+             },
+    "tests":  [
+                  {
+                      "task":  "testStandardDebugUnitTest",
+                      "suites":  [
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.data.ReadingFilesTest",
+                                         "tests":  9,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.data.ResourceHistoryTest",
+                                         "tests":  1,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.data.SensorPipelineTest",
+                                         "tests":  8,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.AdvancedFeaturesTest",
+                                         "tests":  9,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.DailyEnergyForecastTest",
+                                         "tests":  4,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.DeviceResourcesTest",
+                                         "tests":  4,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.EnergyReportTest",
+                                         "tests":  3,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.EnergySeriesTest",
+                                         "tests":  7,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.ReadingFilterTest",
+                                         "tests":  3,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.ui.ForecastViewModelTest",
+                                         "tests":  6,
+                                         "errors":  0,
+                                         "failures":  0
+                                     }
+                                 ]
+                  },
+                  {
+                      "task":  "testDemoDebugUnitTest",
+                      "suites":  [
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.data.ReadingFilesTest",
+                                         "tests":  9,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.data.ResourceHistoryTest",
+                                         "tests":  1,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.data.SensorPipelineTest",
+                                         "tests":  8,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.AdvancedFeaturesTest",
+                                         "tests":  9,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.DailyEnergyForecastTest",
+                                         "tests":  4,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.DeviceResourcesTest",
+                                         "tests":  4,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.EnergyReportTest",
+                                         "tests":  3,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.EnergySeriesTest",
+                                         "tests":  7,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.domain.ReadingFilterTest",
+                                         "tests":  3,
+                                         "errors":  0,
+                                         "failures":  0
+                                     },
+                                     {
+                                         "skipped":  0,
+                                         "name":  "ua.kpi.energyforecast.pw06.ui.ForecastViewModelTest",
+                                         "tests":  6,
+                                         "errors":  0,
+                                         "failures":  0
+                                     }
+                                 ]
+                  }
+              ],
+    "date":  "2026-12-01",
+    "java":  "Android Studio JBR 25.0.3"
+}
