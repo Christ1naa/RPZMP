@@ -1,0 +1,295 @@
+﻿{
+    "testedSourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+    "collectedUtc":  "2026-12-01T12:21:29.1673494Z",
+    "jvm":  [
+                {
+                    "flavor":  "standard",
+                    "tests":  54,
+                    "passed":  54,
+                    "failures":  0,
+                    "errors":  0,
+                    "skipped":  0
+                },
+                {
+                    "flavor":  "demo",
+                    "tests":  54,
+                    "passed":  54,
+                    "failures":  0,
+                    "errors":  0,
+                    "skipped":  0
+                }
+            ],
+    "coverage":  [
+                     {
+                         "scope":  "Jvm",
+                         "path":  "C:\\Projects\\PW06-stage3-evidence-20261201\\final\\reports\\coverage\\stage3\\Jvm\\report.xml",
+                         "counters":  [
+                                          {
+                                              "type":  "INSTRUCTION",
+                                              "covered":  4695,
+                                              "missed":  27832,
+                                              "total":  32527,
+                                              "percent":  14.4342
+                                          },
+                                          {
+                                              "type":  "BRANCH",
+                                              "covered":  453,
+                                              "missed":  1340,
+                                              "total":  1793,
+                                              "percent":  25.2649
+                                          },
+                                          {
+                                              "type":  "LINE",
+                                              "covered":  371,
+                                              "missed":  1441,
+                                              "total":  1812,
+                                              "percent":  20.4746
+                                          },
+                                          {
+                                              "type":  "COMPLEXITY",
+                                              "covered":  315,
+                                              "missed":  1348,
+                                              "total":  1663,
+                                              "percent":  18.9417
+                                          },
+                                          {
+                                              "type":  "METHOD",
+                                              "covered":  165,
+                                              "missed":  647,
+                                              "total":  812,
+                                              "percent":  20.3202
+                                          },
+                                          {
+                                              "type":  "CLASS",
+                                              "covered":  54,
+                                              "missed":  82,
+                                              "total":  136,
+                                              "percent":  39.7059
+                                          }
+                                      ],
+                         "classes":  173,
+                         "sourceEntries":  41
+                     },
+                     {
+                         "scope":  "Android",
+                         "path":  "C:\\Projects\\PW06-stage3-evidence-20261201\\final\\reports\\coverage\\stage3\\Android\\report.xml",
+                         "counters":  [
+                                          {
+                                              "type":  "INSTRUCTION",
+                                              "covered":  28836,
+                                              "missed":  3691,
+                                              "total":  32527,
+                                              "percent":  88.6525
+                                          },
+                                          {
+                                              "type":  "BRANCH",
+                                              "covered":  1208,
+                                              "missed":  585,
+                                              "total":  1793,
+                                              "percent":  67.3731
+                                          },
+                                          {
+                                              "type":  "LINE",
+                                              "covered":  1705,
+                                              "missed":  107,
+                                              "total":  1812,
+                                              "percent":  94.0949
+                                          },
+                                          {
+                                              "type":  "COMPLEXITY",
+                                              "covered":  1066,
+                                              "missed":  597,
+                                              "total":  1663,
+                                              "percent":  64.101
+                                          },
+                                          {
+                                              "type":  "METHOD",
+                                              "covered":  732,
+                                              "missed":  80,
+                                              "total":  812,
+                                              "percent":  90.1478
+                                          },
+                                          {
+                                              "type":  "CLASS",
+                                              "covered":  135,
+                                              "missed":  1,
+                                              "total":  136,
+                                              "percent":  99.2647
+                                          }
+                                      ],
+                         "classes":  173,
+                         "sourceEntries":  41
+                     },
+                     {
+                         "scope":  "Combined",
+                         "path":  "C:\\Projects\\PW06-stage3-evidence-20261201\\final\\reports\\coverage\\stage3\\Combined\\report.xml",
+                         "counters":  [
+                                          {
+                                              "type":  "INSTRUCTION",
+                                              "covered":  29353,
+                                              "missed":  3174,
+                                              "total":  32527,
+                                              "percent":  90.242
+                                          },
+                                          {
+                                              "type":  "BRANCH",
+                                              "covered":  1316,
+                                              "missed":  477,
+                                              "total":  1793,
+                                              "percent":  73.3965
+                                          },
+                                          {
+                                              "type":  "LINE",
+                                              "covered":  1718,
+                                              "missed":  94,
+                                              "total":  1812,
+                                              "percent":  94.8124
+                                          },
+                                          {
+                                              "type":  "COMPLEXITY",
+                                              "covered":  1170,
+                                              "missed":  493,
+                                              "total":  1663,
+                                              "percent":  70.3548
+                                          },
+                                          {
+                                              "type":  "METHOD",
+                                              "covered":  739,
+                                              "missed":  73,
+                                              "total":  812,
+                                              "percent":  91.0099
+                                          },
+                                          {
+                                              "type":  "CLASS",
+                                              "covered":  135,
+                                              "missed":  1,
+                                              "total":  136,
+                                              "percent":  99.2647
+                                          }
+                                      ],
+                         "classes":  173,
+                         "sourceEntries":  41
+                     }
+                 ],
+    "scope":  "All original standardDebug production Kotlin bytecode; no manual production exclusions. Combined is a union of standard JVM probes and current Android probes, not a sum of XML reports. Historical/exploratory reports remain separate.",
+    "unresolved":  [
+                       "Reboot verify failed: notification remained SCHEDULED, expected SHOWN. Instrumentation force-stop interaction must be investigated.",
+                       "Persisted-snooze phase failed: referenced journal entry absent (NoSuchElementException). Fixture/journal retention must be investigated."
+                   ],
+    "evidenceRoot":  "C:\\Projects\\PW06-stage3-evidence-20261201",
+    "android":  [
+                    {
+                        "run":  "final-api37-counted",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5556",
+                        "passed":  27,
+                        "failed":  0,
+                        "skipped":  0,
+                        "excludedGuarded":  8
+                    },
+                    {
+                        "run":  "final-api37-guarded-ready",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5556",
+                        "passed":  0,
+                        "failed":  0,
+                        "skipped":  8
+                    },
+                    {
+                        "run":  "final-api36-source22b",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5558",
+                        "passed":  27,
+                        "failed":  0,
+                        "skipped":  8
+                    },
+                    {
+                        "run":  "final-api36-permission-denied",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5558",
+                        "passed":  2,
+                        "failed":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "run":  "final-api36-virtual-sensors",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5558",
+                        "passed":  3,
+                        "failed":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "run":  "final-api36-reboot-prepare",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5558",
+                        "passed":  1,
+                        "failed":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "run":  "final-api36-reboot-verify",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5558",
+                        "passed":  0,
+                        "failed":  1,
+                        "skipped":  0
+                    },
+                    {
+                        "run":  "final-api36-persisted-snooze",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5558",
+                        "passed":  0,
+                        "failed":  1,
+                        "skipped":  0
+                    },
+                    {
+                        "run":  "final-api36-channel-blocked",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5558",
+                        "passed":  1,
+                        "failed":  0,
+                        "skipped":  0
+                    },
+                    {
+                        "run":  "final-api37-ui-snooze",
+                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+                        "device":  "emulator-5556",
+                        "passed":  1,
+                        "failed":  0,
+                        "skipped":  0
+                    }
+                ],
+    "inventorySha256":  "5e888673cc665b195eae0ae8b5496f2e690e0dc01f0c267a3faffc50f802c592",
+    "physicalDeviceVerified":  false,
+    "signedReleaseVerified":  false,
+    "optionalDemoSmoke":  "Cancelled while queued, never executed; both demo APKs compiled and demo JVM54 passed",
+    "androidExecutionTotals":  {
+                                   "passed":  62,
+                                   "failed":  2,
+                                   "skipped":  16,
+                                   "note":  "Final runs only; repeated scenarios/phases included. Launcher failures and exploratory runs retained separately."
+                               },
+    "debugArtifactHashes":  [
+                                {
+                                    "file":  "app-demo-debug-androidTest.apk",
+                                    "bytes":  1262613,
+                                    "sha256":  "7358c76f1f2a4fffbbdf655d8173506cbfdf2f0654709ebab91598d5bb6e6fcf"
+                                },
+                                {
+                                    "file":  "app-demo-debug.apk",
+                                    "bytes":  19345044,
+                                    "sha256":  "76eb822a4be3b1b704f2234f9fe4c697fda102c1eae626c0efcdf42c710b1ce2"
+                                },
+                                {
+                                    "file":  "app-standard-debug-androidTest.apk",
+                                    "bytes":  1262613,
+                                    "sha256":  "d7c6cbd3f338b071dc899db5432f7a34a3078a049672b2339590c9bc54944755"
+                                },
+                                {
+                                    "file":  "app-standard-debug.apk",
+                                    "bytes":  14303771,
+                                    "sha256":  "a31b5c393571317d45aad350a21bae4bbeb5a81cfc7280a9fa6a703f1b5d718f"
+                                }
+                            ]
+}

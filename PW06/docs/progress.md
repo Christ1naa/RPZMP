@@ -58,3 +58,20 @@ Remaining, with evidence boundaries:
 See [verification.md](verification.md) for commands, raw report locations, hashes, exact
 results, failed attempts, lint findings and Stage 3 entry conditions. The full practical
 work and the advanced grade are not declared complete.
+
+## Stage 3 — automated technical verification, 2026-12-01
+
+- Tested source `22b87bf15529c8b2b8671fae166ed7fe8ea0877a`; secure local Java trust
+  repair resolved JaCoCo0.8.14. Both JVM flavors54/54 passed; both debug/test variants compiled.
+- API37 normal27 passed; API36 normal27 passed with8 guarded skips. Separate guarded
+  scenarios exercised permissions, actions/snooze, actual emulator reboot, channels and
+  virtual sensors. Post-reboot notification verification failed (SCHEDULED rather than SHOWN), and persisted-snooze verification failed (journal entry absent); both remain acceptance blockers. Skips are reported separately; no physical evidence claimed.
+- Current JVM/Android/combined full-scope coverage and both lint reports generated.
+  Counts/denominators are in verification.md and evidence/stage3-results.json.
+- Corrected resource-window selection, sensor context retention, backup exclusions and
+  test compatibility/reliability. Added8 meaningful Android regressions, preserved raw
+  failed attempts and original evidence. Actual three-page PDF visually checked.
+- Evidence: C:\Projects\PW06-stage3-evidence-20261201; hashed machine-readable inventory.
+  Existing Stage1 backup and Stage2 evidence remain untouched. Local commits only.
+- Stage4 entry is conditional on resolving reboot delivery and persisted-snooze verification; physical and signed optimized-release verification, documentation
+  completion and independent audit. No advanced acceptance or final academic report.

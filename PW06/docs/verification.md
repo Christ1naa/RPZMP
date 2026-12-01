@@ -165,3 +165,114 @@ and compilation are ready; coverage has the explicit environment blocker above. 
 81–100% acceptance additionally requires Android execution, final signed/optimized release
 verification, real screenshots/video, refreshed academic report/presentation, owner-supplied
 Play contact/privacy information and an independent final audit. No push or publication occurred.
+
+## Stage 3 — verified 2026-12-01 (supersedes Stage 2 execution blockers)
+
+Tested source: `22b87bf15529c8b2b8671fae166ed7fe8ea0877a`; correction commits:
+`5469b4a8443e2dcecd619892a996be2c85a926bc` and `22b87bf`. Final documentation commit
+does not change tested application/test source. Repository remains the isolated PW06 tree.
+
+JBR 25.0.3, SDK 37.0, wrapper 9.6.0 and JaCoCo 0.8.14 ran successfully. The PKIX
+failure came from Avast HTTPS inspection trusted by Windows but absent from JBR.
+Windows chain validation and trusted-root matching preceded export of the public root.
+`tools/New-LocalJavaTrust.ps1` reproducibly clones JBR cacerts and imports that root
+into the evidence-local trust store, used only through process Gradle options. No TLS
+bypass, insecure repository or system-wide trust change. Root SHA-256:
+`85efe373c01f2659333cbe440b2c70dc2efa10e4aadcee73c93465ace66805d2`.
+
+Fresh JVM: **standard 54 passed / 0 failed / 0 errors / 0 skipped; demo 54/0/0/0**.
+Both application debug flavors and both instrumentation APKs compiled successfully.
+No successful regression suite was repeated after the final source freeze.
+
+Android devices are emulators: Medium_Phone_API_37.0 (Android17/API37, emulator-5556)
+and Pixel_6 (Android16/API36, emulator-5558), both sdk_gphone64_x86_64 guests.
+Boot completion, stopped boot animation and unlocked user were checked. No unrelated
+applications/data were cleared. Gradle removed its own newly installed test target
+after the connected run; it was restored for explicit scenarios. Reboot was real,
+and the verification phase waited for boot completion/unlock.
+
+| Current run / AVD | Passed | Failed | Skipped |
+|---|---:|---:|---:|
+| `final-api37-counted` / emulator-5556 | 27 | 0 | 0 |
+| `final-api37-guarded-ready` / emulator-5556 | 0 | 0 | 8 |
+| `final-api36-source22b` / emulator-5558 | 27 | 0 | 8 |
+| `final-api36-permission-denied` / emulator-5558 | 2 | 0 | 0 |
+| `final-api36-virtual-sensors` / emulator-5558 | 3 | 0 | 0 |
+| `final-api36-reboot-prepare` / emulator-5558 | 1 | 0 | 0 |
+| `final-api36-reboot-verify` / emulator-5558 | 0 | 1 | 0 |
+| `final-api36-persisted-snooze` / emulator-5558 | 0 | 1 | 0 |
+| `final-api36-channel-blocked` / emulator-5558 | 1 | 0 | 0 |
+| `final-api37-ui-snooze` / emulator-5556 | 1 | 0 | 0 |
+
+There are 35 unique Android scenarios: 27 normal and 8 guarded. Default skips remain
+skips, even when their explicit run later passes. Reboot prepare/verify are two
+executions of one logical scenario; the persisted-snooze phase is additional evidence,
+not a new unique test. Across the two AVDs all 35 were exercised; screenshot methods
+named physical provide emulator surrogates only. Real snooze delivery was awaited,
+never forced. Permission denial, delivery/actions, channel blocking, sensors/UI,
+SAF CSV/JSON, recovery/persistence, attachments, PDF, resources, themes and forecasting
+were exercised. Physical motion/calibration remains unverified. Reboot verification FAILED: expected SHOWN, observed SCHEDULED after the wait. Persisted settings checks succeeded before that assertion. Instrumentation force-stops its target on finish, so harness/boot-receiver interaction must be investigated before a reliability claim. The persisted-snooze phase also FAILED (referenced journal entry absent / NoSuchElementException), despite successful real snooze delivery in the normal suites. Both remain unresolved; neither is dismissed as emulator-only.
+
+Current full production scope (standardDebug original Kotlin class directory, no
+manual production exclusions):
+
+| Scope | Lines | Branches | Methods | Instructions |
+|---|---|---|---|---|
+| Jvm | 371/1812 (20.47%) | 453/1793 (25.26%) | 165/812 (20.32%) | 4695/32527 (14.43%) |
+| Android | 1705/1812 (94.09%) | 1208/1793 (67.37%) | 732/812 (90.15%) | 28836/32527 (88.65%) |
+| Combined | 1718/1812 (94.81%) | 1316/1793 (73.40%) | 739/812 (91.01%) | 29353/32527 (90.24%) |
+
+Combined coverage unions standard JVM and current Android execution probes against
+identical original class IDs. Flavor/device percentages are never added. Test classes
+and dependency JARs are outside the analyzed project directory. JaCoCo applies normal
+compiler-generated-code filtering; inline Kotlin/Compose helper source entries may
+appear alongside 33 handwritten production Kotlin files. Standard/demo official JVM
+reports and the official connected Android report are also preserved. Historical
+44-test `jvm-isolated` coverage is not current coverage. No invented numerical threshold.
+
+Corrections: API37-incompatible Espresso reflection replaced with stable Espresso3.7/
+runner1.7/UiAutomator2.4.1; resource selection follows uptime identity during sliding
+windows and has accessible controls; SensorManager uses applicationContext across
+rotation; legacy backup disabled and all cloud/transfer domains excluded. Regression
+fixtures/scrolling/IME/SAF selectors and snooze-cleanup assertions were made reliable.
+Eight meaningful Android scenarios were added; JVM tests remain54. The annotation and
+test-count checks reject partial runner success. Raw runner completion and declared
+case counts are validated. Exploratory failures, incomplete launcher attempts and the
+one-test selector run remain preserved and are superseded by counted final results.
+
+Lint: **each flavor 0 errors, 35 warnings, 1 hint**. UseKtx12, UseTomlInstead8,
+GradleDependency7, NewerVersionAvailable4, ApplySharedPref2, StaticFieldLeak1,
+AndroidGradlePluginVersion1; AutoboxingStateCreation1 hint. Every instance has severity,
+location, relevance, runtime effect and disposition in `quality/lint-dispositions.json`
+and CSV outside Git. AlertCenter's private factory uses applicationContext; synchronous
+journal commits retain durability before alarms (physical latency remains to measure).
+Other findings are style/update notices, not suppressed to obtain a zero-warning score.
+
+Actual Android-generated PDF was exported and all three pages rendered/visually checked:
+readable Ukrainian text, chart/table/footer, no clipping in the fixture, total775 kWh,
+mean25 kWh/day. Bounded image/PDF work, cancellation propagation, CSV snapshot merge,
+forecast units/input selection and resource lifecycle were reviewed. Process CPU is
+explicitly distinguished from total device CPU. See external `quality/technical-review.txt`.
+
+Evidence: `C:\Projects\PW06-stage3-evidence-20261201`, with raw Gradle logs,
+JUnit XML/HTML, native connected reports, derived direct-run protocol XML, current
+JaCoCo HTML/XML, lint, device/runtime logs, APKs and original analyzed classes.
+`stage3-inventory.json` lists SHA-256 files; `SHA256SUMS.txt` hashes that inventory.
+The tracked compact record is [stage3-results.json](evidence/stage3-results.json).
+Exact commands are in each run's command.json and preserved orchestration scripts/logs.
+Coverage replay: invoke `tools/Invoke-Stage3Gradle.ps1 -Coverage` with tasks
+`:app:stage3JvmCoverageReport,:app:stage3AndroidCoverageReport,:app:stage3CombinedCoverageReport`
+and `-ExtraArguments @('-Ppw06AndroidCoverageDir=<current validated .ec pool>')`.
+Full Gradle normal-suite replay uses `-ScenarioSelectionFile <scenario-inventory.json>`;
+special arguments/prerequisites are captured per run. Trust-store options remain local.
+
+Unresolved Stage3 blocker: diagnose and correct post-reboot delivery/test-harness interaction and missing persisted-snooze journal entry, then rerun the affected scenario. Stage4 essentials: genuine sensor/resource behavior and OEM background restrictions;
+signed optimized release installation/signature/runtime checks; physical screenshots/
+video; final academic documentation and independent audit. External attachment SAF
+provider/permission-removal races, image-format variety, sustained memory/frame profiling
+and versions below API36 remain specific verification gaps. No physical or signed-release
+verification, advanced acceptance, push/merge/publication or Stage4 execution is claimed.
+Optional demo UI smoke was cancelled while queued at the user's prioritization request.
+
+Final Android execution totals: **62 passed / 2 failed / 16 skipped**, including repeated scenarios/phases across the final runs above. Failed reboot/persisted-snooze execution data is preserved; the current Android coverage pool contains completed passing/skipped runs (see external coverage-inputs.json). Active emulator logs are marked volatile in the inventory; frozen snapshots are hashed separately.
+
