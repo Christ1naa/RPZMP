@@ -42,7 +42,12 @@ function Marker([string]$Name) {
 }
 function Alert([int]$Id) {
     $values=Marker 'alerts'
-    return @($values['journal'] | ConvertFrom-Json | Where-Object id -eq $Id)[0]
+    # Windows PowerShell 5 emits the JSON array as one pipeline object. Materialize
+    # it before filtering so Where-Object sees individual alert records.
+    $items=$values['journal'] | ConvertFrom-Json
+    $found=@($items | Where-Object { $_.id -eq $Id })
+    if($found.Count -ne 1){throw "Expected exactly one paired journal id=$Id; found $($found.Count)."}
+    return $found[0]
 }
 function TestPhase([string]$Suffix,[string]$Class,[hashtable]$Extra) {
     $file=Join-Path $directory "$Suffix-arguments.json"
