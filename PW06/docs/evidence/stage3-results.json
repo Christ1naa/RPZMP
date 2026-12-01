@@ -1,295 +1,1235 @@
-﻿{
-    "testedSourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-    "collectedUtc":  "2026-12-01T12:21:29.1673494Z",
-    "jvm":  [
-                {
-                    "flavor":  "standard",
-                    "tests":  54,
-                    "passed":  54,
-                    "failures":  0,
-                    "errors":  0,
-                    "skipped":  0
-                },
-                {
-                    "flavor":  "demo",
-                    "tests":  54,
-                    "passed":  54,
-                    "failures":  0,
-                    "errors":  0,
-                    "skipped":  0
-                }
-            ],
-    "coverage":  [
-                     {
-                         "scope":  "Jvm",
-                         "path":  "C:\\Projects\\PW06-stage3-evidence-20261201\\final\\reports\\coverage\\stage3\\Jvm\\report.xml",
-                         "counters":  [
-                                          {
-                                              "type":  "INSTRUCTION",
-                                              "covered":  4695,
-                                              "missed":  27832,
-                                              "total":  32527,
-                                              "percent":  14.4342
-                                          },
-                                          {
-                                              "type":  "BRANCH",
-                                              "covered":  453,
-                                              "missed":  1340,
-                                              "total":  1793,
-                                              "percent":  25.2649
-                                          },
-                                          {
-                                              "type":  "LINE",
-                                              "covered":  371,
-                                              "missed":  1441,
-                                              "total":  1812,
-                                              "percent":  20.4746
-                                          },
-                                          {
-                                              "type":  "COMPLEXITY",
-                                              "covered":  315,
-                                              "missed":  1348,
-                                              "total":  1663,
-                                              "percent":  18.9417
-                                          },
-                                          {
-                                              "type":  "METHOD",
-                                              "covered":  165,
-                                              "missed":  647,
-                                              "total":  812,
-                                              "percent":  20.3202
-                                          },
-                                          {
-                                              "type":  "CLASS",
-                                              "covered":  54,
-                                              "missed":  82,
-                                              "total":  136,
-                                              "percent":  39.7059
-                                          }
-                                      ],
-                         "classes":  173,
-                         "sourceEntries":  41
-                     },
-                     {
-                         "scope":  "Android",
-                         "path":  "C:\\Projects\\PW06-stage3-evidence-20261201\\final\\reports\\coverage\\stage3\\Android\\report.xml",
-                         "counters":  [
-                                          {
-                                              "type":  "INSTRUCTION",
-                                              "covered":  28836,
-                                              "missed":  3691,
-                                              "total":  32527,
-                                              "percent":  88.6525
-                                          },
-                                          {
-                                              "type":  "BRANCH",
-                                              "covered":  1208,
-                                              "missed":  585,
-                                              "total":  1793,
-                                              "percent":  67.3731
-                                          },
-                                          {
-                                              "type":  "LINE",
-                                              "covered":  1705,
-                                              "missed":  107,
-                                              "total":  1812,
-                                              "percent":  94.0949
-                                          },
-                                          {
-                                              "type":  "COMPLEXITY",
-                                              "covered":  1066,
-                                              "missed":  597,
-                                              "total":  1663,
-                                              "percent":  64.101
-                                          },
-                                          {
-                                              "type":  "METHOD",
-                                              "covered":  732,
-                                              "missed":  80,
-                                              "total":  812,
-                                              "percent":  90.1478
-                                          },
-                                          {
-                                              "type":  "CLASS",
-                                              "covered":  135,
-                                              "missed":  1,
-                                              "total":  136,
-                                              "percent":  99.2647
-                                          }
-                                      ],
-                         "classes":  173,
-                         "sourceEntries":  41
-                     },
-                     {
-                         "scope":  "Combined",
-                         "path":  "C:\\Projects\\PW06-stage3-evidence-20261201\\final\\reports\\coverage\\stage3\\Combined\\report.xml",
-                         "counters":  [
-                                          {
-                                              "type":  "INSTRUCTION",
-                                              "covered":  29353,
-                                              "missed":  3174,
-                                              "total":  32527,
-                                              "percent":  90.242
-                                          },
-                                          {
-                                              "type":  "BRANCH",
-                                              "covered":  1316,
-                                              "missed":  477,
-                                              "total":  1793,
-                                              "percent":  73.3965
-                                          },
-                                          {
-                                              "type":  "LINE",
-                                              "covered":  1718,
-                                              "missed":  94,
-                                              "total":  1812,
-                                              "percent":  94.8124
-                                          },
-                                          {
-                                              "type":  "COMPLEXITY",
-                                              "covered":  1170,
-                                              "missed":  493,
-                                              "total":  1663,
-                                              "percent":  70.3548
-                                          },
-                                          {
-                                              "type":  "METHOD",
-                                              "covered":  739,
-                                              "missed":  73,
-                                              "total":  812,
-                                              "percent":  91.0099
-                                          },
-                                          {
-                                              "type":  "CLASS",
-                                              "covered":  135,
-                                              "missed":  1,
-                                              "total":  136,
-                                              "percent":  99.2647
-                                          }
-                                      ],
-                         "classes":  173,
-                         "sourceEntries":  41
-                     }
-                 ],
-    "scope":  "All original standardDebug production Kotlin bytecode; no manual production exclusions. Combined is a union of standard JVM probes and current Android probes, not a sum of XML reports. Historical/exploratory reports remain separate.",
-    "unresolved":  [
-                       "Reboot verify failed: notification remained SCHEDULED, expected SHOWN. Instrumentation force-stop interaction must be investigated.",
-                       "Persisted-snooze phase failed: referenced journal entry absent (NoSuchElementException). Fixture/journal retention must be investigated."
-                   ],
-    "evidenceRoot":  "C:\\Projects\\PW06-stage3-evidence-20261201",
-    "android":  [
-                    {
-                        "run":  "final-api37-counted",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5556",
-                        "passed":  27,
-                        "failed":  0,
-                        "skipped":  0,
-                        "excludedGuarded":  8
-                    },
-                    {
-                        "run":  "final-api37-guarded-ready",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5556",
-                        "passed":  0,
-                        "failed":  0,
-                        "skipped":  8
-                    },
-                    {
-                        "run":  "final-api36-source22b",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5558",
-                        "passed":  27,
-                        "failed":  0,
-                        "skipped":  8
-                    },
-                    {
-                        "run":  "final-api36-permission-denied",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5558",
-                        "passed":  2,
-                        "failed":  0,
-                        "skipped":  0
-                    },
-                    {
-                        "run":  "final-api36-virtual-sensors",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5558",
-                        "passed":  3,
-                        "failed":  0,
-                        "skipped":  0
-                    },
-                    {
-                        "run":  "final-api36-reboot-prepare",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5558",
-                        "passed":  1,
-                        "failed":  0,
-                        "skipped":  0
-                    },
-                    {
-                        "run":  "final-api36-reboot-verify",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5558",
-                        "passed":  0,
-                        "failed":  1,
-                        "skipped":  0
-                    },
-                    {
-                        "run":  "final-api36-persisted-snooze",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5558",
-                        "passed":  0,
-                        "failed":  1,
-                        "skipped":  0
-                    },
-                    {
-                        "run":  "final-api36-channel-blocked",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5558",
-                        "passed":  1,
-                        "failed":  0,
-                        "skipped":  0
-                    },
-                    {
-                        "run":  "final-api37-ui-snooze",
-                        "sourceCommit":  "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
-                        "device":  "emulator-5556",
-                        "passed":  1,
-                        "failed":  0,
-                        "skipped":  0
-                    }
-                ],
-    "inventorySha256":  "5e888673cc665b195eae0ae8b5496f2e690e0dc01f0c267a3faffc50f802c592",
-    "physicalDeviceVerified":  false,
-    "signedReleaseVerified":  false,
-    "optionalDemoSmoke":  "Cancelled while queued, never executed; both demo APKs compiled and demo JVM54 passed",
-    "androidExecutionTotals":  {
-                                   "passed":  62,
-                                   "failed":  2,
-                                   "skipped":  16,
-                                   "note":  "Final runs only; repeated scenarios/phases included. Launcher failures and exploratory runs retained separately."
-                               },
-    "debugArtifactHashes":  [
-                                {
-                                    "file":  "app-demo-debug-androidTest.apk",
-                                    "bytes":  1262613,
-                                    "sha256":  "7358c76f1f2a4fffbbdf655d8173506cbfdf2f0654709ebab91598d5bb6e6fcf"
-                                },
-                                {
-                                    "file":  "app-demo-debug.apk",
-                                    "bytes":  19345044,
-                                    "sha256":  "76eb822a4be3b1b704f2234f9fe4c697fda102c1eae626c0efcdf42c710b1ce2"
-                                },
-                                {
-                                    "file":  "app-standard-debug-androidTest.apk",
-                                    "bytes":  1262613,
-                                    "sha256":  "d7c6cbd3f338b071dc899db5432f7a34a3078a049672b2339590c9bc54944755"
-                                },
-                                {
-                                    "file":  "app-standard-debug.apk",
-                                    "bytes":  14303771,
-                                    "sha256":  "a31b5c393571317d45aad350a21bae4bbeb5a81cfc7280a9fa6a703f1b5d718f"
-                                }
-                            ]
+{
+  "stage3Closed": true,
+  "unresolvedStage3": [],
+  "testedHarnessCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+  "productionSourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+  "productionTree": "ee910c2761cb2475bc240fdbaeebb441ffbcc35d",
+  "productionChanged": false,
+  "jvm": [
+    {
+      "flavor": "standard",
+      "tests": 54,
+      "passed": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "flavor": "demo",
+      "tests": 54,
+      "passed": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "jvmRerun": false,
+  "androidScenarioStatus": {
+    "passed": 35,
+    "failed": 0,
+    "blocked": 0,
+    "note": "Distinct scenarios across retained unchanged tests and refreshed reliability evidence; not a new whole-suite run."
+  },
+  "refreshedReliabilityTotals": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "blocked": 0
+  },
+  "coverage": [
+    {
+      "scope": "Jvm",
+      "xml": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\reports\\coverage\\stage3\\Jvm\\report.xml",
+      "sha256": "8300b62b573ca1649b3a3c31bc0edcb763016da23abee584d71ef2111a423665",
+      "counters": [
+        {
+          "type": "INSTRUCTION",
+          "covered": 4695,
+          "missed": 27832,
+          "total": 32527,
+          "percent": 14.4342
+        },
+        {
+          "type": "BRANCH",
+          "covered": 453,
+          "missed": 1340,
+          "total": 1793,
+          "percent": 25.2649
+        },
+        {
+          "type": "LINE",
+          "covered": 371,
+          "missed": 1441,
+          "total": 1812,
+          "percent": 20.4746
+        },
+        {
+          "type": "COMPLEXITY",
+          "covered": 315,
+          "missed": 1348,
+          "total": 1663,
+          "percent": 18.9417
+        },
+        {
+          "type": "METHOD",
+          "covered": 165,
+          "missed": 647,
+          "total": 812,
+          "percent": 20.3202
+        },
+        {
+          "type": "CLASS",
+          "covered": 54,
+          "missed": 82,
+          "total": 136,
+          "percent": 39.7059
+        }
+      ],
+      "classEntries": 173,
+      "sourceEntries": 41
+    },
+    {
+      "scope": "Android",
+      "xml": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\reports\\coverage\\stage3\\Android\\report.xml",
+      "sha256": "00f31664ccdbecda77bfc59ba41a7c3b0351f170481a5bb09d0ac598e66ae903",
+      "counters": [
+        {
+          "type": "INSTRUCTION",
+          "covered": 28836,
+          "missed": 3691,
+          "total": 32527,
+          "percent": 88.6525
+        },
+        {
+          "type": "BRANCH",
+          "covered": 1209,
+          "missed": 584,
+          "total": 1793,
+          "percent": 67.4289
+        },
+        {
+          "type": "LINE",
+          "covered": 1705,
+          "missed": 107,
+          "total": 1812,
+          "percent": 94.0949
+        },
+        {
+          "type": "COMPLEXITY",
+          "covered": 1067,
+          "missed": 596,
+          "total": 1663,
+          "percent": 64.1612
+        },
+        {
+          "type": "METHOD",
+          "covered": 732,
+          "missed": 80,
+          "total": 812,
+          "percent": 90.1478
+        },
+        {
+          "type": "CLASS",
+          "covered": 135,
+          "missed": 1,
+          "total": 136,
+          "percent": 99.2647
+        }
+      ],
+      "classEntries": 173,
+      "sourceEntries": 41
+    },
+    {
+      "scope": "Combined",
+      "xml": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\reports\\coverage\\stage3\\Combined\\report.xml",
+      "sha256": "0d3371c443d7305ef0a24e4d34ded4a8b08fe9ef80e710b27dc39158fecab3e5",
+      "counters": [
+        {
+          "type": "INSTRUCTION",
+          "covered": 29353,
+          "missed": 3174,
+          "total": 32527,
+          "percent": 90.242
+        },
+        {
+          "type": "BRANCH",
+          "covered": 1316,
+          "missed": 477,
+          "total": 1793,
+          "percent": 73.3965
+        },
+        {
+          "type": "LINE",
+          "covered": 1718,
+          "missed": 94,
+          "total": 1812,
+          "percent": 94.8124
+        },
+        {
+          "type": "COMPLEXITY",
+          "covered": 1170,
+          "missed": 493,
+          "total": 1663,
+          "percent": 70.3548
+        },
+        {
+          "type": "METHOD",
+          "covered": 739,
+          "missed": 73,
+          "total": 812,
+          "percent": 91.0099
+        },
+        {
+          "type": "CLASS",
+          "covered": 135,
+          "missed": 1,
+          "total": 136,
+          "percent": 99.2647
+        }
+      ],
+      "classEntries": 173,
+      "sourceEntries": 41
+    }
+  ],
+  "lint": {
+    "standard": {
+      "errors": 0,
+      "warnings": 35,
+      "hints": 1
+    },
+    "demo": {
+      "errors": 0,
+      "warnings": 35,
+      "hints": 1
+    },
+    "rerun": false,
+    "reason": "Production, dependencies and lint configuration unchanged; reviewed prior reports retained."
+  },
+  "evidenceRoot": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa",
+  "inventory": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\closure-inventory.json",
+  "remainingStage4": [
+    "Genuine sensor motion/calibration and device CPU/battery/resource behavior",
+    "OEM Doze/background/reboot and notification permission/action behavior on a physical device",
+    "Signed optimized release signatures, install and key workflows for standard/demo",
+    "External attachment provider/URI permission-removal races and image-format variety",
+    "Sustained memory/frame profiling, physical screenshots/video, academic documentation and independent audit"
+  ],
+  "physicalDeviceVerified": false,
+  "signedReleaseVerified": false,
+  "stage4Started": false,
+  "closure": {
+    "closedUtc": "2026-12-01T13:04:57.262496+00:00",
+    "harnessCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+    "productionSourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+    "productionTree": "ee910c2761cb2475bc240fdbaeebb441ffbcc35d",
+    "unchangedProductionClassFiles": 197,
+    "productionChanged": false,
+    "jvm": [
+      {
+        "flavor": "standard",
+        "tests": 54,
+        "passed": 54,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "flavor": "demo",
+        "tests": 54,
+        "passed": 54,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "jvmRerun": false,
+    "jvmXmlIdentity": [
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.data.ReadingFilesTest.xml",
+        "sha256": "f9aceadef6dd486be3bbb44f49eaa5406d4dd9d83be518ba8e44c69efa653d7d"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.data.ResourceHistoryTest.xml",
+        "sha256": "56c5bf92377e4026936cdccf63d45fb7ee6c5a0ba3c4390681fb43884201668e"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.data.SensorPipelineTest.xml",
+        "sha256": "536b8b027989bb306b252101ee527b8ae709838b8a9abed6906ebd05447d87f5"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.AdvancedFeaturesTest.xml",
+        "sha256": "e2199724eb901e90bc1a8a1246ee5d6b1ad02e56a6adc5288f0401ae8e30dca6"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.DailyEnergyForecastTest.xml",
+        "sha256": "98b2a8150ce69eb97771fab89eff5b382b36c56075b23b25c5b9132ef95f1a70"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.DeviceResourcesTest.xml",
+        "sha256": "7aeb7502dae4b52faabf027bb4ec5f6d6d1e97c7fc15c0e68890802033264fe9"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.EnergyReportTest.xml",
+        "sha256": "6cbeee28ba83e2aa814fcb8507e66fd51f28075a90048bee7ecaa6065b5a75d0"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.EnergySeriesTest.xml",
+        "sha256": "1a4300f7d86614dd06eeeb3763dcbc96a369894f1b9d40762fe0044999097956"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.ReadingFilterTest.xml",
+        "sha256": "3e6b2269ca7b94a75968b36451b7cde52ec16b81cfb858c2ae3e9fe972e0639d"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testDemoDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.ui.ForecastViewModelTest.xml",
+        "sha256": "cdc34973ce12a505d3f60faa14eb582f1bd32447a88a915301759f9f99438603"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.data.ReadingFilesTest.xml",
+        "sha256": "6907afedcf9a8e1e1ff0807dba8caf3b8b47179b389a8562a1c5dae47db287a8"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.data.ResourceHistoryTest.xml",
+        "sha256": "c5c70a5ad88336716d9c6020fc94de2e6926e5eab87c09890eeb6aa97dabd2a5"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.data.SensorPipelineTest.xml",
+        "sha256": "9d2bf8e72e174119c62846b2be185be9112d9b6526cf46af44fa3df74a0e9ca4"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.AdvancedFeaturesTest.xml",
+        "sha256": "f125342304e23e2d5ad938d9de88cba34ab6c25b0e122f711af315437d93a4ff"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.DailyEnergyForecastTest.xml",
+        "sha256": "7e1b772962728f9605c365d35a066fd3fd3be2d23159c3f52e6be80ea7a6b1c7"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.DeviceResourcesTest.xml",
+        "sha256": "504692eb5c19959d8520559a0d190cecc77820262624b76f6ec5ca6369e354d5"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.EnergyReportTest.xml",
+        "sha256": "04edd74141ab5e5b67366208c09002a305b51db7c05653ac469fed2c22851387"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.EnergySeriesTest.xml",
+        "sha256": "dedee29f027fe3e1c98a6a9f424b169cd559891d25b8574454d6465f0ff8fe2c"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.domain.ReadingFilterTest.xml",
+        "sha256": "abdc1f1a024fd56dd0502175b57fcdade3e51514f1a488eafcf590516b741d0b"
+      },
+      {
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\jvm-xml\\testStandardDebugUnitTest\\TEST-ua.kpi.energyforecast.pw06.ui.ForecastViewModelTest.xml",
+        "sha256": "d423db9025576286ad289c5614cb0ac971b6bde396334e00f89d1557cf610d1a"
+      }
+    ],
+    "refreshedReliabilityExecutions": [
+      {
+        "run": "closure-api36-reboot-prepare",
+        "sourceCommit": "f7c003b73bafb4ca540600d987ba01653796b3d3",
+        "serial": "emulator-5558",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "detail": null,
+            "status": 0,
+            "class": "ua.kpi.energyforecast.pw06.ReliabilityDeviceTest",
+            "test": "persistedSettingsAndRebootDelivery"
+          }
+        ]
+      },
+      {
+        "run": "closure-api36-completed-reboot-verify",
+        "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+        "serial": "emulator-5558",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "detail": null,
+            "status": 0,
+            "class": "ua.kpi.energyforecast.pw06.ReliabilityDeviceTest",
+            "test": "persistedSettingsAndRebootDelivery"
+          }
+        ]
+      },
+      {
+        "run": "closure-api36-completed-snooze-cycle",
+        "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+        "serial": "emulator-5558",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "detail": null,
+            "status": 0,
+            "class": "ua.kpi.energyforecast.pw06.SnoozeDeliveryDeviceTest",
+            "test": "snoozedSystemActionActuallyDeliversAgainAfterFiveMinutes"
+          }
+        ]
+      },
+      {
+        "run": "closure-api36-persisted-retry",
+        "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+        "serial": "emulator-5558",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "detail": null,
+            "status": 0,
+            "class": "ua.kpi.energyforecast.pw06.SnoozeDeliveryDeviceTest",
+            "test": "snoozedSystemActionActuallyDeliversAgainAfterFiveMinutes"
+          }
+        ]
+      },
+      {
+        "run": "closure-api37-reboot-prepare",
+        "sourceCommit": "f7c003b73bafb4ca540600d987ba01653796b3d3",
+        "serial": "emulator-5556",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "detail": null,
+            "status": 0,
+            "class": "ua.kpi.energyforecast.pw06.ReliabilityDeviceTest",
+            "test": "persistedSettingsAndRebootDelivery"
+          }
+        ]
+      },
+      {
+        "run": "closure-api37-completed-reboot-verify",
+        "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+        "serial": "emulator-5556",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "detail": null,
+            "status": 0,
+            "class": "ua.kpi.energyforecast.pw06.ReliabilityDeviceTest",
+            "test": "persistedSettingsAndRebootDelivery"
+          }
+        ]
+      },
+      {
+        "run": "closure-api37-completed-snooze-cycle",
+        "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+        "serial": "emulator-5556",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "detail": null,
+            "status": 0,
+            "class": "ua.kpi.energyforecast.pw06.SnoozeDeliveryDeviceTest",
+            "test": "snoozedSystemActionActuallyDeliversAgainAfterFiveMinutes"
+          }
+        ]
+      },
+      {
+        "run": "closure-api37-persisted-retry",
+        "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+        "serial": "emulator-5556",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "tests": [
+          {
+            "detail": null,
+            "status": 0,
+            "class": "ua.kpi.energyforecast.pw06.SnoozeDeliveryDeviceTest",
+            "test": "snoozedSystemActionActuallyDeliversAgainAfterFiveMinutes"
+          }
+        ]
+      }
+    ],
+    "reliabilityTotals": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "blocked": 0
+    },
+    "androidScenarioStatus": {
+      "passed": 35,
+      "failed": 0,
+      "blocked": 0,
+      "note": "Distinct scenarios across retained unchanged tests and refreshed reliability evidence; not a new whole-suite run."
+    },
+    "androidScenarioEvidence": {
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#chartsComponentsAndRotation": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#notificationActionsUseSystemPendingIntentsAndPersistState": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#sensorSettingsSurviveRepositoryRecreation": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#categoryDisableCancelsAllPendingAndBlocksNewEvents": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#largeFontLandscapeAndSensorSelectionRemainReachable": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#chartModesZoomAndCategoryTooltip": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#physicalSensorsAndQueryScreenshots": [
+        {
+          "run": "final-api36-virtual-sensors",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#physicalReportSupplement": [
+        {
+          "run": "final-api36-virtual-sensors",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#physicalThresholdEvidence": [
+        {
+          "run": "final-api36-virtual-sensors",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#physicalPermissionDeniedEvidence": [
+        {
+          "run": "final-api36-permission-denied",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AdvancedDeviceTest#physicalSnoozeAndConfirmEvidence": [
+        {
+          "run": "final-api37-ui-snooze",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AndroidSensorBackendTest#platformAvailabilityAndStreamsAreConsistent": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.AndroidSensorBackendTest#twoAvailableSensorsProduceValidatedLiveReadings": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.DeliveryDeviceTest#alarmDeliversAfterRequestedTime": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.DocumentPickerDeviceTest#csvAndJsonPassThroughTheSystemDocumentPickerAndExport": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.DocumentsDeviceTest#rejectedFormatsLeaveNoPartialAttachmentOrDamageToTheHealthyFile": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.DocumentsDeviceTest#missingContentAndInvalidMetadataAreIsolatedWithoutDeletingFiles": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.DocumentsDeviceTest#unreadableMetadataDoesNotHideOtherAttachments": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.DocumentsDeviceTest#reportRendersAllPagesAndSurvivesAttachmentRename": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.DocumentsDeviceTest#photosAreSampledAndWordTextSurvivesZipImport": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ForecastWorkflowDeviceTest#objectSelectionManualEntryAndHorizonUpdateThePersistedForecast": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.GalleryWorkflowDeviceTest#galleryRenamesFiltersSortsAndPreviewsItsImportedPhoto": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.NotificationPolicyDeviceTest#blockedChannelIsReportedWithoutFalseDelivery": [
+        {
+          "run": "final-api36-channel-blocked",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.NotificationPolicyDeviceTest#sensorCooldownSuppressesRepeatedTestFixtures": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.PermissionDeniedDeviceTest#deniedPermissionIsRecordedWithoutFalseDelivery": [
+        {
+          "run": "final-api36-permission-denied",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ReadingsWorkflowDeviceTest#csvJsonExportAndInternalSnapshotRoundTripThroughTheResolver": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ReadingsWorkflowDeviceTest#damagedHistoryRejectsInvalidRecoveryAndPreservesOriginalBytesOnSuccess": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ReadingsWorkflowDeviceTest#rejectedImportPreservesThePreviousSnapshotAndTheSavedFile": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ReadingsWorkflowDeviceTest#composeAddsReadingAndShowsItInTheResultList": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ReliabilityDeviceTest#persistedSettingsAndRebootDelivery": [
+        {
+          "run": "closure-api36-reboot-prepare",
+          "sourceCommit": "f7c003b73bafb4ca540600d987ba01653796b3d3",
+          "status": "passed"
+        },
+        {
+          "run": "closure-api36-completed-reboot-verify",
+          "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+          "status": "passed"
+        },
+        {
+          "run": "closure-api37-reboot-prepare",
+          "sourceCommit": "f7c003b73bafb4ca540600d987ba01653796b3d3",
+          "status": "passed"
+        },
+        {
+          "run": "closure-api37-completed-reboot-verify",
+          "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ReportWorkflowDeviceTest#generateAndOpenAllThreePagesInsideTheApplication": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ResourceHistorySelectionDeviceTest#constantValuesUseCurrentSampleIdentitiesWhenTheWindowSlides": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ResourcesUiDeviceTest#historyHasAccessibleSelectionAndStopsCollectingWhenLeavingTheScreen": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.ResourcesUiDeviceTest#selectedThemeSurvivesActivityRecreation": [
+        {
+          "run": "final-api36-source22b",
+          "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+          "status": "passed"
+        }
+      ],
+      "ua.kpi.energyforecast.pw06.SnoozeDeliveryDeviceTest#snoozedSystemActionActuallyDeliversAgainAfterFiveMinutes": [
+        {
+          "run": "closure-api36-completed-snooze-cycle",
+          "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+          "status": "passed"
+        },
+        {
+          "run": "closure-api36-persisted-retry",
+          "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+          "status": "passed"
+        },
+        {
+          "run": "closure-api37-completed-snooze-cycle",
+          "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+          "status": "passed"
+        },
+        {
+          "run": "closure-api37-persisted-retry",
+          "sourceCommit": "e627560c5ff8e824acaad6e9b995d024aa98c635",
+          "status": "passed"
+        }
+      ]
+    },
+    "historicalDefaultGuardSkips": 16,
+    "supersededFailures": [
+      "final-api36-reboot-verify",
+      "final-api36-persisted-snooze"
+    ],
+    "coverage": [
+      {
+        "scope": "Jvm",
+        "xml": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\reports\\coverage\\stage3\\Jvm\\report.xml",
+        "sha256": "8300b62b573ca1649b3a3c31bc0edcb763016da23abee584d71ef2111a423665",
+        "counters": [
+          {
+            "type": "INSTRUCTION",
+            "covered": 4695,
+            "missed": 27832,
+            "total": 32527,
+            "percent": 14.4342
+          },
+          {
+            "type": "BRANCH",
+            "covered": 453,
+            "missed": 1340,
+            "total": 1793,
+            "percent": 25.2649
+          },
+          {
+            "type": "LINE",
+            "covered": 371,
+            "missed": 1441,
+            "total": 1812,
+            "percent": 20.4746
+          },
+          {
+            "type": "COMPLEXITY",
+            "covered": 315,
+            "missed": 1348,
+            "total": 1663,
+            "percent": 18.9417
+          },
+          {
+            "type": "METHOD",
+            "covered": 165,
+            "missed": 647,
+            "total": 812,
+            "percent": 20.3202
+          },
+          {
+            "type": "CLASS",
+            "covered": 54,
+            "missed": 82,
+            "total": 136,
+            "percent": 39.7059
+          }
+        ],
+        "classEntries": 173,
+        "sourceEntries": 41
+      },
+      {
+        "scope": "Android",
+        "xml": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\reports\\coverage\\stage3\\Android\\report.xml",
+        "sha256": "00f31664ccdbecda77bfc59ba41a7c3b0351f170481a5bb09d0ac598e66ae903",
+        "counters": [
+          {
+            "type": "INSTRUCTION",
+            "covered": 28836,
+            "missed": 3691,
+            "total": 32527,
+            "percent": 88.6525
+          },
+          {
+            "type": "BRANCH",
+            "covered": 1209,
+            "missed": 584,
+            "total": 1793,
+            "percent": 67.4289
+          },
+          {
+            "type": "LINE",
+            "covered": 1705,
+            "missed": 107,
+            "total": 1812,
+            "percent": 94.0949
+          },
+          {
+            "type": "COMPLEXITY",
+            "covered": 1067,
+            "missed": 596,
+            "total": 1663,
+            "percent": 64.1612
+          },
+          {
+            "type": "METHOD",
+            "covered": 732,
+            "missed": 80,
+            "total": 812,
+            "percent": 90.1478
+          },
+          {
+            "type": "CLASS",
+            "covered": 135,
+            "missed": 1,
+            "total": 136,
+            "percent": 99.2647
+          }
+        ],
+        "classEntries": 173,
+        "sourceEntries": 41
+      },
+      {
+        "scope": "Combined",
+        "xml": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\runs\\closure-coverage\\reports\\coverage\\stage3\\Combined\\report.xml",
+        "sha256": "0d3371c443d7305ef0a24e4d34ded4a8b08fe9ef80e710b27dc39158fecab3e5",
+        "counters": [
+          {
+            "type": "INSTRUCTION",
+            "covered": 29353,
+            "missed": 3174,
+            "total": 32527,
+            "percent": 90.242
+          },
+          {
+            "type": "BRANCH",
+            "covered": 1316,
+            "missed": 477,
+            "total": 1793,
+            "percent": 73.3965
+          },
+          {
+            "type": "LINE",
+            "covered": 1718,
+            "missed": 94,
+            "total": 1812,
+            "percent": 94.8124
+          },
+          {
+            "type": "COMPLEXITY",
+            "covered": 1170,
+            "missed": 493,
+            "total": 1663,
+            "percent": 70.3548
+          },
+          {
+            "type": "METHOD",
+            "covered": 739,
+            "missed": 73,
+            "total": 812,
+            "percent": 91.0099
+          },
+          {
+            "type": "CLASS",
+            "covered": 135,
+            "missed": 1,
+            "total": 136,
+            "percent": 99.2647
+          }
+        ],
+        "classEntries": 173,
+        "sourceEntries": 41
+      }
+    ],
+    "coverageScope": "All original standardDebug production Kotlin bytecode; no manual production exclusions. Union of compatible JVM and Android probes, not XML sums. External boot observation is separate runtime evidence, not automatically a measured boot-process coverage probe.",
+    "lint": {
+      "standard": {
+        "errors": 0,
+        "warnings": 35,
+        "hints": 1
+      },
+      "demo": {
+        "errors": 0,
+        "warnings": 35,
+        "hints": 1
+      },
+      "rerun": false,
+      "reason": "Production, dependencies and lint configuration unchanged; reviewed prior reports retained."
+    },
+    "physicalDeviceVerified": false,
+    "signedReleaseVerified": false,
+    "stage3Closed": true,
+    "stage4Started": false,
+    "evidenceRoot": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa",
+    "inventory": "C:\\Projects\\PW06-stage3-evidence-20261201\\closure-4ef4bfa\\closure-inventory.json",
+    "rootCauses": {
+      "persistedSnooze": "Harness searched revision 1 after cleanup CANCEL had advanced SNOOZE revision 1 to 2. Original cancelled entries are present, not lost. Non-unique title/order lookup was also unsafe; paired token/id prerequisites now required.",
+      "reboot": "Harness started target instrumentation while awaiting boot delivery and used an unsupported four-minute deadline for an inexact alarm. AOSP/recorded lifecycle force-stops make target instrumentation an intrusive observer. Same unchanged production bytecode restored and naturally delivered on both APIs under passive observation. Original logs do not establish which individual restart versus permitted scheduling delay caused the historic timeout; cancellation at instrumentation finish is not universal (pending alarms survived prepare in the closure run). No production defect reproduced."
+    },
+    "remaining": [
+      "Genuine sensor motion/calibration and device CPU/battery/resource behavior",
+      "OEM Doze/background/reboot and notification permission/action behavior on a physical device",
+      "Signed optimized release signatures, install and key workflows for standard/demo",
+      "External attachment provider/URI permission-removal races and image-format variety",
+      "Sustained memory/frame profiling, physical screenshots/video, academic documentation and independent audit"
+    ]
+  },
+  "historicalInitialStage3": {
+    "testedSourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+    "collectedUtc": "2026-12-01T12:21:29.1673494Z",
+    "jvm": [
+      {
+        "flavor": "standard",
+        "tests": 54,
+        "passed": 54,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "flavor": "demo",
+        "tests": 54,
+        "passed": 54,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "coverage": [
+      {
+        "scope": "Jvm",
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\final\\reports\\coverage\\stage3\\Jvm\\report.xml",
+        "counters": [
+          {
+            "type": "INSTRUCTION",
+            "covered": 4695,
+            "missed": 27832,
+            "total": 32527,
+            "percent": 14.4342
+          },
+          {
+            "type": "BRANCH",
+            "covered": 453,
+            "missed": 1340,
+            "total": 1793,
+            "percent": 25.2649
+          },
+          {
+            "type": "LINE",
+            "covered": 371,
+            "missed": 1441,
+            "total": 1812,
+            "percent": 20.4746
+          },
+          {
+            "type": "COMPLEXITY",
+            "covered": 315,
+            "missed": 1348,
+            "total": 1663,
+            "percent": 18.9417
+          },
+          {
+            "type": "METHOD",
+            "covered": 165,
+            "missed": 647,
+            "total": 812,
+            "percent": 20.3202
+          },
+          {
+            "type": "CLASS",
+            "covered": 54,
+            "missed": 82,
+            "total": 136,
+            "percent": 39.7059
+          }
+        ],
+        "classes": 173,
+        "sourceEntries": 41
+      },
+      {
+        "scope": "Android",
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\final\\reports\\coverage\\stage3\\Android\\report.xml",
+        "counters": [
+          {
+            "type": "INSTRUCTION",
+            "covered": 28836,
+            "missed": 3691,
+            "total": 32527,
+            "percent": 88.6525
+          },
+          {
+            "type": "BRANCH",
+            "covered": 1208,
+            "missed": 585,
+            "total": 1793,
+            "percent": 67.3731
+          },
+          {
+            "type": "LINE",
+            "covered": 1705,
+            "missed": 107,
+            "total": 1812,
+            "percent": 94.0949
+          },
+          {
+            "type": "COMPLEXITY",
+            "covered": 1066,
+            "missed": 597,
+            "total": 1663,
+            "percent": 64.101
+          },
+          {
+            "type": "METHOD",
+            "covered": 732,
+            "missed": 80,
+            "total": 812,
+            "percent": 90.1478
+          },
+          {
+            "type": "CLASS",
+            "covered": 135,
+            "missed": 1,
+            "total": 136,
+            "percent": 99.2647
+          }
+        ],
+        "classes": 173,
+        "sourceEntries": 41
+      },
+      {
+        "scope": "Combined",
+        "path": "C:\\Projects\\PW06-stage3-evidence-20261201\\final\\reports\\coverage\\stage3\\Combined\\report.xml",
+        "counters": [
+          {
+            "type": "INSTRUCTION",
+            "covered": 29353,
+            "missed": 3174,
+            "total": 32527,
+            "percent": 90.242
+          },
+          {
+            "type": "BRANCH",
+            "covered": 1316,
+            "missed": 477,
+            "total": 1793,
+            "percent": 73.3965
+          },
+          {
+            "type": "LINE",
+            "covered": 1718,
+            "missed": 94,
+            "total": 1812,
+            "percent": 94.8124
+          },
+          {
+            "type": "COMPLEXITY",
+            "covered": 1170,
+            "missed": 493,
+            "total": 1663,
+            "percent": 70.3548
+          },
+          {
+            "type": "METHOD",
+            "covered": 739,
+            "missed": 73,
+            "total": 812,
+            "percent": 91.0099
+          },
+          {
+            "type": "CLASS",
+            "covered": 135,
+            "missed": 1,
+            "total": 136,
+            "percent": 99.2647
+          }
+        ],
+        "classes": 173,
+        "sourceEntries": 41
+      }
+    ],
+    "scope": "All original standardDebug production Kotlin bytecode; no manual production exclusions. Combined is a union of standard JVM probes and current Android probes, not a sum of XML reports. Historical/exploratory reports remain separate.",
+    "unresolved": [
+      "Reboot verify failed: notification remained SCHEDULED, expected SHOWN. Instrumentation force-stop interaction must be investigated.",
+      "Persisted-snooze phase failed: referenced journal entry absent (NoSuchElementException). Fixture/journal retention must be investigated."
+    ],
+    "evidenceRoot": "C:\\Projects\\PW06-stage3-evidence-20261201",
+    "android": [
+      {
+        "run": "final-api37-counted",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5556",
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "excludedGuarded": 8
+      },
+      {
+        "run": "final-api37-guarded-ready",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5556",
+        "passed": 0,
+        "failed": 0,
+        "skipped": 8
+      },
+      {
+        "run": "final-api36-source22b",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5558",
+        "passed": 27,
+        "failed": 0,
+        "skipped": 8
+      },
+      {
+        "run": "final-api36-permission-denied",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5558",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run": "final-api36-virtual-sensors",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5558",
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run": "final-api36-reboot-prepare",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5558",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run": "final-api36-reboot-verify",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5558",
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      {
+        "run": "final-api36-persisted-snooze",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5558",
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      },
+      {
+        "run": "final-api36-channel-blocked",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5558",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "run": "final-api37-ui-snooze",
+        "sourceCommit": "22b87bf15529c8b2b8671fae166ed7fe8ea0877a",
+        "device": "emulator-5556",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "inventorySha256": "5e888673cc665b195eae0ae8b5496f2e690e0dc01f0c267a3faffc50f802c592",
+    "physicalDeviceVerified": false,
+    "signedReleaseVerified": false,
+    "optionalDemoSmoke": "Cancelled while queued, never executed; both demo APKs compiled and demo JVM54 passed",
+    "androidExecutionTotals": {
+      "passed": 62,
+      "failed": 2,
+      "skipped": 16,
+      "note": "Final runs only; repeated scenarios/phases included. Launcher failures and exploratory runs retained separately."
+    },
+    "debugArtifactHashes": [
+      {
+        "file": "app-demo-debug-androidTest.apk",
+        "bytes": 1262613,
+        "sha256": "7358c76f1f2a4fffbbdf655d8173506cbfdf2f0654709ebab91598d5bb6e6fcf"
+      },
+      {
+        "file": "app-demo-debug.apk",
+        "bytes": 19345044,
+        "sha256": "76eb822a4be3b1b704f2234f9fe4c697fda102c1eae626c0efcdf42c710b1ce2"
+      },
+      {
+        "file": "app-standard-debug-androidTest.apk",
+        "bytes": 1262613,
+        "sha256": "d7c6cbd3f338b071dc899db5432f7a34a3078a049672b2339590c9bc54944755"
+      },
+      {
+        "file": "app-standard-debug.apk",
+        "bytes": 14303771,
+        "sha256": "a31b5c393571317d45aad350a21bae4bbeb5a81cfc7280a9fa6a703f1b5d718f"
+      }
+    ]
+  }
 }

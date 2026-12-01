@@ -75,3 +75,19 @@ work and the advanced grade are not declared complete.
   Existing Stage1 backup and Stage2 evidence remain untouched. Local commits only.
 - Stage4 entry is conditional on resolving reboot delivery and persisted-snooze verification; physical and signed optimized-release verification, documentation
   completion and independent audit. No advanced acceptance or final academic report.
+
+## Stage 3 closed — reliability addendum, 2026-12-01
+
+- Both previous failures classified as harness/timing defects; production unchanged.
+  Snooze journal entries existed at revision2; exact token/id pairing replaces the
+  stale revision1/title lookup. Reboot is observed externally before target verifier.
+- API36 andAPI37: reboot prepare/verify and actual snooze/persisted phases all passed:
+  8/8 fresh executions; 0 failed/skipped/blocked. All35 distinct Android scenarios have
+  passing evidence across retained unchanged tests and refreshed reliability phases.
+- JVM54/54 per flavor reused with identical production class files and raw XML hashes.
+  Coverage refreshed; lint findings retained/reviewed. Counts/scope in verification.md.
+- Exploratory failures and historical16 default guard skips remain preserved.
+  Evidence addendum: C:\Projects\PW06-stage3-evidence-20261201\closure-4ef4bfa.
+- Stage4 ready for physical and signed optimized-release verification, real evidence,
+  final academic documentation and independent audit. Stage4 has not started; the
+  complete practical work and advanced acceptance are not declared finished.

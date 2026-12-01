@@ -276,3 +276,103 @@ Optional demo UI smoke was cancelled while queued at the user's prioritization r
 
 Final Android execution totals: **62 passed / 2 failed / 16 skipped**, including repeated scenarios/phases across the final runs above. Failed reboot/persisted-snooze execution data is preserved; the current Android coverage pool contains completed passing/skipped runs (see external coverage-inputs.json). Active emulator logs are marked volatile in the inventory; frozen snapshots are hashed separately.
 
+
+## Stage 3 reliability closure — 2026-12-01
+
+This closure supersedes the two unresolved failures in the preceding historical run.
+Test changes: `f7c003b73bafb4ca540600d987ba01653796b3d3`; final host harness:
+`e627560c5ff8e824acaad6e9b995d024aa98c635`. No production code, dependencies or
+Gradle configuration changed. The production tree and all 197 raw production class
+files match `22b87bf15529c8b2b8671fae166ed7fe8ea0877a` exactly.
+
+**Persisted snooze root cause:** the old test looked for revision1 after cleanup CANCEL
+advanced it to revision2. Saved entries are present in the original journal; there was
+no demonstrated journal loss. The new cycle uses a unique UUID and exact id, records
+completion only after actual redelivery and cleanup, then immediately verifies the
+same id/due/status/revision2 in a fresh process. Missing prerequisites fail explicitly;
+no dependency on another suite's title/order or incidental journal history.
+
+**Reboot root cause/classification:** the old verifier restarted target instrumentation
+while waiting for boot delivery and imposed a four-minute deadline unsupported by the
+inexact-alarm contract. Target instrumentation has force-stop/restart side effects,
+so it cannot serve as a neutral observer of that target's pending alarm. Original
+logs do not establish one exclusive low-level cause for that historical timeout.
+In particular, alarms survived prepare completion in this closure run: the earlier
+blanket suggestion that instrumentation finish always cancels alarms is not supported.
+This is a test-method/timing defect; no application defect was reproduced.
+
+`tools/Invoke-ReliabilityVerification.ps1` prepares a unique fixture, normally launches
+the app before reboot, verifies boot completion/unlock and changed boot identity,
+then reads the journal and system NotificationRecord externally. It does not launch
+the app after reboot, mutate notification state, send synthetic delivery broadcasts,
+force alarms, change the clock or request exact-alarm privileges. Only after natural
+SHOWN plus an actual notification does it start instrumentation to check durable state,
+sensor selection, theme and reading persistence. The host allows Android's documented
+up-to-one-hour unrestricted inexact window. Battery/idle/alarm diagnostics are retained.
+See [Android alarm timing](https://developer.android.com/develop/background-work/services/alarms)
+and [AOSP instrumentation lifecycle](https://android.googlesource.com/platform/frameworks/base/+/393d109f644c94a73ea853b7121992b7bacce585/services/core/java/com/android/server/am/ActivityManagerService.java).
+
+The persisted-result launches also encountered ART instrumentation DEX-loading startup ANRs before any JUnit testcase, during concurrent build load. Main-thread traces stop in ActivityThread.initInstrumentation/DexFile.openDexFileNative, not application code. Only those unexecuted verifier phases were retried sequentially after build load ended; both passed. Failed startup reports remain environmental attempts, not passed tests. Avoid concurrent heavy builds during cold instrumentation startup.
+
+The first passive observer hit two Windows PowerShell5 parsing issues (XML name
+attribute shadowing and JSON-array pipeline enumeration). Those attempts are retained
+as host-tool failures, not Android test failures. Observation resumed on the already
+rebooted emulators without replaying boot, launching the target or forcing delivery.
+Paired marker boot counters and commands prove the real reboot; system notification
+records and SHOWN journals prove actual delivery before verifier startup.
+
+| Refreshed reliability executions | API36 | API37 |
+|---|---:|---:|
+| Reboot prepare | 1 passed | 1 passed |
+| Reboot durable-state verification after external delivery proof | 1 passed | 1 passed |
+| Real five-minute snooze/redelivery/cleanup | 1 passed | 1 passed |
+| Immediate fresh-process persisted-result verification | 1 passed | 1 passed |
+
+Fresh reliability: **8 passed, 0 failed, 0 skipped, 0 blocked**. Combining retained
+unchanged cases and these replacements yields **35/35 distinct Android scenarios with
+passing evidence**, not a newly repeated full suite. Historical16 default guard skips
+remain skips; earlier two failures remain in history and are superseded, not erased.
+Emulators remain API36 Pixel_6 and API37 Medium_Phone_API_37.0, not physical phones.
+
+JVM **54/54 standard and54/54 demo**, no failures/errors/skips, remain valid. They
+were not rerun: all20 native JUnit XML files match the retained baseline by SHA-256,
+and Gradle reports the standard suite UP-TO-DATE during coverage generation. Unaffected
+normal Android27/flavor-device results and earlier explicit specials are reused with
+their original source commits, not relabeled as fresh execution. Both debug flavors
+remain compiled; both changed instrumentation APK flavors were rebuilt successfully.
+
+Refreshed full-scope compatible coverage:
+
+| Scope | Lines | Branches | Methods | Instructions |
+|---|---|---|---|---|
+| Jvm | 371/1812 (20.47%) | 453/1793 (25.26%) | 165/812 (20.32%) | 4695/32527 (14.43%) |
+| Android | 1705/1812 (94.09%) | 1209/1793 (67.43%) | 732/812 (90.15%) | 28836/32527 (88.65%) |
+| Combined | 1718/1812 (94.81%) | 1316/1793 (73.40%) | 739/812 (91.01%) | 29353/32527 (90.24%) |
+
+No manual production exclusions; original project class directory, JaCoCo normal
+generated-code filtering. JVM/Android probes are unioned against identical bytecode,
+never summed from XML. Boot-process delivery is separately proven at runtime; target
+instrumentation does not automatically record the pre-instrumentation boot process's
+probes. Source/class inventory and input hashes are retained. Historical44-test subset
+coverage remains historical. Current reviewed lint is unchanged: each flavor0 errors,
+35 warnings and1 hint; no production/configuration change required a redundant lint run.
+
+Evidence addendum: `C:\Projects\PW06-stage3-evidence-20261201\closure-4ef4bfa`.
+Raw8 phase reports, commands, JUnit protocol XML, both boot/delivery proofs, before/after
+alarms, journals, process markers, runtime logs, refreshed JaCoCo HTML/XML, execution
+data and instrumentation APK hashes are retained. `closure-results.json` maps every
+current scenario to its exact source commit. `closure-inventory.json` and SHA256SUMS.txt
+seal the addendum. The original Stage3 inventory and exploratory failures are unchanged.
+Replay: invoke `tools/Invoke-ReliabilityVerification.ps1 -Serial <emulator> -RunPrefix
+<new-unique-name> -Mode All -EvidenceRoot <new-evidence-root>` after installing the
+coverage-enabled standard target/test APKs. Do not start another target instrumentation
+or reinstall/clear the target during the external post-boot observation phase.
+
+**Stage3 automated quality gates are closed; Stage4 is ready to begin separately.**
+No unresolved critical application defect was demonstrated. This does not certify
+advanced-level acceptance. Remaining tasks are genuine motion/resource calibration,
+OEM background/Doze/reboot behavior, signed optimized-release install/signature/runtime,
+external URI/provider races and image-format variety, sustained physical memory/frame
+profiling, real screenshots/video, academic documentation and independent final audit.
+API26–35 compatibility is not established by API36/37 emulator execution. No physical
+verification, final academic report, publication or Stage4 execution was performed.
