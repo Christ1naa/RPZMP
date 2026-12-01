@@ -44,14 +44,15 @@ class GalleryWorkflowDeviceTest {
             photo.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG,100,it) }; bitmap.recycle()
             ui.runOnUiThread { attachments.attach(building,Uri.fromFile(photo)) }
             val added=withTimeout(5_000) { attachments.state.first { !it.busy && it.items.any { row -> row.id !in before } } }
-            ownedId=added.items.single { it.id !in before }.id
+            val imported=added.items.single { it.id !in before }
+            ownedId=imported.id
             ui.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { AttachmentsPanel(readings,attachments) } } }
             ui.onNode(hasSetTextAction() and hasText("Об’єкт споживання")).performScrollTo().performTextReplacement(building)
             androidx.test.espresso.Espresso.closeSoftKeyboard()
             // The async thumbnail inserts a 100dp image above the action buttons.
             // Wait for that layout to settle before performing coordinate clicks.
             ui.waitUntil(10_000) {
-                ui.onAllNodesWithContentDescription("Мініатюра: fixture.png").fetchSemanticsNodes().isNotEmpty()
+                ui.onAllNodesWithContentDescription("Мініатюра: ${imported.name}").fetchSemanticsNodes().isNotEmpty()
             }
             ui.onNodeWithText("Перейменувати").performScrollTo().performClick()
             ui.onNode(hasSetTextAction() and hasText("Назва")).performTextReplacement("UI лічильник")
