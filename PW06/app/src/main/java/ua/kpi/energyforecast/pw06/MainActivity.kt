@@ -62,6 +62,10 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 val model = forecast
+                // All destinations share one Activity-scoped model and one persistent history.
+                val readings: ReadingsViewModel = viewModel()
+                val history by readings.state.collectAsStateWithLifecycle()
+                LaunchedEffect(history.all, history.ready) { model.updateReadings(history.all, history.ready) }
                 val dashboard: DashboardViewModel = viewModel()
                 val state by model.state.collectAsStateWithLifecycle()
                 val style by dashboard.state.collectAsStateWithLifecycle()
@@ -81,8 +85,18 @@ class MainActivity : ComponentActivity() {
                         }
                         when (page) {
                             0 -> {
-                                Text("Навчальний прогноз сталого середнього. Дані демонстраційні; це не виміри лічильника.")
-                                Text("Горизонт: ${state.hours} год; прогноз: ${energy(state.forecastKwh)} кВт·год")
+                                Text("Навчальний прогноз сталого середнього; точність не оцінювалася.")
+                                state.buildings.forEach { building ->
+                                    FilterChip(state.source == ForecastSource.RECORDS && state.building == building,
+                                        { model.selectBuilding(building) }, { Text(building) })
+                                }
+                                OutlinedButton(model::useDemo, enabled = state.source != ForecastSource.UNAVAILABLE) { Text("Демонстраційний приклад") }
+                                state.message?.let { Text(it) }
+                                state.estimate?.let { estimate ->
+                                    Text("Об’єкт: ${state.building}. Історія: ${estimate.historyFrom} — ${estimate.historyTo}; діб із записами: ${estimate.count}.")
+                                    Text("Середнє: ${energy(estimate.meanDailyKwh)} кВт·год/добу. Прогноз на ${state.hours} год після останнього запису; пропуски не прирівнюються до нуля.")
+                                }
+                                Text("Горизонт: ${state.hours} год; прогноз: ${state.forecastKwh?.let(::energy) ?: "недостатньо даних"} кВт·год")
                                 Button({ model.setHorizon(if (state.hours == 24) 168 else 24) }) { Text("Змінити горизонт: доба / тиждень") }
                                 ChartPanel(style, chartPoints, dashboard::update)
                             }
@@ -92,9 +106,9 @@ class MainActivity : ComponentActivity() {
                                 Text("Актуальні сенсори: " + sensorState.snapshots.joinToString { "${it.kind.title}: ${it.status}, ${it.readings.lastOrNull()?.magnitude ?: "—"} ${it.kind.unit}" })
                                 AlertPanel(center, detailId)
                             }
-                            4 -> ReadingsPanel(viewModel())
-                            5 -> AttachmentsPanel(viewModel(), viewModel())
-                            6 -> EnergyReportPanel(viewModel(), viewModel())
+                            4 -> ReadingsPanel(readings)
+                            5 -> AttachmentsPanel(readings, viewModel())
+                            6 -> EnergyReportPanel(readings, viewModel())
                             7 -> ResourcesPanel(resources, theme)
                         }
                     }

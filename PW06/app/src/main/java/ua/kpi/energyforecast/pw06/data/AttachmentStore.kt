@@ -54,7 +54,14 @@ class AttachmentStore(private val root: File, private val resolver: ContentResol
         val directories = attachmentDirectories()
         val items = directories.mapNotNull { directory ->
             try {
-                val obj = JSONObject(File(directory, "metadata.json").readText())
+                val metadataFile = File(directory, "metadata.json")
+                require(metadataFile.length() in 1..16_384) { "Некоректний розмір метаданих." }
+                val obj = JSONObject(metadataFile.readText())
+                val contentFile = File(directory, "content")
+                require(contentFile.isFile && contentFile.length() in 1..20L * 1024 * 1024)
+                require(obj.getLong("size") == contentFile.length() && obj.getLong("addedAt") >= 0)
+                require(obj.getString("building").let { it.isNotBlank() && it.length <= 100 && it.none(Char::isISOControl) })
+                require(obj.getString("name").let { it.isNotBlank() && it.length <= 120 && it.none(Char::isISOControl) })
                 Attachment(directory.name, obj.getString("building"), AttachmentKind.valueOf(obj.getString("kind")),
                     obj.getString("name"), obj.getLong("addedAt"), obj.getLong("size"))
             } catch (_: IOException) {
@@ -62,6 +69,8 @@ class AttachmentStore(private val root: File, private val resolver: ContentResol
             } catch (_: JSONException) {
                 null
             } catch (_: IllegalArgumentException) {
+                null
+            } catch (_: SecurityException) {
                 null
             }
         }
@@ -193,7 +202,8 @@ private inline fun <T> withPdf(file: File, block: (PdfRenderer) -> T): T {
     return renderer.use(block)
 }
 
-private fun renderPdfPage(file: File, index: Int): AttachmentPreview.Image = withPdf(file) { pdf ->
+/** Decode one bounded page at a time; used for attachments and the persistent generated report. */
+internal fun renderPdfPage(file: File, index: Int): AttachmentPreview.Image = withPdf(file) { pdf ->
     pdf.openPage(index).use { page ->
         require(page.width > 0 && page.height > 0) { "Сторінка має некоректні розміри." }
         val scale = (1440f / maxOf(page.width, page.height)).coerceAtMost(2f)

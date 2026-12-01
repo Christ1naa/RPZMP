@@ -23,6 +23,24 @@ class DocumentsDeviceTest {
 
     @After fun deleteFixtures() { work.deleteRecursively() }
 
+    @Test fun missingContentAndInvalidMetadataAreIsolatedWithoutDeletingFiles() {
+        val date = LocalDate.of(2026, 11, 1)
+        val source = File(work, "report.pdf")
+        EnergyPdf().write(EnergyReport("A", date, date, "", "", listOf(EnergyReading("A", date, 2.0))), source)
+        val missing = store.import("A", Uri.fromFile(source))
+        val invalid = store.import("A", Uri.fromFile(source))
+        val healthy = store.import("A", Uri.fromFile(source))
+        File(File(directory, missing.id), "content").delete()
+        val metadata = File(File(directory, invalid.id), "metadata.json")
+        val altered = org.json.JSONObject(metadata.readText()).put("size", -1).toString()
+        metadata.writeText(altered)
+        val result = store.scan()
+        assertEquals(listOf(healthy), result.items)
+        assertEquals(2, result.unreadable)
+        assertEquals(altered, metadata.readText())
+        assertTrue(File(directory, missing.id).isDirectory)
+    }
+
     @Test fun unreadableMetadataDoesNotHideOtherAttachments() {
         val first = LocalDate.of(2026, 11, 1)
         val source = File(work, "report.pdf")
@@ -48,6 +66,9 @@ class DocumentsDeviceTest {
         assertEquals("Рахунок за період", reloaded.name)
         assertEquals("Корпус А", reloaded.building)
         assertEquals(3, (store.preview(reloaded, 2) as AttachmentPreview.Image).pageCount)
+        // The generated report opens directly, without first importing it as an attachment.
+        assertEquals(3, renderPdfPage(file, 0).pageCount)
+        assertEquals(3, renderPdfPage(file, 2).pageCount)
     }
 
     @Test fun photosAreSampledAndWordTextSurvivesZipImport() {

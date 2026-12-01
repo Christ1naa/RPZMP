@@ -97,6 +97,18 @@ class ReadingsViewModel internal constructor(app: Application, private val store
         previous.copy(notice = "Експортовано записів у ${format.name}: ${previous.visible.size}.")
     }
 
+    fun saveInternalCsv() = perform("Не вдалося зберегти внутрішню CSV-копію.") { previous ->
+        withContext(Dispatchers.IO) { store.saveCsvSnapshot(previous.all) }
+        previous.copy(notice = "CSV-копію всіх показників збережено у внутрішньому сховищі.")
+    }
+
+    fun loadInternalCsv() = perform("Не вдалося прочитати внутрішню CSV-копію.") { previous ->
+        val merged = withContext(Dispatchers.IO) {
+            ReadingFiles.merge(previous.all, store.loadCsvSnapshot()).also { store.save(it) }
+        }
+        project(previous, all = merged).copy(notice = "Внутрішню CSV-копію перевірено й об’єднано без дублікатів.")
+    }
+
     private suspend fun project(
         previous: ReadingsState,
         all: List<EnergyReading> = previous.all,

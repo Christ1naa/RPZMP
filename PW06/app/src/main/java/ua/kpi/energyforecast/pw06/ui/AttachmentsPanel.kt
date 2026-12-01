@@ -62,6 +62,7 @@ class AttachmentsViewModel(app: Application) : AndroidViewModel(app) {
 
     suspend fun thumbnail(attachment: Attachment): Bitmap? = withContext(Dispatchers.IO) {
         try { store.thumbnail(attachment) } catch (_: IOException) { null } catch (_: IllegalArgumentException) { null }
+        catch (_: SecurityException) { null }
     }
 
     suspend fun preview(attachment: Attachment, page: Int): AttachmentPreview =
@@ -143,7 +144,7 @@ fun AttachmentsPanel(readings: ReadingsViewModel, model: AttachmentsViewModel) {
         }
     }
     state.items.firstOrNull { it.id == opened }?.let { item ->
-        key(item.id) { PreviewDialog(item, model) { opened = null } }
+        key(item.id) { FilePreviewDialog(item.name, item.id, { model.preview(item, it) }) { opened = null } }
     }
     state.items.firstOrNull { it.id == renaming }?.let { item ->
         key(item.id) {
@@ -181,12 +182,14 @@ private fun AttachmentCard(
 }
 
 @Composable
-private fun PreviewDialog(item: Attachment, model: AttachmentsViewModel, close: () -> Unit) {
+internal fun FilePreviewDialog(
+    title: String, identity: String, load: suspend (Int) -> AttachmentPreview, close: () -> Unit
+) {
     var page by rememberSaveable { mutableIntStateOf(0) }
-    val preview by produceState<Result<AttachmentPreview>?>(null, item.id, page) {
+    val preview by produceState<Result<AttachmentPreview>?>(null, identity, page) {
         value = null
         value = try {
-            Result.success(model.preview(item, page))
+            Result.success(load(page))
         } catch (e: IOException) {
             Result.failure(e)
         } catch (e: IllegalArgumentException) {
@@ -195,13 +198,13 @@ private fun PreviewDialog(item: Attachment, model: AttachmentsViewModel, close: 
             Result.failure(e)
         }
     }
-    AlertDialog(onDismissRequest = close, title = { Text(item.name) }, text = {
+    AlertDialog(onDismissRequest = close, title = { Text(title) }, text = {
         Column(Modifier.heightIn(max = 430.dp).verticalScroll(rememberScrollState())) {
             val result = preview
             when (val shown = result?.getOrNull()) {
                 null -> if (result == null) LinearProgressIndicator() else Text("Не вдалося відкрити вкладення.")
                 is AttachmentPreview.Image -> {
-                    Image(shown.bitmap.asImageBitmap(), "Перегляд: ${item.name}", Modifier.fillMaxWidth())
+                    Image(shown.bitmap.asImageBitmap(), "Перегляд: $title", Modifier.fillMaxWidth())
                     shown.pageCount?.let { count ->
                         Text("Сторінка ${page + 1} з $count")
                         Row {

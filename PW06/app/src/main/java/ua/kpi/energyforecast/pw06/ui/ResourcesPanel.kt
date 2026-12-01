@@ -4,6 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -12,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -119,11 +121,20 @@ private fun ResourceCard(data: MetricCardData, modifier: Modifier) {
 
 @Composable
 private fun ResourceHistory(history: List<Float?>, label: String) {
+    var selected by rememberSaveable { mutableIntStateOf(-1) }
+    val selectedIndex = selected.takeIf { it in history.indices }
+    Text(selectedIndex?.let { index ->
+        "$label · замір ${index + 1}: ${history[index]?.let { "${it.roundToInt()}%" } ?: "недоступний"}"
+    } ?: "Натисніть на графік, щоб переглянути окремий замір.")
     val grid = MaterialTheme.colorScheme.outlineVariant
     val line = MaterialTheme.colorScheme.primary
     val last = history.lastOrNull()
     val description = last?.let { "${it.roundToInt()}%" } ?: "недоступне"
-    Canvas(Modifier.fillMaxWidth().height(132.dp).semantics {
+    Canvas(Modifier.fillMaxWidth().height(132.dp).pointerInput(history) {
+        detectTapGestures { point ->
+            selected = ((point.x / size.width) * history.lastIndex).roundToInt().coerceIn(history.indices)
+        }
+    }.semantics {
         contentDescription = "$label, графік від 0 до 100%. Поточне значення: $description."
     }) {
         val padding = 4.dp.toPx()
@@ -142,6 +153,7 @@ private fun ResourceHistory(history: List<Float?>, label: String) {
                 val next = Offset(padding + x, padding + height * (1f - value / 100f))
                 previous?.let { drawLine(line, it, next, strokeWidth = 2.dp.toPx()) }
                 drawCircle(line, radius = 2.5.dp.toPx(), center = next)
+                if (index == selectedIndex) drawCircle(line, radius = 5.dp.toPx(), center = next)
                 previous = next
             }
         }

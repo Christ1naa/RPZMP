@@ -1,6 +1,8 @@
 package ua.kpi.energyforecast.pw06.ui
 
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -54,9 +56,19 @@ fun EnergyChart(points: List<ChartPoint>, mode: Int, animated: Boolean = false) 
     var selected by rememberSaveable(points) { mutableIntStateOf(-1) }
     val max = (points.maxOfOrNull { it.kwh } ?: 0.0).coerceAtLeast(1.0)
     if (points.isEmpty()) { Text("Немає даних"); return }
-    // One animation drives both series so the bars, points and line agree in every frame.
-    val reveal = remember(points, animated) { Animatable(if (animated) 0f else 1f) }
-    LaunchedEffect(reveal) { if (animated) reveal.animateTo(1f, tween(380)) }
+    // Keep a single transition across data updates. Stable labels interpolate from the previous
+    // displayed position, including interrupted updates, instead of restarting every bar at zero.
+    val transitionState = remember { MutableTransitionState(emptyList<ChartPoint>()) }
+    transitionState.targetState = points
+    val motion = rememberTransition(transitionState, label = "energy records")
+    val heights = points.map { point ->
+        key(point.label) {
+            motion.animateFloat({ tween(if (animated) 380 else 0) }, label = point.label) { target ->
+                val maximum = (target.maxOfOrNull { it.kwh } ?: 0.0).coerceAtLeast(1.0)
+                ((target.firstOrNull { it.label == point.label }?.kwh ?: 0.0) / maximum).toFloat()
+            }
+        }
+    }
     Text("Y: енергія, кВт·год (0…${energy(max)}). X: інтервали / категорії")
     Text(when(mode) { 0 -> "Легенда: синя лінія. Натисніть точку."; 1 -> "Легенда: зелені стовпчики. Натисніть стовпчик."; else -> "Легенда: синя лінія, зелені стовпчики. Натисніть точку або стовпчик." })
     val density = LocalDensity.current
@@ -75,8 +87,7 @@ fun EnergyChart(points: List<ChartPoint>, mode: Int, animated: Boolean = false) 
         val left = 56.dp.toPx(); val right = size.width - 12.dp.toPx()
         val top = 12.dp.toPx(); val bottom = size.height - 30.dp.toPx()
         val step = (right - left) / points.size
-        val growth = reveal.value
-        fun at(i: Int) = Offset(left + step * (i + 0.5f), bottom - (points[i].kwh / max).toFloat() * (bottom - top) * growth)
+        fun at(i: Int) = Offset(left + step * (i + 0.5f), bottom - heights[i].value * (bottom - top))
         for (i in 0..4) {
             val y = bottom - (bottom - top) * i / 4
             drawLine(palette.outlineVariant, Offset(left, y), Offset(right, y), 1.dp.toPx())

@@ -20,15 +20,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ua.kpi.energyforecast.pw06.data.EnergyPdf
+import ua.kpi.energyforecast.pw06.data.renderPdfPage
 import ua.kpi.energyforecast.pw06.domain.EnergyReading
 import ua.kpi.energyforecast.pw06.domain.EnergyReport
 import ua.kpi.energyforecast.pw06.domain.readingDate
 
 data class EnergyReportState(val ready: Boolean = false, val busy: Boolean = false, val message: String? = null, val error: String? = null)
 
-class EnergyReportViewModel(app: Application) : AndroidViewModel(app) {
+class EnergyReportViewModel internal constructor(app: Application, private val file: File) : AndroidViewModel(app) {
+    constructor(app: Application) : this(app, File(app.filesDir, "energy-report.pdf"))
     private val resolver = app.contentResolver
-    private val file = File(app.filesDir, "energy-report.pdf")
     private val mutable = MutableStateFlow(EnergyReportState())
     val state = mutable.asStateFlow()
 
@@ -54,6 +55,8 @@ class EnergyReportViewModel(app: Application) : AndroidViewModel(app) {
         EnergyReportState(ready = true, message = "Копію PDF збережено.")
     }
 
+    suspend fun preview(page: Int) = withContext(Dispatchers.IO) { renderPdfPage(file, page) }
+
     private fun execute(failure: String, operation: () -> EnergyReportState) {
         val previous = mutable.value
         if (previous.busy) return
@@ -76,6 +79,7 @@ class EnergyReportViewModel(app: Application) : AndroidViewModel(app) {
 fun EnergyReportPanel(readings: ReadingsViewModel, model: EnergyReportViewModel) {
     val history by readings.state.collectAsStateWithLifecycle()
     val report by model.state.collectAsStateWithLifecycle()
+    var preview by rememberSaveable { mutableStateOf(false) }
     var building by rememberSaveable { mutableStateOf("") }
     var dateBuilding by rememberSaveable { mutableStateOf<String?>(null) }
     var from by rememberSaveable { mutableStateOf("") }
@@ -111,4 +115,6 @@ fun EnergyReportPanel(readings: ReadingsViewModel, model: EnergyReportViewModel)
     if (report.ready) OutlinedButton({ export.launch("energy-report.pdf") }, enabled = !report.busy) {
         Text("Зберегти копію останнього PDF")
     }
+    if (report.ready) OutlinedButton({ preview = true }, enabled = !report.busy) { Text("Відкрити останній PDF") }
+    if (preview) FilePreviewDialog("Останній PDF-звіт", "generated-report", model::preview) { preview = false }
 }

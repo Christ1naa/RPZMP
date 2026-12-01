@@ -141,6 +141,19 @@ object ReadingFiles {
 }
 
 class EnergyReadingStore(private val file: File) {
+    private val csv = File(file.parentFile, "energy-readings-snapshot.csv")
+
+    /** An explicit interchange snapshot, independent from authoritative JSON history.
+     * Loading always goes through validation and conflict-safe merge in the ViewModel.
+     */
+    fun saveCsvSnapshot(readings: List<EnergyReading>) {
+        writeAtomic(csv, ReadingFiles.encode(readings, ReadingFormat.CSV))
+    }
+
+    fun loadCsvSnapshot(): List<EnergyReading> {
+        if (!csv.isFile) throw IOException("Внутрішня CSV-копія ще не збережена.")
+        return csv.inputStream().use(ReadingFiles::read)
+    }
     fun load(): List<EnergyReading> =
         if (file.exists()) file.inputStream().use(ReadingFiles::read) else emptyList()
 
@@ -162,10 +175,14 @@ class EnergyReadingStore(private val file: File) {
 
     /** The old file stays intact if writing or the final atomic rename fails. */
     fun save(readings: List<EnergyReading>) {
-        val temporary = Files.createTempFile(file.toPath().parent, "readings-", ".tmp")
+        writeAtomic(file, ReadingFiles.encode(readings, ReadingFormat.JSON))
+    }
+
+    private fun writeAtomic(destination: File, text: String) {
+        val temporary = Files.createTempFile(destination.toPath().parent, "readings-", ".tmp")
         try {
-            Files.write(temporary, ReadingFiles.encode(readings, ReadingFormat.JSON).toByteArray(Charsets.UTF_8))
-            Files.move(temporary, file.toPath(), ATOMIC_MOVE, REPLACE_EXISTING)
+            Files.write(temporary, text.toByteArray(Charsets.UTF_8))
+            Files.move(temporary, destination.toPath(), ATOMIC_MOVE, REPLACE_EXISTING)
         } finally {
             Files.deleteIfExists(temporary)
         }

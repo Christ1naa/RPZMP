@@ -47,6 +47,9 @@ fun ReadingsPanel(model: ReadingsViewModel) {
     }
 
     ReadingForm(!state.busy, model::add)
+    Text("JSON зберігається після кожного запису. Внутрішню CSV-копію можна зберегти та прочитати окремо.")
+    OutlinedButton(model::saveInternalCsv, enabled = !state.busy && state.all.isNotEmpty()) { Text("Зберегти внутрішню CSV-копію") }
+    OutlinedButton(model::loadInternalCsv, enabled = !state.busy) { Text("Прочитати внутрішню CSV-копію") }
     // Providers often classify CSV and JSON as generic text or binary. Contents are validated on import.
     Button({ importer.launch(arrayOf("*/*")) }, enabled = !state.busy) { Text("Імпортувати CSV або JSON") }
     HorizontalDivider()

@@ -13,6 +13,28 @@ class ReadingFilesTest {
     private val first = EnergyReading("Будівля \"А\", Київ", readingDate("2026-11-01"), 12.5)
     private val second = first.copy(date = readingDate("2026-11-02"), kwh = 0.0)
 
+    @Test fun internalCsvRoundTripIsIndependentFromAuthoritativeHistory() {
+        val file = File(directory.root, "history.json")
+        val store = EnergyReadingStore(file)
+        store.save(listOf(first, second))
+        val original = file.readBytes()
+        store.saveCsvSnapshot(store.load())
+        val reopened = EnergyReadingStore(file)
+        assertEquals(listOf(first, second), reopened.loadCsvSnapshot())
+        assertArrayEquals(original, file.readBytes())
+        assertEquals(store.load(), ReadingFiles.merge(store.load(), reopened.loadCsvSnapshot()))
+    }
+
+    @Test fun missingOrCorruptInternalCsvDoesNotReplaceJson() {
+        val file = File(directory.root, "history.json")
+        val store = EnergyReadingStore(file)
+        store.save(listOf(first))
+        assertThrows(java.io.IOException::class.java) { store.loadCsvSnapshot() }
+        File(directory.root, "energy-readings-snapshot.csv").writeText("broken")
+        assertThrows(IllegalArgumentException::class.java) { store.loadCsvSnapshot() }
+        assertEquals(listOf(first), store.load())
+    }
+
     @Test fun recoveryPreservesCorruptBytesAndRejectsAnInvalidReplacement() {
         val file = File(directory.root, "history.json")
         val broken = byteArrayOf(123, 0, 0xff.toByte())
