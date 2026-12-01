@@ -48,6 +48,11 @@ class GalleryWorkflowDeviceTest {
             ui.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { AttachmentsPanel(readings,attachments) } } }
             ui.onNode(hasSetTextAction() and hasText("Об’єкт споживання")).performScrollTo().performTextReplacement(building)
             androidx.test.espresso.Espresso.closeSoftKeyboard()
+            // The async thumbnail inserts a 100dp image above the action buttons.
+            // Wait for that layout to settle before performing coordinate clicks.
+            ui.waitUntil(10_000) {
+                ui.onAllNodesWithContentDescription("Мініатюра: fixture.png").fetchSemanticsNodes().isNotEmpty()
+            }
             ui.onNodeWithText("Перейменувати").performScrollTo().performClick()
             ui.onNode(hasSetTextAction() and hasText("Назва")).performTextReplacement("UI лічильник")
             ui.onNodeWithText("Зберегти").performClick()
@@ -65,7 +70,11 @@ class GalleryWorkflowDeviceTest {
             val persisted=AttachmentStore(File(app.filesDir,"attachments"),app.contentResolver).scan().items.first { it.id==ownedId }
             assertEquals("UI лічильник",persisted.name)
         } catch(e: Throwable) {
-            runCatching { File(app.filesDir,"stage3-gallery-semantics.txt").writeText(ui.onRoot().printToString()) }
+            runCatching {
+                val roots=ui.onAllNodes(isRoot(),useUnmergedTree=true)
+                File(app.filesDir,"stage3-gallery-semantics.txt").writeText(
+                    roots.fetchSemanticsNodes().indices.joinToString("\n--- root ---\n") { roots[it].printToString() })
+            }
             throw e
         } finally {
             ownedId?.let { File(File(app.filesDir,"attachments"),it).deleteRecursively() }
