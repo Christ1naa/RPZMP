@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory)][string]$Serial,
     [Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$RunPrefix,
     [ValidateSet('All','Reboot','Snooze')][string]$Mode='All',
+    [string]$ResumeFrom,
     [string]$EvidenceRoot='C:\Projects\PW06-stage3-evidence-20261201\closure-4ef4bfa'
 )
 $ErrorActionPreference='Stop'
@@ -35,7 +36,8 @@ function RequiredAdb([string[]]$Arguments,[string]$SaveAs) {
 function Marker([string]$Name) {
     [xml]$document=RequiredAdb @('shell','run-as',$package,'cat',"shared_prefs/$Name.xml")
     $values=@{}
-    foreach($node in $document.map.ChildNodes){$values[$node.GetAttribute('name')]=if($node.Name -eq 'string'){$node.InnerText}else{$node.GetAttribute('value')}}
+    # XmlElement's name attribute shadows .Name in PowerShell's XML adapter.
+    foreach($node in $document.map.ChildNodes){$values[$node.GetAttribute('name')]=if($node.LocalName -eq 'string'){$node.InnerText}else{$node.GetAttribute('value')}}
     return $values
 }
 function Alert([int]$Id) {
@@ -55,20 +57,29 @@ try {
     RequiredAdb @('shell','dumpsys','deviceidle') 'initial-deviceidle.txt' | Out-Null
     RequiredAdb @('shell','dumpsys','battery') 'initial-battery.txt' | Out-Null
     if($Mode -in @('All','Reboot')) {
+        if($ResumeFrom) {
+            $previous=Get-Content (Join-Path $ResumeFrom 'sequence.json') -Raw | ConvertFrom-Json
+            if($previous.serial -ne $Serial -or $previous.error -ne 'Unexpected reboot alert status: '){throw 'Only a post-boot observer parsing failure can be resumed.'}
+            $token=$previous.rebootToken; $sequence['rebootToken']=$token; $sequence['resumedFrom']=$ResumeFrom
+            $marker=Marker "reboot_scenario_$token"; $id=[int]$marker['id']; $due=[long]$marker['due']
+            $newCount=[int](RequiredAdb @('shell','settings','get','global','boot_count')).Trim()
+            if($newCount -le [int]$marker['bootCount']){throw 'No actual reboot since the paired prepare phase.'}
+            $oldBoot="boot-count:$($marker['bootCount'])"; $newBoot="boot-count:$newCount"
+        } else {
         $token=[guid]::NewGuid().ToString(); $sequence['rebootToken']=$token
         TestPhase 'reboot-prepare' 'ReliabilityDeviceTest' @{phase='prepare';scenarioToken=$token}
         $marker=Marker "reboot_scenario_$token"; $id=[int]$marker['id']; $due=[long]$marker['due']
         RequiredAdb @('shell','dumpsys','package',$package) 'after-prepare-package.txt' | Out-Null
         RequiredAdb @('shell','dumpsys','alarm') 'after-prepare-alarms.txt' | Out-Null
-        # Instrumentation finish force-stops its target and cancels alarms. A normal
-        # user launch re-arms persisted alarms BEFORE the real reboot.
+        # Target instrumentation has a different restart/force-stop lifecycle from a
+        # normal app. Establish ordinary launch/restoration BEFORE the real reboot.
         RequiredAdb @('shell','am','start','-W','-n',"$package/.MainActivity") 'normal-launch.txt' | Out-Null
         RequiredAdb @('shell','input','keyevent','KEYCODE_HOME') | Out-Null
         $packageState=RequiredAdb @('shell','dumpsys','package',$package) 'before-reboot-package.txt'
         if($packageState -notmatch 'stopped=false'){throw 'Target is stopped before reboot.'}
         RequiredAdb @('shell','dumpsys','alarm') 'before-reboot-alarms.txt' | Out-Null
         RequiredAdb @('shell','dumpsys','activity','intents') 'before-reboot-intents.txt' | Out-Null
-        $oldBoot=(RequiredAdb @('shell','cat','/proc/sys/kernel/random/boot_id')).Trim()
+        $oldBoot=(RequiredAdb @('shell','cat','/proc/sys/kernel/random/boot_id') 'before-reboot-boot-id.txt').Trim()
         RequiredAdb @('reboot') | Out-Null
         $bootDeadline=[DateTime]::UtcNow.AddMinutes(10)
         do {
@@ -80,8 +91,9 @@ try {
             if([DateTime]::UtcNow -gt $bootDeadline){throw 'Boot did not complete/unlock.'}
         } while($true)
         $users.output | Set-Content "$directory\boot-users.txt" -Encoding UTF8
-        $newBoot=(RequiredAdb @('shell','cat','/proc/sys/kernel/random/boot_id')).Trim()
+        $newBoot=(RequiredAdb @('shell','cat','/proc/sys/kernel/random/boot_id') 'after-reboot-boot-id.txt').Trim()
         if($newBoot -eq $oldBoot){throw 'Kernel boot ID did not change.'}
+        }
         $postBootPackage=RequiredAdb @('shell','dumpsys','package',$package) 'after-boot-package.txt'
         if($postBootPackage -notmatch 'stopped=false'){throw 'Target unexpectedly stopped after reboot.'}
         RequiredAdb @('shell','dumpsys','alarm') 'after-boot-alarms.txt' | Out-Null
