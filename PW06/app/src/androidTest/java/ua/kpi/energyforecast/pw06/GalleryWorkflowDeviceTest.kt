@@ -16,6 +16,7 @@ import java.nio.file.Files
 import java.time.LocalDate
 import java.util.UUID
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.*
@@ -51,8 +52,8 @@ class GalleryWorkflowDeviceTest {
             androidx.test.espresso.Espresso.closeSoftKeyboard()
             // The async thumbnail inserts a 100dp image above the action buttons.
             // Wait for that layout to settle before performing coordinate clicks.
-            ui.waitUntil(10_000) {
-                ui.onAllNodesWithContentDescription("Мініатюра: ${imported.name}").fetchSemanticsNodes().isNotEmpty()
+            withTimeout(10_000) {
+                while(ui.onAllNodesWithContentDescription("Мініатюра: ${imported.name}").fetchSemanticsNodes().isEmpty()) delay(25)
             }
             ui.onNodeWithText("Перейменувати").performScrollTo().performClick()
             ui.onNode(hasSetTextAction() and hasText("Назва")).performTextReplacement("UI лічильник")
@@ -60,7 +61,11 @@ class GalleryWorkflowDeviceTest {
             withTimeout(5_000) { attachments.state.first { !it.busy && it.items.any { row -> row.name=="UI лічильник" } } }
             androidx.test.espresso.Espresso.closeSoftKeyboard()
             ui.onNodeWithText("Переглянути").performScrollTo().assertIsDisplayed().performClick()
-            ui.waitUntil(5_000) { ui.onAllNodesWithContentDescription("Перегляд: UI лічильник").fetchSemanticsNodes().isNotEmpty() }
+            // Yield the runBlocking event loop while IO/produceState completes;
+            // a blocking waitUntil can leave the actual dialog stuck on its loader.
+            withTimeout(5_000) {
+                while(ui.onAllNodesWithContentDescription("Перегляд: UI лічильник").fetchSemanticsNodes().isEmpty()) delay(25)
+            }
             ui.onNodeWithText("Закрити").performClick()
             ui.onNodeWithText("Сортування: найновіші").performScrollTo()
             ui.onNodeWithText("PDF",substring=false).assertIsDisplayed().performClick()
