@@ -50,11 +50,19 @@ class ReportWorkflowDeviceTest {
             .performScrollTo().performTextReplacement("Тестовий корпус")
         ui.onNodeWithText("Сформувати PDF").performScrollTo().performClick()
         runBlocking { withTimeout(10_000) { report.state.first { it.ready && !it.busy } } }
+        File(dir,"report.pdf").copyTo(File(app.filesDir,"stage3-generated-report.pdf"),overwrite=true)
         ui.onNodeWithText("Відкрити останній PDF").performScrollTo().performClick()
         for (page in 1..3) {
             ui.waitUntil(5_000) {
                 ui.onAllNodesWithText("Сторінка $page з 3").fetchSemanticsNodes().isNotEmpty()
             }
+            ui.waitForIdle()
+            val bitmap=instrumentation.uiAutomation.takeScreenshot()
+            try {
+                File(app.filesDir,"stage3-report-page-$page.png").outputStream().use {
+                    bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)
+                }
+            } finally { bitmap.recycle() }
             if (page < 3) ui.onNodeWithText("Далі").performClick()
         }
         ui.onNodeWithText("Закрити").performClick()

@@ -23,6 +23,22 @@ class DocumentsDeviceTest {
 
     @After fun deleteFixtures() { work.deleteRecursively() }
 
+    @Test fun rejectedFormatsLeaveNoPartialAttachmentOrDamageToTheHealthyFile() {
+        val date = LocalDate.of(2026, 11, 1)
+        val pdf = File(work, "healthy.pdf")
+        EnergyPdf().write(EnergyReport("A", date, date, "", "", listOf(EnergyReading("A", date, 1.0))), pdf)
+        val healthy = store.import("A", Uri.fromFile(pdf))
+        for ((name, bytes) in listOf("broken.png" to byteArrayOf(1,2,3), "broken.pdf" to "%PDF-not a PDF".toByteArray(),
+            "broken.docx" to byteArrayOf(80,75,1,2,3))) {
+            val fixture = File(work, name).apply { writeBytes(bytes) }
+            try { store.import("A", Uri.fromFile(fixture)); fail("Invalid format accepted: $name") }
+            catch (_: IllegalArgumentException) { }
+            catch (_: java.io.IOException) { }
+            assertEquals(listOf(healthy), store.scan().items)
+            assertEquals(1, directory.listFiles()!!.size)
+        }
+    }
+
     @Test fun missingContentAndInvalidMetadataAreIsolatedWithoutDeletingFiles() {
         val date = LocalDate.of(2026, 11, 1)
         val source = File(work, "report.pdf")

@@ -22,6 +22,13 @@ class ReliabilityDeviceTest {
             assertFalse(center.blocked(AlertCategory.REMINDER))
             center.enable(null, true); center.enable(AlertCategory.REMINDER, true)
             val original = SensorPreferences(context).read()
+            val appearance = context.getSharedPreferences("appearance",0)
+            marker.edit().putString("oldTheme",appearance.getString("theme",null)).commit()
+            appearance.edit().putString("theme","DARK").commit()
+            val path = java.nio.file.Files.createTempFile(context.filesDir.toPath(),"reboot-history-",".json").toFile()
+            val row = EnergyReading("Reboot fixture",java.time.LocalDate.of(2026,11,1),12.5)
+            ua.kpi.energyforecast.pw06.data.EnergyReadingStore(path).save(listOf(row))
+            marker.edit().putString("readingsPath",path.name).commit()
             marker.edit().putString("selected", original.selected.joinToString(",") { it.name }).commit()
             SensorPreferences(context).write(original.copy(selected = setOf(SensorKind.ACCELEROMETER)))
             val item = center.create(AlertCategory.REMINDER, "PW06 reboot reliability", "Перевірка відновлення після reboot", 120_000)!!
@@ -29,6 +36,10 @@ class ReliabilityDeviceTest {
             assertEquals(AlertStatus.SCHEDULED, center.state.value.first { it.id == item.id }.status)
         } else {
             assertEquals(setOf(SensorKind.ACCELEROMETER), SensorPreferences(context).read().selected)
+            val appearance = context.getSharedPreferences("appearance",0)
+            assertEquals("DARK",appearance.getString("theme",null))
+            val path = java.io.File(context.filesDir,marker.getString("readingsPath","")!!)
+            assertEquals(12.5,ua.kpi.energyforecast.pw06.data.EnergyReadingStore(path).load().single().kwh,0.0)
             val id = marker.getInt("id", -1)
             val deadline = System.currentTimeMillis() + 240_000
             while (System.currentTimeMillis() < deadline && center.state.value.first { it.id == id }.status == AlertStatus.SCHEDULED) Thread.sleep(500)
@@ -39,6 +50,8 @@ class ReliabilityDeviceTest {
             val selected = marker.getString("selected", "")!!.split(",").filter { it.isNotEmpty() }.map { SensorKind.valueOf(it) }.toSet()
             val current = SensorPreferences(context).read()
             SensorPreferences(context).write(current.copy(selected = selected))
+            appearance.edit().putString("theme",marker.getString("oldTheme",null)).commit()
+            path.delete() // Only the uniquely named fixture created in prepare.
         }
     }
 }

@@ -49,7 +49,7 @@ try {
     $code = $LASTEXITCODE
     if ($code -eq 0) {
         Write-Output 'Unit tests: app/build/reports/tests/testStandardDebugUnitTest/index.html'
-        if ($Coverage) { Write-Output 'JVM coverage: app/build/reports/coverage/test/standardDebug/index.html' }
+        if ($Coverage) { Write-Output 'JVM coverage: app/build/reports/coverage/test/standard/debug/index.html' }
         if ($WithDevice) {
             Write-Output 'Device results: app/build/reports/androidTests/connected/standardDebug/index.html'
             if ($Coverage) { Write-Output 'Device coverage: app/build/reports/coverage/androidTest/standardDebug/connected/index.html' }

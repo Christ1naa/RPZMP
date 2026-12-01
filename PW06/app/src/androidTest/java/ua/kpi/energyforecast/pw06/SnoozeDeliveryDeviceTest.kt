@@ -19,9 +19,10 @@ class SnoozeDeliveryDeviceTest {
         val manager = context.getSystemService(NotificationManager::class.java)
         if (InstrumentationRegistry.getArguments().getString("verifyPersistedResult") == "true") {
             // Окрема перевірка збереженого результату попереднього циклу у свіжому процесі.
-            // Package update може прибрати нотифікацію зі шторки; це не повторна перевірка показу.
+            // Повний цикл нижче вже перевірив SHOWN і прибрав свою fixture через CANCEL.
+            // Свіжий процес перевіряє саме збережений результат очищення, не повторний показ.
             val completed = center.state.value.last { it.title == "PW06 Відкладання" && it.revision == 1 }
-            assertEquals(AlertStatus.SHOWN, completed.status)
+            assertEquals(AlertStatus.CANCELLED, completed.status)
             assertTrue(System.currentTimeMillis() >= completed.due)
             center.act(completed.id, completed.revision, AlertAction.CANCEL)
             return@runBlocking

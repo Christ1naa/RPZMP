@@ -219,7 +219,7 @@ class AdvancedDeviceTest {
         Assume.assumeTrue("Окремий п'ятихвилинний сценарій доказів", InstrumentationRegistry.getArguments().getString("screenshotPrefix") != null)
         val center = AlertCenter.get(context)
         val manager = context.getSystemService(NotificationManager::class.java)
-        val one = center.create(AlertCategory.REMINDER, "PW06: відкладання на 5 хв", "Фактична повторна доставка на Galaxy A54")!!
+        val one = center.create(AlertCategory.REMINDER, "PW06: відкладання на 5 хв", "Повторна доставка на ${android.os.Build.MODEL}")!!
         val two = center.create(AlertCategory.FORECAST, "PW06: підтвердження", "Незалежна подія для перевірки дії")!!
         try {
             ui.waitUntil(5000) { manager.activeNotifications.any { it.id == one.id } && manager.activeNotifications.any { it.id == two.id } }

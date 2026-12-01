@@ -87,7 +87,7 @@ fun ResourcesPanel(model: ResourceViewModel, theme: ThemeChoice) {
     if (history.none { it != null }) {
         Text("Для графіка поки немає даних.")
     } else {
-        ResourceHistory(history, metric.label)
+        ResourceHistory(history, readings.map { it.uptimeMs }, metric.label)
         val seconds = (readings.last().uptimeMs - readings.first().uptimeMs) / 1_000
         Text("Останні $seconds с · шкала 0–100% · замір приблизно кожні 2 с",
             color = palette.onSurfaceVariant)
@@ -120,19 +120,25 @@ private fun ResourceCard(data: MetricCardData, modifier: Modifier) {
 }
 
 @Composable
-private fun ResourceHistory(history: List<Float?>, label: String) {
-    var selected by rememberSaveable { mutableIntStateOf(-1) }
-    val selectedIndex = selected.takeIf { it in history.indices }
+internal fun ResourceHistory(history: List<Float?>, sampleTimes: List<Long>, label: String) {
+    // Keep the selected measurement's identity when the bounded window slides, not its old index.
+    var selectedTime by rememberSaveable { mutableStateOf<Long?>(null) }
+    val selectedIndex = selectedTime?.let(sampleTimes::indexOf)?.takeIf { it >= 0 }
     Text(selectedIndex?.let { index ->
         "$label · замір ${index + 1}: ${history[index]?.let { "${it.roundToInt()}%" } ?: "недоступний"}"
     } ?: "Натисніть на графік, щоб переглянути окремий замір.")
+    Row {
+        TextButton({ selectedTime = sampleTimes[(selectedIndex ?: 1).minus(1).coerceAtLeast(0)] }) { Text("Попередній замір") }
+        TextButton({ selectedTime = sampleTimes[((selectedIndex ?: -1) + 1).coerceAtMost(sampleTimes.lastIndex)] }) { Text("Наступний замір") }
+    }
     val grid = MaterialTheme.colorScheme.outlineVariant
     val line = MaterialTheme.colorScheme.primary
     val last = history.lastOrNull()
     val description = last?.let { "${it.roundToInt()}%" } ?: "недоступне"
-    Canvas(Modifier.fillMaxWidth().height(132.dp).pointerInput(history) {
+    Canvas(Modifier.fillMaxWidth().height(132.dp).pointerInput(sampleTimes) {
         detectTapGestures { point ->
-            selected = ((point.x / size.width) * history.lastIndex).roundToInt().coerceIn(history.indices)
+            val index = ((point.x / size.width) * history.lastIndex).roundToInt().coerceIn(history.indices)
+            selectedTime = sampleTimes[index]
         }
     }.semantics {
         contentDescription = "$label, графік від 0 до 100%. Поточне значення: $description."

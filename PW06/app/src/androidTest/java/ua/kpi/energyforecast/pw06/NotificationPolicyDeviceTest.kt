@@ -12,6 +12,8 @@ import ua.kpi.energyforecast.pw06.notifications.AlertCenter
  * чисте перевстановлення тестового пакета повертає початкові канали. */
 class NotificationPolicyDeviceTest {
     @Test fun blockedChannelIsReportedWithoutFalseDelivery() {
+        org.junit.Assume.assumeTrue("Окремий запуск: зниження важливості каналу незворотне з коду застосунку",
+            InstrumentationRegistry.getArguments().getString("channelPolicy") == "true")
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val center = AlertCenter.get(context)
         val manager = context.getSystemService(NotificationManager::class.java)
