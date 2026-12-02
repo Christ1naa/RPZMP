@@ -1,0 +1,451 @@
+{
+  "stage": 4,
+  "date": "2026-12-01",
+  "testedSourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+  "productionCorrectionCommit": "fc81a4c66206e8b53df8106ec8160e0bd5f87d17",
+  "acceptedStage3Commit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+  "evidenceRoot": "C:\\Projects\\PW06-stage4-evidence-20261201",
+  "device": {
+    "manufacturer": "samsung",
+    "model": "SM-A546B",
+    "androidVersion": "16",
+    "api": 36,
+    "securityPatch": "2026-10-05",
+    "screen": "1080x2340",
+    "densityDpi": 450,
+    "variant": "standardRelease",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "transport": "wireless ADB",
+    "install": "success, no pre-existing PW06 package for user 0",
+    "firstColdLaunchAmStartTotalMs": 861
+  },
+  "currentInstall": {
+    "installedUtc": "2026-12-01T14:35:45.0655411Z",
+    "installResult": "Success; update preserves data",
+    "sha256": "30e1ec826316fff9153691cac6cc68636b67f4793290045904ebd247de4efade",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "productionCorrection": "fc81a4c66206e8b53df8106ec8160e0bd5f87d17"
+  },
+  "jvm": {
+    "standard": {
+      "tests": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "demo": {
+      "tests": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "android": {
+    "freshApi37NormalDistinct": 29,
+    "passed": 29,
+    "failedFinal": 0,
+    "skippedFinal": 0,
+    "executionComposition": "28 passing normal scenarios at fc81 plus passing focused gallery at e128; includes two new EXIF regressions.",
+    "retainedGuardedScenarios": 8,
+    "retainedReason": "Stage3 passed on API36/37; notification/sensor production code unchanged by image correction.",
+    "historicalFailures": "Earlier gallery attempts preserved; final suspending harness passed. No failure logs overwritten."
+  },
+  "galleryRootCauses": [
+    "Provider display name may differ from fixture basename; use imported.name.",
+    "Wait for asynchronous thumbnail before interacting.",
+    "Blocking wait inside runBlocking prevented preview coroutine progress; suspending delay preserves original 5-second preview assertion."
+  ],
+  "coverage": [
+    {
+      "scope": "Jvm",
+      "type": "INSTRUCTION",
+      "covered": 4695,
+      "missed": 27883,
+      "total": 32578,
+      "percent": 14.4116
+    },
+    {
+      "scope": "Jvm",
+      "type": "BRANCH",
+      "covered": 453,
+      "missed": 1344,
+      "total": 1797,
+      "percent": 25.2087
+    },
+    {
+      "scope": "Jvm",
+      "type": "LINE",
+      "covered": 371,
+      "missed": 1451,
+      "total": 1822,
+      "percent": 20.3622
+    },
+    {
+      "scope": "Jvm",
+      "type": "COMPLEXITY",
+      "covered": 315,
+      "missed": 1350,
+      "total": 1665,
+      "percent": 18.9189
+    },
+    {
+      "scope": "Jvm",
+      "type": "METHOD",
+      "covered": 165,
+      "missed": 647,
+      "total": 812,
+      "percent": 20.3202
+    },
+    {
+      "scope": "Jvm",
+      "type": "CLASS",
+      "covered": 54,
+      "missed": 82,
+      "total": 136,
+      "percent": 39.7059
+    },
+    {
+      "scope": "Android",
+      "type": "INSTRUCTION",
+      "covered": 28541,
+      "missed": 4037,
+      "total": 32578,
+      "percent": 87.6082
+    },
+    {
+      "scope": "Android",
+      "type": "BRANCH",
+      "covered": 1150,
+      "missed": 647,
+      "total": 1797,
+      "percent": 63.9955
+    },
+    {
+      "scope": "Android",
+      "type": "LINE",
+      "covered": 1708,
+      "missed": 114,
+      "total": 1822,
+      "percent": 93.7431
+    },
+    {
+      "scope": "Android",
+      "type": "COMPLEXITY",
+      "covered": 1023,
+      "missed": 642,
+      "total": 1665,
+      "percent": 61.4414
+    },
+    {
+      "scope": "Android",
+      "type": "METHOD",
+      "covered": 720,
+      "missed": 92,
+      "total": 812,
+      "percent": 88.67
+    },
+    {
+      "scope": "Android",
+      "type": "CLASS",
+      "covered": 135,
+      "missed": 1,
+      "total": 136,
+      "percent": 99.2647
+    },
+    {
+      "scope": "Combined",
+      "type": "INSTRUCTION",
+      "covered": 29172,
+      "missed": 3406,
+      "total": 32578,
+      "percent": 89.5451
+    },
+    {
+      "scope": "Combined",
+      "type": "BRANCH",
+      "covered": 1284,
+      "missed": 513,
+      "total": 1797,
+      "percent": 71.4524
+    },
+    {
+      "scope": "Combined",
+      "type": "LINE",
+      "covered": 1725,
+      "missed": 97,
+      "total": 1822,
+      "percent": 94.6762
+    },
+    {
+      "scope": "Combined",
+      "type": "COMPLEXITY",
+      "covered": 1136,
+      "missed": 529,
+      "total": 1665,
+      "percent": 68.2282
+    },
+    {
+      "scope": "Combined",
+      "type": "METHOD",
+      "covered": 728,
+      "missed": 84,
+      "total": 812,
+      "percent": 89.6552
+    },
+    {
+      "scope": "Combined",
+      "type": "CLASS",
+      "covered": 135,
+      "missed": 1,
+      "total": 136,
+      "percent": 99.2647
+    }
+  ],
+  "coverageScope": "All original standardDebug production classes; JaCoCo JVM+Android execution-data union, not summed reports; no new source exclusions. Dependencies/test APK excluded by production scope. Current Android inputs: normal suite and passing gallery; prior failed gallery execution also contributed valid probes. Historical guarded execution data not mixed into current metrics.",
+  "lint": {
+    "standard": {
+      "errors": 0,
+      "warnings": 36,
+      "hints": 1
+    },
+    "demo": {
+      "errors": 0,
+      "warnings": 36,
+      "hints": 1
+    },
+    "review": "revision-exif/lint-review.json; added UseTomlInstead is style only"
+  },
+  "artifacts": [
+    {
+      "flavor": "standard",
+      "apk": "C:\\Projects\\PW06-stage4-evidence-20261201\\revision-exif\\artifacts\\app-standard-release.apk",
+      "bytes": 1394298,
+      "sha256": "30e1ec826316fff9153691cac6cc68636b67f4793290045904ebd247de4efade",
+      "signatureExit": 0
+    },
+    {
+      "flavor": "demo",
+      "apk": "C:\\Projects\\PW06-stage4-evidence-20261201\\revision-exif\\artifacts\\app-demo-release.apk",
+      "bytes": 1394302,
+      "sha256": "4c01afddceb3a1921e00aa2f2bfe84748a8ac630c7a85b6cf64d9a21247daeb0",
+      "signatureExit": 0
+    },
+    {
+      "flavor": "standard",
+      "aab": "C:\\Projects\\PW06-stage4-evidence-20261201\\revision-exif\\artifacts\\app-standard-release.aab",
+      "bytes": 3445364,
+      "sha256": "85751b61094d764c02e0f6e6d817833ccdf34bd1783297c3eb1ae110be4c9f96",
+      "signatureExit": 0
+    }
+  ],
+  "certificateSha256": "a1f230ef459cc4dcd93c617e991e51e1943bb9ba1a74735d18fe7b19a66311e6",
+  "releaseMetadata": {
+    "standardId": "ua.kpi.energyforecast.pw06",
+    "demoId": "ua.kpi.energyforecast.pw06.demo",
+    "versionCode": 1,
+    "standardVersion": "1.0",
+    "demoVersion": "1.0-demo",
+    "minSdk": 26,
+    "targetSdk": 37,
+    "compileSdk": 37,
+    "r8": true,
+    "resourceShrinking": true,
+    "apkSignature": "v2",
+    "aabSignedContentEntries": 95,
+    "aabUnsignedContentEntries": 0
+  },
+  "physicalChecks": [
+    {
+      "lesson": 21,
+      "check": "Physical accelerometer/gyroscope vectors, settings and authentic motion video",
+      "status": "passed",
+      "evidence": "screenshots 02,03,30,31; videos/01-real-sensor-motion.mp4"
+    },
+    {
+      "lesson": 22,
+      "check": "Manual entry and invalid-date validation; internal CSV save/load; real CSV/JSON SAF import/export",
+      "status": "passed",
+      "evidence": "screenshots 04-09,25; exports/roundtrip-verification.json"
+    },
+    {
+      "lesson": 22,
+      "check": "Object/date sorting/filtering and loaded-record interactive chart",
+      "status": "passed",
+      "evidence": "screenshots 08-09"
+    },
+    {
+      "lesson": 22,
+      "check": "Forecast object, insufficient history, horizon, reactive saved records and restart",
+      "status": "passed",
+      "evidence": "screenshots 10-12,26-27"
+    },
+    {
+      "lesson": 23,
+      "check": "Real camera JPEG corrected EXIF preview after signed update",
+      "status": "passed",
+      "evidence": "screenshots 13-14; photo-input; revision-exif/defect.json"
+    },
+    {
+      "lesson": 23,
+      "check": "Rename, sort/filter and JPEG/PNG/PDF/DOCX SAF import and preview",
+      "status": "passed",
+      "evidence": "screenshots 15-17,24,32"
+    },
+    {
+      "lesson": 23,
+      "check": "All four imported attachments survived actual process death",
+      "status": "passed",
+      "evidence": "physical/attachment-restart-verification.json"
+    },
+    {
+      "lesson": 24,
+      "check": "Real analytical three-page PDF; every page previewed and rendered for visual inspection",
+      "status": "passed",
+      "evidence": "screenshots 18-21; exports/stage4-analytical-report.pdf; exports/pdf-review"
+    },
+    {
+      "lesson": 24,
+      "check": "Generated report persisted and reopened after actual process death",
+      "status": "passed",
+      "evidence": "screenshot 34"
+    },
+    {
+      "lesson": 25,
+      "check": "Optimized-release critical workflows and process-restart regressions",
+      "status": "passed",
+      "evidence": "screenshots 27,33-35; regression evidence"
+    },
+    {
+      "lesson": 26,
+      "check": "Actual process CPU/device RAM/battery, historical selection and light/dark/system themes",
+      "status": "passed",
+      "evidence": "screenshots 22-23,35"
+    },
+    {
+      "lesson": 27,
+      "check": "Fresh signed optimized APKs and AAB, signatures, bundle validation, mappings and installed-byte match",
+      "status": "passed",
+      "evidence": "revision-exif/artifacts; revision-exif/signatures; runs/bundletool-validation-utf8"
+    },
+    {
+      "lesson": 27,
+      "check": "Final demo release installed/launched on API37 emulator; standard release on physical API36",
+      "status": "passed",
+      "evidence": "revision-exif/demo-api37-final-launch.txt; physical/current-install.json"
+    }
+  ],
+  "samsungNotifications": {
+    "utc": "2026-12-01T14:54:16.830388+00:00",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "immediatePosted": true,
+    "independentScheduledEventsDelivered": 2,
+    "snoozeScheduled": true,
+    "snoozePersistedAfterActualProcessDeath": true,
+    "snoozeRedeliveryPassed": false,
+    "snoozeObservedState": "SCHEDULED; Android inexact window still applies",
+    "journal": [
+      "Підтвердити №3",
+      "Відкласти №3 на 5 хв",
+      "Скасувати №3",
+      "№2 · Нагадування · Показано",
+      "Нагадування",
+      "Не раніше: 1 Dec 2026 15:48:23",
+      "Деталі №2",
+      "Підтвердити №2",
+      "Відкласти №2 на 5 хв",
+      "Скасувати №2",
+      "№1 · Прогноз · Заплановано",
+      "Прогноз споживання",
+      "Не раніше: 1 Dec 2026 15:53:04",
+      "Деталі №1",
+      "Підтвердити №1",
+      "Відкласти №1 на 5 хв",
+      "Скасувати №1"
+    ],
+    "notificationRecords": [
+      "NotificationRecord(0x0a3d8c0a: pkg=ua.kpi.energyforecast.pw06 user=UserHandle{0} id=0 tag=0|ua.kpi.energyforecast.pw06|g:Aggregate_NormalNotificationSection importance=3 key=0|ua.kpi.energyforecast.pw06|0|0|ua.kpi.energyforecast.pw06|g:Aggregate_NormalNotificationSection|10446|0|ua.kpi.energyforecast.pw06|g:Aggregate_NormalNotificationSection: Notification(channel=FORECAST shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0x00000000 groupKey=0|ua.kpi.energyforecast.pw06|g:Aggregate_NormalNotificationSection vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0 semScenarioType=0))",
+      "NotificationRecord(0x084182f1: pkg=ua.kpi.energyforecast.pw06 user=UserHandle{0} id=3 tag=null importance=3 key=0|ua.kpi.energyforecast.pw06|3|null|10446: Notification(channel=FORECAST shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0x00000000 actions=3 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0 semScenarioType=0))",
+      "NotificationRecord(0x07735ff3: pkg=ua.kpi.energyforecast.pw06 user=UserHandle{0} id=2 tag=null importance=3 key=0|ua.kpi.energyforecast.pw06|2|null|10446: Notification(channel=REMINDER shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0x00000000 actions=3 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0 semScenarioType=0))"
+    ],
+    "finalObservationEvidence": "screenshots/37-samsung-final-observation.png; 2026-12-01T14:55:47Z: event1 still SCHEDULED, nominal due14:53:04Z",
+    "redeliveryDisposition": "UNVERIFIED; test event was cancelled during cleanup. Never count as a passed redelivery or silently classify as an application defect.",
+    "cleanup": [
+      "№3 · Прогноз · Скасовано",
+      "№2 · Нагадування · Підтверджено",
+      "№1 · Прогноз · Скасовано"
+    ],
+    "systemTrayActions": "Registered system PendingIntents verified in dumpsys; physical actions executed through app journal, not a notification-shade tap"
+  },
+  "performance": {
+    "appPssKiB": 47093,
+    "appRssKiB": 149908,
+    "frames": 501,
+    "jankyFrames": 22,
+    "jankyPercent": 4.39,
+    "p50Ms": 9,
+    "p90Ms": 13,
+    "p95Ms": 18,
+    "p99Ms": 44,
+    "scope": "Mixed automated corrected-release workflows, not isolated animation/sustained benchmark"
+  },
+  "screenshots": 38,
+  "originalVideo": "physical/videos/01-real-sensor-motion.mp4",
+  "settingsRestored": {
+    "setting": "screen_off_timeout",
+    "user": 0,
+    "original": "600000",
+    "temporary": "600000",
+    "approvedByUser": true,
+    "restored": true,
+    "restoredValue": "600000",
+    "restoredUtc": "2026-12-01T14:53:47.4600089Z"
+  },
+  "limitations": [
+    "Samsung physical snooze redelivery remains unverified: event persisted after actual process death but was still scheduled about2m43s after nominal due when observation ended; then cancelled for cleanup. Inexact batching can defer alarms; the specific cause was not established. Do not equate emulator passing evidence with physical redelivery.",
+    "One physical device/API36 only; API37 compatibility is emulator evidence. No claim for all Android versions or OEMs.",
+    "No physical reboot, prolonged Doze/idle or Samsung battery-restriction reliability test; API36/37 emulator reboot/snooze evidence remains Stage3.",
+    "Sound not certified: existing Samsung silent/Do Not Disturb settings were preserved; posting and journal delivery were observed.",
+    "Physical formats JPEG/PNG/PDF/DOCX covered; WebP and exhaustive external-provider revocation/stress combinations not repeated physically.",
+    "Performance is a short app-scoped automated-workflow snapshot, not sustained profiling or CPU/battery calibration.",
+    "Google Play contact/privacy/App Content owner fields and final academic documentation/independent audit remain; no publishing was attempted.",
+    "Store-specific screenshot exports and final metadata review are pending before any future publication; original physical evidence is preserved without editing."
+  ],
+  "stage5Readiness": "Technical evidence ready for academic documentation, with explicitly bounded physical/OEM scope. No final academic report or independent acceptance audit performed.",
+  "executionDate": "2026-12-01",
+  "closureDate": "2026-12-02",
+  "sourceBinding": "revision-exif/source-binding.json (49 byte-identical production/JVM/config files; initial test run was pre-commit dirty snapshot)",
+  "deviceCleanup": {
+    "utc": "2026-12-02T09:43:59.883922+00:00",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "observedTerminalJournal": [
+      "№3 · Прогноз · Скасовано",
+      "№2 · Нагадування · Підтверджено",
+      "№1 · Прогноз · Скасовано"
+    ],
+    "event3Note": "Already CANCELLED when reconnected; no confirmation was forced and origin of cancellation is not inferred",
+    "themeReturnedToSystem": true,
+    "timeoutCurrentMs": "600000",
+    "ownRemainingNotificationRecords": [],
+    "ownAlarmLines": [
+      "ua.kpi.energyforecast.pw06, u0: -18h48m51s901ms, -18h54m52s889ms,",
+      "u0a446:ua.kpi.energyforecast.pw06 +82ms running, 3 wakeups:"
+    ],
+    "notificationPermissionRestoredDenied": true,
+    "notificationPermissionEvidence": [
+      "android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+    ],
+    "notificationAppOpAfterRestore": "Uid mode: POST_NOTIFICATION: ignore",
+    "screenTimeoutRestoredVerifiedMs": "600000",
+    "settingsVerificationUtc": "2026-12-02T09:44:31.455443+00:00",
+    "otherPhoneSettings": "No battery, DND, global theme, personal files or unrelated applications modified",
+    "activeTestAlarmsMatchingPackage": 0,
+    "pendingAlarmCheck": "Only past alarm statistics matched package; no active Alarm or PendingIntent entries for package"
+  },
+  "stage4Disposition": "Closed technical verification with explicit bounded-device/OEM limitations; academic documentation and final independent acceptance audit not performed.",
+  "evidenceInventory": "inventory.json with inventory.sha256 in external evidence root; excludes its own checksum and inventory to avoid recursion.",
+  "physicalGroupCounts": {
+    "passed": 13,
+    "failed": 0,
+    "scope": "Thirteen documented manual workflow groups, not JUnit test counts; separate Samsung redelivery limitation remains unverified."
+  }
+}

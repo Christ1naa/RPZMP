@@ -91,3 +91,21 @@ work and the advanced grade are not declared complete.
 - Stage4 ready for physical and signed optimized-release verification, real evidence,
   final academic documentation and independent audit. Stage4 has not started; the
   complete practical work and advanced acceptance are not declared finished.
+
+## Stage 4 — physical signed-release verification, 2026-12-01
+
+Tested release source `e128692cbdacf1d1b43eef93d287f9682e370295`; production EXIF correction `fc81a4c66206e8b53df8106ec8160e0bd5f87d17`. Original camera JPEG was sideways; sampled preview/thumbnail now honor all eight EXIF orientations without altering original bytes. Two new Android regressions passed. Gallery failures were harness readiness/provider-name/blocking-wait defects; the original preview assertion now passes with a suspending wait. Historical failed runs remain preserved.
+
+Fresh JVM:54/54 standard and54/54 demo, zero failed/skipped. API37:29 distinct normal scenarios passed (28 suite passes plus corrected gallery), zero final failures/skips. Stage3 eight unaffected guarded scenarios and API36/37 reliability results retained; they are not described as fresh Stage4 runs. Both debug/test flavors compiled. Both final signed optimized release APKs and standard AAB built; signatures, bundletool validation, all95 AAB content signatures and physical installed-APK SHA equality verified. R8/shrinking tasks and mappings preserved.
+
+Current full-production coverage (JaCoCo execution-data union): lines1725/1822 (94.6762%), branches1284/1797 (71.4524%), methods728/812 (89.6552%), instructions29172/32578 (89.5451%). JVM-only and Android-only denominators are in stage4-results.json. Historical Stage3 coverage remains separately identified; current scope does not mix old guarded probes. Fresh lint per flavor:0 errors,36 reviewed warnings,1 hint. Added warning is dependency-catalog style only; no critical production defect remains identified.
+
+Samsung SM-A546B Galaxy A54, Android16/API36, wireless ADB: real sensors/video/settings; actual CSV/JSON import/export, validation/conflicts/filter/chart, persisted forecasts and reactive update; actual camera JPEG, PNG, DOCX and PDF import/preview, rename/sort/filter and process-death persistence; actual three-page analytical PDF (827.5kWh,35 rows), all pages visually inspected; CPU/RAM/battery/history and theme persistence. Signed standard installed and run on A54; final signed demo installed/launched on API37 emulator. Device settings restored; no unrelated application/data was removed.
+
+Evidence: `C:\Projects\PW06-stage4-evidence-20261201`; current artifacts/signatures/coverage/regressions under `revision-exif`; actual exports and originals under `physical`. Machine results and screenshot captions are in [stage4-results.json](evidence/stage4-results.json) and [stage4-screenshots.md](evidence/stage4-screenshots.md). External inventory hashes every preserved evidence file; signing material remains private outside Git/evidence. Initial releases, failures and screenshots remain preserved with their own provenance.
+
+Limits: one physical model/API; no physical reboot or prolonged OEM idle/battery-management reliability claim; sound affected by unchanged Samsung silent/DND settings; WebP/provider-race/stress combinations not repeated physically. Short performance snapshot:47,093KiB PSS;22/501 janky frames (4.39%), p95=18ms, not sustained profiling. Play owner contact/privacy/App Content fields remain owner work before any publication. Academic documentation and independent final audit remain subsequent stages; advanced acceptance is not declared. No Stage5 report generation, push, merge or publication.
+
+## Stage 4 closure addendum — 2026-12-02
+
+See [Stage4 technical closure](stage4-closure.md) for final source binding, artifact hashes, lesson results, current coverage and explicit limits. Physical snooze scheduling/persistence passed, but redelivery before cleanup remains **unverified**, not passed; Stage3 emulator results are separate. Interrupted cleanup is now verified: journal terminal, no own active notification/alarm, timeout600000ms, System app theme and original denied notification permission restored. Source is unchanged e128; closure changes are documentation only. Evidence inventory and all original failures remain preserved. Stage5 academic generation/publication has not started.
