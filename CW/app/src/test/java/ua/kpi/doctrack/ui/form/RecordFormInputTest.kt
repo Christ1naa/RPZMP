@@ -91,6 +91,23 @@ class RecordFormInputTest {
         assertEquals("New", result.record?.title)
     }
 
+    @Test fun savesCorrectedOcrTextAndAllowsClearingItDuringEdit() {
+        val created = validateRecordForm(validInput().copy(recognizedText = "  До сплати 425 грн  "))
+            .record!!
+        assertEquals("До сплати 425 грн", created.recognizedText)
+
+        val corrected = validateRecordForm(
+            RecordFormInput.from(created).copy(recognizedText = "До сплати 450 грн"), created
+        ).record!!
+        assertEquals(created.id, corrected.id)
+        assertEquals("До сплати 450 грн", corrected.recognizedText)
+
+        val cleared = validateRecordForm(
+            RecordFormInput.from(corrected).copy(recognizedText = ""), corrected
+        ).record!!
+        assertNull(cleared.recognizedText)
+    }
+
     @Test fun switchingBillToDocumentClearsHiddenFinancialFields() {
         val input = validInput().copy(type = RecordType.DOCUMENT, amount = "35.50", isPaid = true)
         val record = validateRecordForm(input).record!!

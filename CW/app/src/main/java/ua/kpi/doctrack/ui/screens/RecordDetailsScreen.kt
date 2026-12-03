@@ -127,6 +127,14 @@ fun RecordDetailsScreen(
                 )
                 Text(text = note)
             }
+            record.recognizedText?.takeIf { it.isNotBlank() }?.let { text ->
+                Text(
+                    text = stringResource(R.string.form_ocr_text),
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(text)
+            }
         }
     }
 }

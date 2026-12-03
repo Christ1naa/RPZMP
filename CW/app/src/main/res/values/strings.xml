@@ -12,7 +12,24 @@
     <string name="deadlines_empty_description">Додайте документ або неоплачений рахунок у вкладці «Записи». Оплачені рахунки тут не показуються.</string>
 
     <string name="server_empty_title">Серверна демонстрація</string>
-    <string name="server_empty_description">Обмін тестовими записами із сервером додамо на наступних етапах.</string>
+    <string name="server_demo_description">Надішліть тестовий рахунок і перевірте, що він зберігся на сервері. Ваші локальні записи залишаються на пристрої.</string>
+    <string name="server_demo_bill">Тестовий рахунок DocTrack</string>
+    <string name="server_address">Адреса сервера</string>
+    <string name="server_check">Перевірити підключення</string>
+    <string name="server_send">Надіслати тестовий рахунок</string>
+    <string name="server_load">Отримати тестовий рахунок</string>
+    <string name="server_online">Сервер доступний.</string>
+    <string name="server_working">Очікуємо відповідь сервера…</string>
+    <string name="server_sent">Сервер зберіг рахунок.</string>
+    <string name="server_loaded">Рахунок отримано із сервера.</string>
+    <string name="server_result_id">Ідентифікатор: %1$s</string>
+    <string name="server_invalid_address">Введіть коректну адресу сервера.</string>
+    <string name="server_missing">Рахунок на сервері ще відсутній.</string>
+    <string name="server_rejected">Сервер відхилив дані рахунку.</string>
+    <string name="server_storage_unavailable">Сховище сервера тимчасово недоступне.</string>
+    <string name="server_error">Сервер повернув неочікуваний код відповіді.</string>
+    <string name="server_bad_response">Не вдалося прочитати відповідь сервера.</string>
+    <string name="server_unreachable">Не вдалося з’єднатися із сервером. Перевірте адресу й підключення.</string>
 
     <string name="records_demo_notice">Демонстраційні записи</string>
     <string name="record_type_document">Документ</string>
@@ -56,6 +73,13 @@
     <string name="form_amount">Сума *</string>
     <string name="form_currency">Валюта</string>
     <string name="form_note">Примітка</string>
+    <string name="form_ocr_pick">Розпізнати текст із фото</string>
+    <string name="form_ocr_text">Розпізнаний текст</string>
+    <string name="form_ocr_running">Розпізнаємо текст…</string>
+    <string name="form_ocr_review">Перевірте текст перед збереженням.</string>
+    <string name="form_ocr_empty">Тексту не знайдено. Спробуйте чіткіше фото.</string>
+    <string name="form_ocr_failed">Не вдалося розпізнати текст. Спробуйте інше фото.</string>
+    <string name="form_ocr_too_long">Показано перші %1$d символів. Перевірте текст перед збереженням.</string>
     <string name="form_save">Зберегти</string>
     <string name="form_cancel">Скасувати</string>
     <string name="form_discard_title">Скасувати зміни?</string>

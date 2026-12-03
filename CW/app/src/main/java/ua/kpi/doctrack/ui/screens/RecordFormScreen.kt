@@ -1,6 +1,9 @@
 package ua.kpi.doctrack.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,15 +38,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import ua.kpi.doctrack.R
+import ua.kpi.doctrack.data.ocr.recognizeUkrainianPhoto
 import ua.kpi.doctrack.model.DocumentRecord
 import ua.kpi.doctrack.model.RecordCurrency
 import ua.kpi.doctrack.model.RecordType
@@ -52,14 +60,17 @@ import ua.kpi.doctrack.ui.form.RecordFormField
 import ua.kpi.doctrack.ui.form.RecordFormInput
 import ua.kpi.doctrack.ui.form.validateRecordForm
 
+private const val MAX_OCR_TEXT_LENGTH = 12_000
+
 private val formInputSaver = listSaver<RecordFormInput, String>(
     save = {
         listOf(it.title, it.type.name, it.issuer, it.issuedOn, it.deadline,
-            it.amount, it.currency.name, it.isPaid.toString(), it.note)
+            it.amount, it.currency.name, it.isPaid.toString(), it.note, it.recognizedText)
     },
     restore = {
         RecordFormInput(it[0], RecordType.valueOf(it[1]), it[2], it[3], it[4],
-            it[5], RecordCurrency.valueOf(it[6]), it[7].toBoolean(), it[8])
+            it[5], RecordCurrency.valueOf(it[6]), it[7].toBoolean(), it[8],
+            it.getOrElse(9) { "" })
     }
 )
 
@@ -80,6 +91,37 @@ fun RecordFormScreen(
     val newId = rememberSaveable { UUID.randomUUID().toString() }
     var submitted by rememberSaveable { mutableStateOf(false) }
     var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+    var showOcrEditor by rememberSaveable { mutableStateOf(initial.recognizedText.isNotBlank()) }
+    var isRecognizing by remember { mutableStateOf(false) }
+    var ocrMessage by rememberSaveable { mutableStateOf<Int?>(null) }
+    val context = LocalContext.current.applicationContext
+    val scope = rememberCoroutineScope()
+    val photoPicker = rememberLauncherForActivityResult(PickVisualMedia()) { uri ->
+        if (uri != null) {
+            isRecognizing = true
+            ocrMessage = R.string.form_ocr_running
+            scope.launch {
+                try {
+                    val text = recognizeUkrainianPhoto(context, uri)
+                    ocrMessage = when {
+                        text.isEmpty() -> R.string.form_ocr_empty
+                        text.length > MAX_OCR_TEXT_LENGTH -> R.string.form_ocr_too_long
+                        else -> R.string.form_ocr_review
+                    }
+                    if (text.isNotEmpty()) {
+                        input = input.copy(recognizedText = text.take(MAX_OCR_TEXT_LENGTH))
+                        showOcrEditor = true
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    ocrMessage = R.string.form_ocr_failed
+                } finally {
+                    isRecognizing = false
+                }
+            }
+        }
+    }
     val result = remember(input, record, newId) {
         validateRecordForm(input, record, newId)
     }
@@ -191,6 +233,34 @@ fun RecordFormScreen(
         }
         FormTextField(input.note, { input = input.copy(note = it) },
             R.string.form_note, singleLine = false, enabled = !isSaving)
+        TextButton(
+            onClick = { photoPicker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) },
+            enabled = !isSaving && !isRecognizing
+        ) {
+            Text(stringResource(R.string.form_ocr_pick))
+        }
+        val status = if (isRecognizing) R.string.form_ocr_running else ocrMessage
+            ?.takeUnless { it == R.string.form_ocr_running }
+        if (status != null) {
+            val message = if (status == R.string.form_ocr_too_long) {
+                stringResource(status, MAX_OCR_TEXT_LENGTH)
+            } else stringResource(status)
+            Text(
+                text = message,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+            )
+        }
+        if (showOcrEditor) {
+            FormTextField(
+                value = input.recognizedText,
+                onValueChange = {
+                    if (it.length <= MAX_OCR_TEXT_LENGTH) input = input.copy(recognizedText = it)
+                },
+                labelRes = R.string.form_ocr_text,
+                singleLine = false,
+                enabled = !isSaving && !isRecognizing
+            )
+        }
         errors[RecordFormField.TYPE]?.let {
             Text(stringResource(it.messageRes()), color = MaterialTheme.colorScheme.error)
         }
@@ -207,7 +277,7 @@ fun RecordFormScreen(
                 result.record?.let(onSave)
             },
             modifier = Modifier.fillMaxWidth(),
-            enabled = !isSaving
+            enabled = !isSaving && !isRecognizing
         ) {
             Text(stringResource(if (isSaving) R.string.record_saving else R.string.form_save))
         }

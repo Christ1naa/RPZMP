@@ -13,19 +13,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import ua.kpi.doctrack.R
-
-@Composable
-fun ServerScreen(modifier: Modifier = Modifier) {
-    EmptyState(
-        title = stringResource(R.string.server_empty_title),
-        description = stringResource(R.string.server_empty_description),
-        modifier = modifier
-    )
-}
 
 @Composable
 internal fun EmptyState(

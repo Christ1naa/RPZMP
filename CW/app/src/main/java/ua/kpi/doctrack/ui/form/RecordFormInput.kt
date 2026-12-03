@@ -19,7 +19,8 @@ data class RecordFormInput(
     val amount: String = "",
     val currency: RecordCurrency = RecordCurrency.EUR,
     val isPaid: Boolean = false,
-    val note: String = ""
+    val note: String = "",
+    val recognizedText: String = ""
 ) {
     companion object {
         fun from(record: DocumentRecord?): RecordFormInput =
@@ -34,7 +35,8 @@ data class RecordFormInput(
                 }.orEmpty(),
                 currency = record.currency ?: RecordCurrency.EUR,
                 isPaid = record.isPaid,
-                note = record.note.orEmpty()
+                note = record.note.orEmpty(),
+                recognizedText = record.recognizedText.orEmpty()
             )
     }
 }
@@ -62,7 +64,7 @@ fun parseAmountMinor(text: String): Long? {
     }.getOrNull()
 }
 
-/** Зберігає метадані OCR/зображення та ідентифікаційні дані під час редагування; очищує поля рахунків у документах. */
+/** Зберігає підтверджений OCR-текст та ідентифікаційні дані й очищує фінансові поля документа. */
 fun validateRecordForm(
     input: RecordFormInput,
     original: DocumentRecord? = null,
@@ -102,7 +104,8 @@ fun validateRecordForm(
         amountMinor = amount,
         currency = if (isBill) input.currency else null,
         isPaid = isBill && input.isPaid,
-        note = input.note.trim().ifEmpty { null }
+        note = input.note.trim().ifEmpty { null },
+        recognizedText = input.recognizedText.trim().ifEmpty { null }
     )
 
     RecordValidator.validate(candidate).forEach { error ->
