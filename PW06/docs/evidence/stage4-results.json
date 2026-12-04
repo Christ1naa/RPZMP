@@ -342,7 +342,7 @@
     "snoozeScheduled": true,
     "snoozePersistedAfterActualProcessDeath": true,
     "snoozeRedeliveryPassed": false,
-    "snoozeObservedState": "SCHEDULED; Android inexact window still applies",
+    "snoozeObservedState": "SCHEDULED in the ~14:54:16 UTC journal snapshot; SHOWN in original screenshot37 at14:55:47 UTC; system redelivery UNVERIFIED.",
     "journal": [
       "Підтвердити №3",
       "Відкласти №3 на 5 хв",
@@ -367,7 +367,7 @@
       "NotificationRecord(0x084182f1: pkg=ua.kpi.energyforecast.pw06 user=UserHandle{0} id=3 tag=null importance=3 key=0|ua.kpi.energyforecast.pw06|3|null|10446: Notification(channel=FORECAST shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0x00000000 actions=3 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0 semScenarioType=0))",
       "NotificationRecord(0x07735ff3: pkg=ua.kpi.energyforecast.pw06 user=UserHandle{0} id=2 tag=null importance=3 key=0|ua.kpi.energyforecast.pw06|2|null|10446: Notification(channel=REMINDER shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE color=0x00000000 actions=3 vis=PRIVATE semFlags=0x0 semPriority=0 semMissedCount=0 semScenarioType=0))"
     ],
-    "finalObservationEvidence": "screenshots/37-samsung-final-observation.png; 2026-12-01T14:55:47Z: event1 still SCHEDULED, nominal due14:53:04Z",
+    "finalObservationEvidence": "Around 2026-12-01T14:54:16 UTC the journal showed event1 SCHEDULED. Original screenshots/37-samsung-final-observation.png at 2026-12-01T14:55:47 UTC shows «№1 · Прогноз · Показано». No separate properly correlated system NotificationRecord for event1 was established. Physical system snooze redelivery remains UNVERIFIED, not PASS; original evidence unchanged.",
     "redeliveryDisposition": "UNVERIFIED; test event was cancelled during cleanup. Never count as a passed redelivery or silently classify as an application defect.",
     "cleanup": [
       "№3 · Прогноз · Скасовано",

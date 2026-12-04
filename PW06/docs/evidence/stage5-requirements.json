@@ -948,7 +948,7 @@
       "code": "`app/build.gradle.kts:signingConfigs`; `docs/release.md`",
       "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
       "evidence": "Historical artifacts independently signature-verified in Stage 1; current compilation in verification record; Stage3 both debug/test variants compiled; API36/37 debug workflows; historical release evidence remains separate; Stage4 source e128, physical screenshot inventory and stage4-results.json",
-      "limits": "Signed/R8/shrunk evidence and final Stage5 report/presentation completed; owner Play fields and independent final audit remain.",
+      "limits": "Local academic metadata package complete. Real public policy hosting/in-app policy access, Console/IARC submission and publication are future tasks; tested compatibility remains bounded.",
       "academic": {
         "section": "10; limits 11",
         "pages": [
@@ -978,7 +978,7 @@
       "code": "`app/build.gradle.kts:productFlavors/buildTypes`",
       "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
       "evidence": "Standard/demo builds, mapping output; Stage 1 signatures; Stage3 both debug/test variants compiled; API36/37 debug workflows; historical release evidence remains separate; Stage4 source e128, physical screenshot inventory and stage4-results.json",
-      "limits": "Signed/R8/shrunk evidence and final Stage5 report/presentation completed; owner Play fields and independent final audit remain.",
+      "limits": "Local academic metadata package complete. Real public policy hosting/in-app policy access, Console/IARC submission and publication are future tasks; tested compatibility remains bounded.",
       "academic": {
         "section": "10; limits 11",
         "pages": [
@@ -1008,7 +1008,7 @@
       "code": "`docs/evidence/capture-plan.md`, `docs/release.md`",
       "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
       "evidence": "Capture fixtures and procedure exist; Stage3 both debug/test variants compiled; API36/37 debug workflows; historical release evidence remains separate; Stage4 source e128, physical screenshot inventory and stage4-results.json",
-      "limits": "Signed/R8/shrunk evidence and final Stage5 report/presentation completed; owner Play fields and independent final audit remain.",
+      "limits": "Local academic metadata package complete. Real public policy hosting/in-app policy access, Console/IARC submission and publication are future tasks; tested compatibility remains bounded.",
       "academic": {
         "section": "10; limits 11",
         "pages": [
@@ -1036,9 +1036,9 @@
       "sourcePage": "85–86",
       "criterion": "Prepare package, signature, Play metadata, compatibility across Android/devices, architecture/technology/test presentation, documented release steps",
       "code": "`docs/play-listing.md`, `docs/PW06_Defense.html`, `docs/release.md`, `docs/evidence/capture-plan.md`",
-      "status": "Technical release checks and final academic presentation verified; owner Play metadata remains partial",
+      "status": "Academic homework metadata prepared; technical criteria verified; real publication not performed",
       "evidence": "Existing icon/feature graphic and historical PDFs; updated behavior notes; Stage3 both debug/test variants compiled; API36/37 debug workflows; historical release evidence remains separate; Stage4 source e128, physical screenshot inventory and stage4-results.json",
-      "limits": "Signed/R8/shrunk evidence and final Stage5 report/presentation completed; owner Play fields and independent final audit remain.",
+      "limits": "Local academic metadata package complete. Real public policy hosting/in-app policy access, Console/IARC submission and publication are future tasks; tested compatibility remains bounded.",
       "academic": {
         "section": "10; limits 11",
         "pages": [
@@ -1099,5 +1099,6 @@
         "sourcePages": "278"
       }
     }
-  ]
+  ],
+  "postAuditCorrectionDate": "2026-12-04"
 }

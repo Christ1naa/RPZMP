@@ -162,23 +162,23 @@
   "artifacts": [
     {
       "file": "PW06_Report.docx",
-      "bytes": 5406329,
-      "sha256": "fc0e418bce6846327a887fefc42480c1a04588dc741cced56613df47382780c6"
+      "bytes": 5406460,
+      "sha256": "7924ead51b599079b23619670d5231902ed2a1fbbecce434d797fae7236a03fd"
     },
     {
       "file": "PW06_Report.pdf",
-      "bytes": 5841629,
-      "sha256": "4aa31b65123b6b897e5f65696105a7cdacd8c62e9ee53c25521cd19d8a3d1fa7"
+      "bytes": 5841937,
+      "sha256": "a47f26eb809abf35a2dd345d8346b223f5e54403b008e8dca6a2350e481bf1a9"
     },
     {
       "file": "PW06_Presentation.pptx",
-      "bytes": 3495614,
-      "sha256": "c49a9aa83159d2b98d58e970e82db0aa83d45d4be21dffa1348a07f01c6c80b6"
+      "bytes": 3495647,
+      "sha256": "a9d399ce59b6c4744f0e71f44aef6d2a046f4447d4238a00c3696a4349518f2d"
     },
     {
       "file": "PW06_Presentation.pdf",
-      "bytes": 1921532,
-      "sha256": "ac7db9fab5c42e19a594ab14592ecd2020fbde6378317fc4e5328bf25e3649e5"
+      "bytes": 1921563,
+      "sha256": "baed5f1a723f9c6b1fce5c4a48f6d69b13cb5ddaf77cfa2127557d416909fc9d"
     }
   ],
   "selectedExports": [
@@ -208,11 +208,13 @@
     }
   ],
   "limits": [
-    "Physical Samsung snooze redelivery unverified; screenshot37 versus machine-record discrepancy disclosed for Stage6 correlation.",
+    "Physical Samsung system snooze redelivery remains unverified:14:54:16 journal SCHEDULED;14:55:47 screenshot37 SHOWN; no properly correlated event1 system NotificationRecord established.",
     "Extended physical OEM idle/reboot reliability and broader device compatibility not established.",
     "Forecast accuracy not externally validated; no ML claim.",
-    "Google Play not published; owner metadata/store export gates pending.",
+    "Complete local academic Play metadata prepared; actual policy hosting/in-app access, Console/IARC and publication remain future steps.",
     "GitHub branch not published; intended submission URL verification pending."
   ],
-  "stage6": "Ready for independent final audit; no final advanced-level acceptance asserted."
+  "stage6": "Independent audit completed per user-provided verdict; documentary corrections closed. Ready for separately authorized GitHub publication.",
+  "postAuditCorrectionDate": "2026-12-04",
+  "postAuditCorrections": "All three remarks closed; complete local academic Play package; corrected snooze chronology remains UNVERIFIED; current signed release documented. See audit-corrections.json."
 }

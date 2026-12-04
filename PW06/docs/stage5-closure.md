@@ -1,3 +1,7 @@
+# Current post-audit status — 2026-12-04
+
+Independent audit completed; all three documentary corrections closed. The local academic Play metadata package is complete, including the user-confirmed contact. See [final-corrections.md](final-corrections.md) for current exports and scope. The original Stage5 closure below is a historical record; its future-audit/pending-metadata statements describe the earlier point in time. Production and technical results remain unchanged.
+
 # Stage 5 closure — 2026-12-04
 
 Stage 5 academic documentation is complete. Stage 6 independent final audit has not

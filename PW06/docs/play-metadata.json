@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-04",
+  "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+  "status": "complete local academic metadata package; not submitted or published",
+  "name": "EnergyForecast",
+  "locale": "uk-UA",
+  "shortDescription": "Облік споживання електроенергії, графіки, вкладення та PDF-звіти.",
+  "fullDescription": "EnergyForecast допомагає вести локальну історію споживання електроенергії для кількох об’єктів. Додавайте добові значення в кВт·год, імпортуйте й експортуйте CSV та JSON, фільтруйте історію за датою та об’єктом і переглядайте інтерактивні графіки.\n\nНавчальний прогноз використовує середнє добове споживання вибраного об’єкта. Потрібні щонайменше два різні дні з показниками; пропуски не прирівнюються до нуля. Можна вибрати добу або тиждень. Точність прогнозу не встановлена зовнішньою перевіркою.\n\nЗберігайте локальні фотографії та документи об’єкта, перейменовуйте й упорядковуйте вкладення. Підтримано JPEG, PNG, WebP, PDF і DOCX. Фото враховують EXIF-орієнтацію, PDF відкривається посторінково, DOCX — як текст. Створюйте аналітичні PDF-звіти з таблицями, графіком, автором і приміткою.\n\nДоступні візуалізація акселерометра й гіроскопа, моніторинг CPU застосунку, пам’яті пристрою та батареї, історія вимірів і світла, темна або системна тема. Сенсори телефона не вимірюють електроспоживання будівлі.\n\nОсновні дані обробляються локально без реєстрації та реклами. Експорт у вибране сховище виконується за вашою дією через системний провідник; хмарний провайдер може мати власні правила. Локальні сповіщення необов’язкові й залежать від дозволів та планування Android.",
+  "category": "TOOLS",
+  "type": "APP",
+  "developerName": "Вахрушева Христина Костянтинівна",
+  "developerEmail": "tinavaha3103@gmail.com",
+  "contactConfirmed": true,
+  "privacyPolicy": {
+    "localMarkdown": "privacy-policy.md",
+    "localHtml": "privacy-policy.html",
+    "publicUrl": null,
+    "inVerifiedAppUi": false
+  },
+  "dataSafety": {
+    "offDeviceCollection": false,
+    "declaredSharing": false,
+    "userInitiatedSafExport": true,
+    "document": "play-data-safety.md"
+  },
+  "appContent": {
+    "document": "play-app-content.md",
+    "ads": false,
+    "accountRequired": false,
+    "targetAudience": "18+",
+    "iarcAnswersPrepared": true,
+    "officialRating": null,
+    "submittedToConsole": false
+  },
+  "release": {
+    "standardId": "ua.kpi.energyforecast.pw06",
+    "demoId": "ua.kpi.energyforecast.pw06.demo",
+    "versionCode": 1,
+    "versionName": "1.0",
+    "demoVersionName": "1.0-demo",
+    "minSdk": 26,
+    "targetSdk": 37,
+    "signedArtifactsVerifiedInStage4": true
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/01-forecast.png",
+      "source": "../evidence/academic/27-signed-release-restart.png",
+      "caption": "Прогноз із збережених показників",
+      "sourceCommit": "e128692",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease",
+      "width": 1080,
+      "height": 2340,
+      "format": "24-bit RGB PNG, no alpha",
+      "conversion": "Opaque alpha channel removed only; decoded RGB pixels verified identical; no cropping, reconstruction or overlays.",
+      "sourceSha256": "845f18ce96eb2ddd7b997cd8d55895a3128632d6153d2ba24b4b3d71ad7782b2",
+      "sha256": "10271205d01db962a2c3a9a44b04728b65c83ac0329ff1e0a7596ac304545ee8",
+      "bytes": 149726
+    },
+    {
+      "file": "screenshots/02-history-chart.png",
+      "source": "../evidence/academic/09-loaded-chart-point.png",
+      "caption": "Історія споживання та точка графіка",
+      "sourceCommit": "f545b1c",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease",
+      "width": 1080,
+      "height": 2340,
+      "format": "24-bit RGB PNG, no alpha",
+      "conversion": "Opaque alpha channel removed only; decoded RGB pixels verified identical; no cropping, reconstruction or overlays.",
+      "sourceSha256": "26836462fd2acbfab45a602d7b0c2b799cdade759050b587727ecb02f57ebe04",
+      "sha256": "43aa416acb744dcdc0d953f47503e02f1eaa89245b0a94b6825baec922b8800a",
+      "bytes": 146293
+    },
+    {
+      "file": "screenshots/03-gallery.png",
+      "source": "../evidence/academic/15-renamed-gallery.png",
+      "caption": "Галерея вкладень об’єкта",
+      "sourceCommit": "e128692",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease",
+      "width": 1080,
+      "height": 2340,
+      "format": "24-bit RGB PNG, no alpha",
+      "conversion": "Opaque alpha channel removed only; decoded RGB pixels verified identical; no cropping, reconstruction or overlays.",
+      "sourceSha256": "26348033cae2e84ba2ff38a4230b17ab7a8435b4fa9a667abe5feeb9beab6557",
+      "sha256": "7551c17a00a9f5d9a8bdd0273b8230507320b621edb36ae29fd71d10e649dccc",
+      "bytes": 144762
+    },
+    {
+      "file": "screenshots/04-docx.png",
+      "source": "../evidence/academic/16-docx-preview.png",
+      "caption": "Текстовий перегляд DOCX",
+      "sourceCommit": "e128692",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease",
+      "width": 1080,
+      "height": 2340,
+      "format": "24-bit RGB PNG, no alpha",
+      "conversion": "Opaque alpha channel removed only; decoded RGB pixels verified identical; no cropping, reconstruction or overlays.",
+      "sourceSha256": "e755621f65ef428191541c9c57fc6066feb0191f7bc5ab9851ae6abb06a35864",
+      "sha256": "cbae9749aadacf46144f4d35aa6e71f761de09e38322d37408c66736767f9619",
+      "bytes": 125900
+    },
+    {
+      "file": "screenshots/05-pdf.png",
+      "source": "../evidence/academic/19-pdf-summary-preview.png",
+      "caption": "Перегляд сформованого PDF-звіту",
+      "sourceCommit": "e128692",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease",
+      "width": 1080,
+      "height": 2340,
+      "format": "24-bit RGB PNG, no alpha",
+      "conversion": "Opaque alpha channel removed only; decoded RGB pixels verified identical; no cropping, reconstruction or overlays.",
+      "sourceSha256": "66b02b24cff1f9d4b200be74b95706900cae4b0e9ad7ab47b7fe67e9a4c643c8",
+      "sha256": "d06d47c1aa0a22c1dab6d1aa32a0f48c8f5fa50d7e130df5c1040be311646f7f",
+      "bytes": 165216
+    },
+    {
+      "file": "screenshots/06-resources.png",
+      "source": "../evidence/academic/22-resources-light.png",
+      "caption": "CPU застосунку, пам’ять пристрою й батарея",
+      "sourceCommit": "e128692",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease",
+      "width": 1080,
+      "height": 2340,
+      "format": "24-bit RGB PNG, no alpha",
+      "conversion": "Opaque alpha channel removed only; decoded RGB pixels verified identical; no cropping, reconstruction or overlays.",
+      "sourceSha256": "4d6935bd188638a73a78e68958ed57d465a6695e9ac4aff4cc72ee5737e04927",
+      "sha256": "ef7d74564985346bdd299f26b1d75850a63b71f46deedafa0fcafda6c9f6b925",
+      "bytes": 113090
+    },
+    {
+      "file": "screenshots/07-sensors.png",
+      "source": "../evidence/academic/30-sensor-settings-release.png",
+      "caption": "Одночасні сенсори та параметри візуалізації",
+      "sourceCommit": "e128692",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease",
+      "width": 1080,
+      "height": 2340,
+      "format": "24-bit RGB PNG, no alpha",
+      "conversion": "Opaque alpha channel removed only; decoded RGB pixels verified identical; no cropping, reconstruction or overlays.",
+      "sourceSha256": "fc55a26f7e6c6d7090df6d5a6097d59eabdf2359dac8bca4b9124c6c7af01a9f",
+      "sha256": "d6d38134f556e6294f3582b1f810cc04e7d389ac9b5aed56ecf59876dc0f7bfa",
+      "bytes": 127614
+    }
+  ],
+  "icon": {
+    "file": "play-assets/icon-512.png",
+    "width": 512,
+    "height": 512,
+    "sha256": "73b8a971d90a37548b1cb0354a9ddc20b59698a019e38d121b80f83a95b01a6b"
+  },
+  "featureGraphic": {
+    "file": "play-assets/feature-1024x500.png",
+    "width": 1024,
+    "height": 500,
+    "sha256": "b3a0777f7c23296fd197ea9baa3dfe1fe8991f2cd727c855917439256acdc655"
+  },
+  "realPublicationRemaining": [
+    "Developer account/profile verification and required account details",
+    "Public accessible privacy-policy HTML URL and in-app policy access",
+    "Actual Console entries, IARC rating and applicable reviews",
+    "Play App Signing/track setup and current requirements for the submitted artifact"
+  ],
+  "published": false
+}

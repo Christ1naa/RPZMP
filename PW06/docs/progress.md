@@ -130,3 +130,8 @@ for Stage6 correlation rather than reclassifying a pass. Extended OEM idle/reboo
 compatibility, external forecast accuracy, owner Play fields and public GitHub URL remain
 limited/pending. Classroom comment is a draft. Ready for independent final audit; no final
 advanced acceptance, push, merge, Google Play publication or Classroom submission.
+
+
+## Post-audit documentary corrections — 2026-12-04
+
+All three independent-audit remarks closed: complete local Play metadata package (confirmed email, privacy policy, Data Safety/App Content/IARC answers, seven authentic RGB store screenshots); corrected14:54:16 SCHEDULED versus14:55:47 screenshot37 SHOWN chronology with physical system redelivery still UNVERIFIED; current signed e128 standard/demo APK and standard AAB prominently documented in release.md. Report§10.3 and necessary stale status statements synchronized through Google Docs; presentation only slide14 updated. Academic homework27 preparation complete; actual public policy hosting/in-app access, Console/IARC and publication remain future steps. No production modifications, phone connection or repeated technical tests. See [final-corrections.md](final-corrections.md) and [audit-corrections.json](evidence/audit-corrections.json).
