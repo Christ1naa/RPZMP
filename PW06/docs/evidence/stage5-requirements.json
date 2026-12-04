@@ -1,0 +1,1103 @@
+{
+  "date": "2026-12-04",
+  "methodologySha256": "e5840c053869c1c948a8abc731e3d47245968f0d21b3dbfb4ddd4a11bbf2ba77",
+  "report": "PW06_Report.pdf",
+  "requirements": [
+    {
+      "id": "21-B",
+      "sourcePage": "15",
+      "criterion": "Accelerometer displaces an on-screen tilt element reactively",
+      "code": "`ui/SensorVisuals.kt:SensorVisuals`, `data/AndroidSensorBackend.kt:register`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`androidTest:AndroidSensorBackendTest`, `AdvancedDeviceTest` source; JVM sensor pipeline tests; Stage3 normal27 and explicit virtual-sensor3; JVM sensor pipeline; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Original A54 motion video/settings and short frame snapshot captured; sustained profiling not asserted.",
+      "academic": {
+        "section": "4",
+        "pages": [
+          9,
+          10
+        ],
+        "slides": [
+          4
+        ],
+        "figures": [
+          5,
+          6
+        ],
+        "sourcePages": "15–16"
+      }
+    },
+    {
+      "id": "21-I",
+      "sourcePage": "15",
+      "criterion": "Live scale/circular indicator changes smoothly with acceleration",
+      "code": "`ui/SensorVisuals.kt:SensorVisuals`, shared `updateTransition`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Vector normalization JVM tests; Compose test source; Stage3 normal27 and explicit virtual-sensor3; JVM sensor pipeline; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Original A54 motion video/settings and short frame snapshot captured; sustained profiling not asserted.",
+      "academic": {
+        "section": "4",
+        "pages": [
+          9,
+          10
+        ],
+        "slides": [
+          4
+        ],
+        "figures": [
+          5,
+          6
+        ],
+        "sourcePages": "15–16"
+      }
+    },
+    {
+      "id": "21-A",
+      "sourcePage": "15",
+      "criterion": "Simultaneous accelerometer/gyroscope vectors; configurable color/scale",
+      "code": "`ui/SensorVisuals.kt:SensorVisuals`, `ui/SensorViewModel.kt:state`, `SensorSettings`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`test:SensorPipelineTest`; `androidTest:AdvancedDeviceTest`; Stage3 normal27 and explicit virtual-sensor3; JVM sensor pipeline; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Original A54 motion video/settings and short frame snapshot captured; sustained profiling not asserted.",
+      "academic": {
+        "section": "4",
+        "pages": [
+          9,
+          10
+        ],
+        "slides": [
+          4
+        ],
+        "figures": [
+          5,
+          6
+        ],
+        "sourcePages": "15–16"
+      }
+    },
+    {
+      "id": "21-C",
+      "sourcePage": "15",
+      "criterion": "StateFlow, multiple animation APIs, synchronized components, efficient code",
+      "code": "`ui/SensorVisuals.kt` shared transition; `ui/ChartPanel.kt:EnergyChart`; `ui/ResourcesPanel.kt:ResourceCard`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Shared transition now retained across chart updates; sensor lifecycle JVM tests; Stage3 normal27 and explicit virtual-sensor3; JVM sensor pipeline; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Original A54 motion video/settings and short frame snapshot captured; sustained profiling not asserted.",
+      "academic": {
+        "section": "4",
+        "pages": [
+          9,
+          10
+        ],
+        "slides": [
+          4
+        ],
+        "figures": [
+          5,
+          6
+        ],
+        "sourcePages": "15–16"
+      }
+    },
+    {
+      "id": "21-H",
+      "sourcePage": "16",
+      "criterion": "Variant-specific animated energy scale/chart reacts to ViewModel changes; tap gives detail; documented animation logic",
+      "code": "`ui/ReadingsViewModel.kt:state/project`; `ui/ReadingsPanel.kt:ReadingsPanel`; `ui/ChartPanel.kt:EnergyChart`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Chart/filter JVM tests; source comments explain shared transition/hit testing; Stage3 normal27 and explicit virtual-sensor3; JVM sensor pipeline; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Original A54 motion video/settings and short frame snapshot captured; sustained profiling not asserted.",
+      "academic": {
+        "section": "4",
+        "pages": [
+          9,
+          10
+        ],
+        "slides": [
+          4
+        ],
+        "figures": [
+          5,
+          6
+        ],
+        "sourcePages": "15–16"
+      }
+    },
+    {
+      "id": "22-B",
+      "sourcePage": "27",
+      "criterion": "Form data can be written to and read from an internal CSV and displayed",
+      "code": "`ui/ReadingsViewModel.kt:add/saveInternalCsv/loadInternalCsv`; `data/ReadingFiles.kt:saveCsvSnapshot/loadCsvSnapshot`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`test:ReadingFilesTest` internal snapshot round trip/missing/corrupt cases; Stage3 JVM54/flavor; ReadingsWorkflowDeviceTest and real SAF DocumentPickerDeviceTest; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical SAF/local persistence/validation/forecast passed; exhaustive provider-removal matrix not repeated.",
+      "academic": {
+        "section": "5; forecast 3",
+        "pages": [
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14
+        ],
+        "slides": [
+          3,
+          5
+        ],
+        "figures": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "sourcePages": "27–29"
+      }
+    },
+    {
+      "id": "22-I",
+      "sourcePage": "27–28",
+      "criterion": "Structured JSON serialization/deserialization with multiple model fields and asynchronous file IO",
+      "code": "`data/ReadingFiles.kt:encode/decodeJson`; `EnergyReadingStore.load/save`; `ui/ReadingsViewModel.kt:perform`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`test:ReadingFilesTest`; model fields building/date/kWh in versioned readings array; Stage3 JVM54/flavor; ReadingsWorkflowDeviceTest and real SAF DocumentPickerDeviceTest; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical SAF/local persistence/validation/forecast passed; exhaustive provider-removal matrix not repeated.",
+      "academic": {
+        "section": "5; forecast 3",
+        "pages": [
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14
+        ],
+        "slides": [
+          3,
+          5
+        ],
+        "figures": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "sourcePages": "27–29"
+      }
+    },
+    {
+      "id": "22-A",
+      "sourcePage": "28",
+      "criterion": "User-selected period filters data loaded from CSV/JSON into interactive charts",
+      "code": "`domain/EnergyReading.kt:ReadingFilter.select/dailyChart`; `ui/ReadingsPanel.kt:ReadingFilters/ReadingsPanel`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`test:ReadingFilterTest`; `androidTest:ReadingsWorkflowDeviceTest`; Stage3 JVM54/flavor; ReadingsWorkflowDeviceTest and real SAF DocumentPickerDeviceTest; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical SAF/local persistence/validation/forecast passed; exhaustive provider-removal matrix not repeated.",
+      "academic": {
+        "section": "5; forecast 3",
+        "pages": [
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14
+        ],
+        "slides": [
+          3,
+          5
+        ],
+        "figures": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "sourcePages": "27–29"
+      }
+    },
+    {
+      "id": "22-C",
+      "sourcePage": "28",
+      "criterion": "Sort/filter by object/date/value, StateFlow updates, malformed/inaccessible-file handling",
+      "code": "`ReadingFiles.read/merge`, `ReadingsViewModel.perform/filter/importFile`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Encoding/date/duplicate/conflict tests, asynchronous device test source; Stage3 JVM54/flavor; ReadingsWorkflowDeviceTest and real SAF DocumentPickerDeviceTest; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical SAF/local persistence/validation/forecast passed; exhaustive provider-removal matrix not repeated.",
+      "academic": {
+        "section": "5; forecast 3",
+        "pages": [
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14
+        ],
+        "slides": [
+          3,
+          5
+        ],
+        "figures": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "sourcePages": "27–29"
+      }
+    },
+    {
+      "id": "22-H",
+      "sourcePage": "28–29",
+      "criterion": "Manual entry, internal persistence, reloading, list/table sorting, validated reactive UI",
+      "code": "`ReadingsViewModel.add/reload/project`, `ReadingsPanel`, `EnergyReadingStore`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Internal JSON persistence and CSV snapshot regressions; Stage3 JVM54/flavor; ReadingsWorkflowDeviceTest and real SAF DocumentPickerDeviceTest; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical SAF/local persistence/validation/forecast passed; exhaustive provider-removal matrix not repeated.",
+      "academic": {
+        "section": "5; forecast 3",
+        "pages": [
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14
+        ],
+        "slides": [
+          3,
+          5
+        ],
+        "figures": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "sourcePages": "27–29"
+      }
+    },
+    {
+      "id": "22-resilience",
+      "sourcePage": "28–29 error-handling criteria",
+      "criterion": "Bad imports preserve prior data; damaged history can be explicitly recovered without discarding original bytes",
+      "code": "`ReadingFiles.merge`, `EnergyReadingStore.recover`, `ReadingsViewModel.importFile`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`test:ReadingFilesTest.recoveryPreservesCorruptBytesAndRejectsAnInvalidReplacement`; device conflict regression; Stage3 JVM54/flavor; ReadingsWorkflowDeviceTest and real SAF DocumentPickerDeviceTest; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical SAF/local persistence/validation/forecast passed; exhaustive provider-removal matrix not repeated.",
+      "academic": {
+        "section": "5; forecast 3",
+        "pages": [
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14
+        ],
+        "slides": [
+          3,
+          5
+        ],
+        "figures": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "sourcePages": "27–29"
+      }
+    },
+    {
+      "id": "23-B",
+      "sourcePage": "39",
+      "criterion": "Import/store/show energy-object photos; downsample images",
+      "code": "`data/AttachmentStore.kt:import/identify/decodePhoto`; `ui/AttachmentsPanel.kt:AttachmentCard`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`androidTest:DocumentsDeviceTest.photosAreSampledAndWordTextSurvivesZipImport`; Stage3 DocumentsDeviceTest5 and GalleryWorkflowDeviceTest; PNG/PDF/DOCX fixtures; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "EXIF corrected and all8 orientations regression-tested; physical JPEG/PNG/PDF/DOCX passed. WebP/stress/provider races not repeated physically.",
+      "academic": {
+        "section": "6",
+        "pages": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "slides": [
+          6,
+          7
+        ],
+        "figures": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourcePages": "39–40"
+      }
+    },
+    {
+      "id": "23-I",
+      "sourcePage": "39",
+      "criterion": "In-app PDF and DOCX opening/preview; media sort/filter by type or date",
+      "code": "`AttachmentStore.preview/renderPdfPage/readDocx`; `AttachmentsPanel` visible ordering/filter",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`androidTest:DocumentsDeviceTest` source; Stage3 DocumentsDeviceTest5 and GalleryWorkflowDeviceTest; PNG/PDF/DOCX fixtures; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "EXIF corrected and all8 orientations regression-tested; physical JPEG/PNG/PDF/DOCX passed. WebP/stress/provider races not repeated physically.",
+      "academic": {
+        "section": "6",
+        "pages": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "slides": [
+          6,
+          7
+        ],
+        "figures": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourcePages": "39–40"
+      }
+    },
+    {
+      "id": "23-A",
+      "sourcePage": "39",
+      "criterion": "Object-specific interactive gallery/list, rename, sort by type or date added",
+      "code": "`AttachmentsPanel`, `AttachmentCard`, `AttachmentStore.rename`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Rename/reopen device regression source; Stage3 DocumentsDeviceTest5 and GalleryWorkflowDeviceTest; PNG/PDF/DOCX fixtures; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "EXIF corrected and all8 orientations regression-tested; physical JPEG/PNG/PDF/DOCX passed. WebP/stress/provider races not repeated physically.",
+      "academic": {
+        "section": "6",
+        "pages": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "slides": [
+          6,
+          7
+        ],
+        "figures": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourcePages": "39–40"
+      }
+    },
+    {
+      "id": "23-C",
+      "sourcePage": "39",
+      "criterion": "Efficient caching, bounded memory, robust formats and user experience",
+      "code": "`AttachmentStore.photos/photo/decodePhoto/readDocx`, `scan`; `AttachmentsViewModel.thumbnail`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "12 MiB bitmap LRU, 20 MiB import, 4 MiB DOCX XML, bounded page images; new device regression; Stage3 DocumentsDeviceTest5 and GalleryWorkflowDeviceTest; PNG/PDF/DOCX fixtures; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "EXIF corrected and all8 orientations regression-tested; physical JPEG/PNG/PDF/DOCX passed. WebP/stress/provider races not repeated physically.",
+      "academic": {
+        "section": "6",
+        "pages": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "slides": [
+          6,
+          7
+        ],
+        "figures": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourcePages": "39–40"
+      }
+    },
+    {
+      "id": "23-H",
+      "sourcePage": "39",
+      "criterion": "Import from device, retain local copies, display and validate types; document storage access",
+      "code": "`AttachmentStore.import/identify`, SAF `OpenDocument` in `AttachmentsPanel`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Signature/decoder checks; source comments and README; Stage3 DocumentsDeviceTest5 and GalleryWorkflowDeviceTest; PNG/PDF/DOCX fixtures; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "EXIF corrected and all8 orientations regression-tested; physical JPEG/PNG/PDF/DOCX passed. WebP/stress/provider races not repeated physically.",
+      "academic": {
+        "section": "6",
+        "pages": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "slides": [
+          6,
+          7
+        ],
+        "figures": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "sourcePages": "39–40"
+      }
+    },
+    {
+      "id": "24-B",
+      "sourcePage": "51",
+      "criterion": "Text and tables in readable formatted PDF stored internally",
+      "code": "`data/EnergyPdf.kt:write/summary/table/footer`; `ui/EnergyReportPanel.kt:generate`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`test:EnergyReportTest`; `androidTest:DocumentsDeviceTest`; Stage3 JVM report tests; actual three-page generation/preview and rendered-page QA; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Actual3-page A54 PDF generated/exported, every page visually checked, persisted/reopened; Included in the final Stage5 report section7 and Appendix B.",
+      "academic": {
+        "section": "7; Appendix B",
+        "pages": [
+          20,
+          21,
+          42,
+          43,
+          44,
+          45
+        ],
+        "slides": [
+          8
+        ],
+        "figures": [
+          17,
+          18,
+          27,
+          28,
+          29
+        ],
+        "sourcePages": "51–52"
+      }
+    },
+    {
+      "id": "24-I",
+      "sourcePage": "51",
+      "criterion": "Dynamic table and chart with consistent document styling",
+      "code": "`domain/EnergyReport.kt:rows/chartBars`; `EnergyPdf.plot/table`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Filtering, totals, chart grouping and table pagination JVM tests; Stage3 JVM report tests; actual three-page generation/preview and rendered-page QA; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Actual3-page A54 PDF generated/exported, every page visually checked, persisted/reopened; Included in the final Stage5 report section7 and Appendix B.",
+      "academic": {
+        "section": "7; Appendix B",
+        "pages": [
+          20,
+          21,
+          42,
+          43,
+          44,
+          45
+        ],
+        "slides": [
+          8
+        ],
+        "figures": [
+          17,
+          18,
+          27,
+          28,
+          29
+        ],
+        "sourcePages": "51–52"
+      }
+    },
+    {
+      "id": "24-A",
+      "sourcePage": "51",
+      "criterion": "Multi-section multipage PDF accepts user object/period/author/comment",
+      "code": "`EnergyReportPanel`, `EnergyReport`, `EnergyPdf.write`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`EnergyReportTest`, 31-row/three-page device scenario; Stage3 JVM report tests; actual three-page generation/preview and rendered-page QA; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Actual3-page A54 PDF generated/exported, every page visually checked, persisted/reopened; Included in the final Stage5 report section7 and Appendix B.",
+      "academic": {
+        "section": "7; Appendix B",
+        "pages": [
+          20,
+          21,
+          42,
+          43,
+          44,
+          45
+        ],
+        "slides": [
+          8
+        ],
+        "figures": [
+          17,
+          18,
+          27,
+          28,
+          29
+        ],
+        "sourcePages": "51–52"
+      }
+    },
+    {
+      "id": "24-C",
+      "sourcePage": "51",
+      "criterion": "Asynchronous efficient generation and safe replacement",
+      "code": "`EnergyReportViewModel.execute`, `EnergyPdf.write/drawPage`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "IO dispatcher, bounded table/chart data, closed PDF resources, atomic replacement; Stage3 JVM report tests; actual three-page generation/preview and rendered-page QA; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Actual3-page A54 PDF generated/exported, every page visually checked, persisted/reopened; Included in the final Stage5 report section7 and Appendix B.",
+      "academic": {
+        "section": "7; Appendix B",
+        "pages": [
+          20,
+          21,
+          42,
+          43,
+          44,
+          45
+        ],
+        "slides": [
+          8
+        ],
+        "figures": [
+          17,
+          18,
+          27,
+          28,
+          29
+        ],
+        "sourcePages": "51–52"
+      }
+    },
+    {
+      "id": "24-H",
+      "sourcePage": "51–52",
+      "criterion": "Object report includes explanations, numerical table, basic chart; persistent readable output; documented structure",
+      "code": "`EnergyPdf.summary/plot/table`; `EnergyReportViewModel.preview/export`; `FilePreviewDialog`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "New direct-render assertions in `DocumentsDeviceTest`; code comments; Stage3 JVM report tests; actual three-page generation/preview and rendered-page QA; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Actual3-page A54 PDF generated/exported, every page visually checked, persisted/reopened; Included in the final Stage5 report section7 and Appendix B.",
+      "academic": {
+        "section": "7; Appendix B",
+        "pages": [
+          20,
+          21,
+          42,
+          43,
+          44,
+          45
+        ],
+        "slides": [
+          8
+        ],
+        "figures": [
+          17,
+          18,
+          27,
+          28,
+          29
+        ],
+        "sourcePages": "51–52"
+      }
+    },
+    {
+      "id": "25-B",
+      "sourcePage": "63",
+      "criterion": "Additional helper/business tests cover main branches and ordinary scenarios",
+      "code": "`test:AdvancedFeaturesTest`, `DeviceResourcesTest`, `EnergySeriesTest`, `DailyEnergyForecastTest`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Fresh Gradle XML/HTML, not historical JUnit claims; Stage3 JVM54 each; Android35 unique across API36/37; full-scope JaCoCo and preserved raw logs; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Fresh54 JVM/flavor and29 normal Android; unchanged Stage3 guarded scenarios retained; exact coverage and failure history preserved.",
+      "academic": {
+        "section": "8",
+        "pages": [
+          22,
+          23,
+          24
+        ],
+        "slides": [
+          9
+        ],
+        "figures": [
+          19,
+          20
+        ],
+        "sourcePages": "63–64"
+      }
+    },
+    {
+      "id": "25-I",
+      "sourcePage": "63",
+      "criterion": "UI tests on multiple screens exercise buttons/text/navigation with isolated test data",
+      "code": "`androidTest:AdvancedDeviceTest`, `ReadingsWorkflowDeviceTest`, `ResourcesUiDeviceTest`, `ReportWorkflowDeviceTest`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Compose test sources and compiled instrumentation APK; Stage3 JVM54 each; Android35 unique across API36/37; full-scope JaCoCo and preserved raw logs; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Fresh54 JVM/flavor and29 normal Android; unchanged Stage3 guarded scenarios retained; exact coverage and failure history preserved.",
+      "academic": {
+        "section": "8",
+        "pages": [
+          22,
+          23,
+          24
+        ],
+        "slides": [
+          9
+        ],
+        "figures": [
+          19,
+          20
+        ],
+        "sourcePages": "63–64"
+      }
+    },
+    {
+      "id": "25-A",
+      "sourcePage": "63",
+      "criterion": "Unit + integration + UI tests; asynchronous/boundary/error cases; automated runs, result reports and coverage",
+      "code": "`verify.ps1`; JVM store/sensor/resource tests; Android provider/PDF tests",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Fresh Gradle unit reports; coverage execution recorded separately in `verification.md`; Stage3 JVM54 each; Android35 unique across API36/37; full-scope JaCoCo and preserved raw logs; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Fresh54 JVM/flavor and29 normal Android; unchanged Stage3 guarded scenarios retained; exact coverage and failure history preserved.",
+      "academic": {
+        "section": "8",
+        "pages": [
+          22,
+          23,
+          24
+        ],
+        "slides": [
+          9
+        ],
+        "figures": [
+          19,
+          20
+        ],
+        "sourcePages": "63–64"
+      }
+    },
+    {
+      "id": "25-H",
+      "sourcePage": "63–64",
+      "criterion": "Business-logic tests including edge cases and at least one key-screen UI test; explain fixtures/assertions",
+      "code": "JVM tests, `ReadingsWorkflowDeviceTest.composeAddsReadingAndShowsItInTheResultList`; `ReportWorkflowDeviceTest`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Fixed-date fixtures, fake sensor backend, isolated temporary files; Stage3 JVM54 each; Android35 unique across API36/37; full-scope JaCoCo and preserved raw logs; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Fresh54 JVM/flavor and29 normal Android; unchanged Stage3 guarded scenarios retained; exact coverage and failure history preserved.",
+      "academic": {
+        "section": "8",
+        "pages": [
+          22,
+          23,
+          24
+        ],
+        "slides": [
+          9
+        ],
+        "figures": [
+          19,
+          20
+        ],
+        "sourcePages": "63–64"
+      }
+    },
+    {
+      "id": "25-reliability",
+      "sourcePage": "63 assessment criteria",
+      "criterion": "Reliable tests detect regressions and report actual results, not just compile",
+      "code": "`verify.ps1`, `docs/verification.md`, Gradle XML/HTML",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Stage3 closure API36/API37 real reboot + external notification proof; token/id-paired snooze and fresh-process revision2 verification; 8/8 phases; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Fresh54 JVM/flavor and29 normal Android; unchanged Stage3 guarded scenarios retained; exact coverage and failure history preserved.",
+      "academic": {
+        "section": "8",
+        "pages": [
+          22,
+          23,
+          24
+        ],
+        "slides": [
+          9
+        ],
+        "figures": [
+          19,
+          20
+        ],
+        "sourcePages": "63–64"
+      }
+    },
+    {
+      "id": "26-B",
+      "sourcePage": "74",
+      "criterion": "CPU/RAM/battery indicators update without blocking UI",
+      "code": "`data/AndroidResources.kt:samples/ram/battery`; `ui/ResourcesPanel.kt`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`test:DeviceResourcesTest`; IO flow with two-second sampling; Stage3 resources/window regression, navigation collection shutdown, recreation and real emulator reboot/theme persistence; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical readings/themes/history verified; CPU is process-level, RAM device-wide. No calibration/sustained battery study claimed.",
+      "academic": {
+        "section": "9",
+        "pages": [
+          25,
+          26,
+          27
+        ],
+        "slides": [
+          10
+        ],
+        "figures": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "sourcePages": "74–75"
+      }
+    },
+    {
+      "id": "26-I",
+      "sourcePage": "74",
+      "criterion": "Custom resource graph/scale, interactive state-dependent indicators, adaptive light/dark theme",
+      "code": "`ResourcesPanel.ResourceCard/ResourceHistory`, `ui/EnergyTheme.kt`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Source/compilation; `ResourcesUiDeviceTest`; Stage3 resources/window regression, navigation collection shutdown, recreation and real emulator reboot/theme persistence; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical readings/themes/history verified; CPU is process-level, RAM device-wide. No calibration/sustained battery study claimed.",
+      "academic": {
+        "section": "9",
+        "pages": [
+          25,
+          26,
+          27
+        ],
+        "slides": [
+          10
+        ],
+        "figures": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "sourcePages": "74–75"
+      }
+    },
+    {
+      "id": "26-A",
+      "sourcePage": "74",
+      "criterion": "Async collection, animated changes, theme preference retained, bounded resource usage",
+      "code": "`AndroidResources.samples`; `ResourceHistory.shareResourceHistory`; `ResourceViewModel.chooseTheme`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "`test:ResourceHistoryTest`; 60-sample bound, WhileSubscribed(0,0), SharedPreferences theme; Stage3 resources/window regression, navigation collection shutdown, recreation and real emulator reboot/theme persistence; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical readings/themes/history verified; CPU is process-level, RAM device-wide. No calibration/sustained battery study claimed.",
+      "academic": {
+        "section": "9",
+        "pages": [
+          25,
+          26,
+          27
+        ],
+        "slides": [
+          10
+        ],
+        "figures": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "sourcePages": "74–75"
+      }
+    },
+    {
+      "id": "26-C",
+      "sourcePage": "74",
+      "criterion": "Stable responsive adaptive UI with documented efficient monitoring",
+      "code": "`ResourcesPanel` width adaptation; `AndroidResources` comments; `domain/DeviceResources.kt`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Defensive unavailable values and counter reset tests; Stage3 resources/window regression, navigation collection shutdown, recreation and real emulator reboot/theme persistence; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical readings/themes/history verified; CPU is process-level, RAM device-wide. No calibration/sustained battery study claimed.",
+      "academic": {
+        "section": "9",
+        "pages": [
+          25,
+          26,
+          27
+        ],
+        "slides": [
+          10
+        ],
+        "figures": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "sourcePages": "74–75"
+      }
+    },
+    {
+      "id": "26-H",
+      "sourcePage": "75",
+      "criterion": "Variant app shows CPU/RAM/battery, at least one custom dynamic visual and light/dark support, documented logic",
+      "code": "`ResourcesPanel`, `EnergyTheme`, `ResourceViewModel`, `AndroidResources`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Source, unit tests and device-test source; Stage3 resources/window regression, navigation collection shutdown, recreation and real emulator reboot/theme persistence; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Physical readings/themes/history verified; CPU is process-level, RAM device-wide. No calibration/sustained battery study claimed.",
+      "academic": {
+        "section": "9",
+        "pages": [
+          25,
+          26,
+          27
+        ],
+        "slides": [
+          10
+        ],
+        "figures": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "sourcePages": "74–75"
+      }
+    },
+    {
+      "id": "26-optional",
+      "sourcePage": "74",
+      "criterion": "Optional network/storage enrichment",
+      "code": "None required",
+      "status": "Optional, not a blocker",
+      "evidence": "Methodology says additional indicators are possible",
+      "limits": "No corrective action required",
+      "academic": {
+        "section": "9",
+        "pages": [
+          25,
+          26,
+          27
+        ],
+        "slides": [
+          10
+        ],
+        "figures": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "sourcePages": "74–75"
+      }
+    },
+    {
+      "id": "27-B",
+      "sourcePage": "85",
+      "criterion": "APK/AAB built and signed with keystore, installed on test device; documented build/signing",
+      "code": "`app/build.gradle.kts:signingConfigs`; `docs/release.md`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Historical artifacts independently signature-verified in Stage 1; current compilation in verification record; Stage3 both debug/test variants compiled; API36/37 debug workflows; historical release evidence remains separate; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Signed/R8/shrunk evidence and final Stage5 report/presentation completed; owner Play fields and independent final audit remain.",
+      "academic": {
+        "section": "10; limits 11",
+        "pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "slides": [
+          2,
+          11,
+          12,
+          13,
+          14
+        ],
+        "figures": [
+          25,
+          26
+        ],
+        "sourcePages": "85–86"
+      }
+    },
+    {
+      "id": "27-I",
+      "sourcePage": "85",
+      "criterion": "R8/ProGuard optimization and size reduction; build flavors; correct optimized behavior",
+      "code": "`app/build.gradle.kts:productFlavors/buildTypes`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Standard/demo builds, mapping output; Stage 1 signatures; Stage3 both debug/test variants compiled; API36/37 debug workflows; historical release evidence remains separate; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Signed/R8/shrunk evidence and final Stage5 report/presentation completed; owner Play fields and independent final audit remain.",
+      "academic": {
+        "section": "10; limits 11",
+        "pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "slides": [
+          2,
+          11,
+          12,
+          13,
+          14
+        ],
+        "figures": [
+          25,
+          26
+        ],
+        "sourcePages": "85–86"
+      }
+    },
+    {
+      "id": "27-A",
+      "sourcePage": "85",
+      "criterion": "Stable signed release; key functions on one or two devices; screenshot/video demonstration",
+      "code": "`docs/evidence/capture-plan.md`, `docs/release.md`",
+      "status": "Stage3 automated + Stage4 physical signed-release verified (bounded scope)",
+      "evidence": "Capture fixtures and procedure exist; Stage3 both debug/test variants compiled; API36/37 debug workflows; historical release evidence remains separate; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Signed/R8/shrunk evidence and final Stage5 report/presentation completed; owner Play fields and independent final audit remain.",
+      "academic": {
+        "section": "10; limits 11",
+        "pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "slides": [
+          2,
+          11,
+          12,
+          13,
+          14
+        ],
+        "figures": [
+          25,
+          26
+        ],
+        "sourcePages": "85–86"
+      }
+    },
+    {
+      "id": "27-H",
+      "sourcePage": "85–86",
+      "criterion": "Prepare package, signature, Play metadata, compatibility across Android/devices, architecture/technology/test presentation, documented release steps",
+      "code": "`docs/play-listing.md`, `docs/PW06_Defense.html`, `docs/release.md`, `docs/evidence/capture-plan.md`",
+      "status": "Technical release checks and final academic presentation verified; owner Play metadata remains partial",
+      "evidence": "Existing icon/feature graphic and historical PDFs; updated behavior notes; Stage3 both debug/test variants compiled; API36/37 debug workflows; historical release evidence remains separate; Stage4 source e128, physical screenshot inventory and stage4-results.json",
+      "limits": "Signed/R8/shrunk evidence and final Stage5 report/presentation completed; owner Play fields and independent final audit remain.",
+      "academic": {
+        "section": "10; limits 11",
+        "pages": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "slides": [
+          2,
+          11,
+          12,
+          13,
+          14
+        ],
+        "figures": [
+          25,
+          26
+        ],
+        "sourcePages": "85–86"
+      }
+    },
+    {
+      "id": "Variant identity",
+      "sourcePage": "278",
+      "criterion": "Keep variant 1 forecasting system despite p.27 numbering",
+      "code": "MainActivity heading, README, forecast/domain code",
+      "status": "Implemented",
+      "evidence": "Page 278 visually inspected",
+      "limits": "Keep identity in final report and screenshots",
+      "academic": {
+        "section": "1;3",
+        "pages": [
+          4,
+          6,
+          7,
+          8
+        ],
+        "sourcePages": "278"
+      }
+    },
+    {
+      "id": "Project improvement (not prescribed algorithm)",
+      "sourcePage": "278 identity; recommendation in Stage 2 request",
+      "criterion": "Selected-object deterministic forecast uses persisted daily records; explicit insufficient/missing-data state; correct units/horizon; reactive updates and labeled demo",
+      "code": "`MainActivity` shared `ReadingsViewModel`; `ForecastViewModel.updateReadings/selectBuilding`; `DailyEnergyForecast.calculate`",
+      "status": "JVM + emulator + physical optimized release verified",
+      "evidence": "New forecast domain/ViewModel regressions; Stage3 ForecastWorkflowDeviceTest; object/horizon/insufficient/history-change/recreation plus JVM forecast regressions; Stage4 screenshots10-12,26-27",
+      "limits": "No accuracy claim; physical history-change/horizon/restart passed.",
+      "academic": {
+        "section": "1;3",
+        "pages": [
+          4,
+          6,
+          7,
+          8
+        ],
+        "sourcePages": "278"
+      }
+    }
+  ]
+}

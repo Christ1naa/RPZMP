@@ -1,0 +1,3 @@
+# Preserve the authentic physical exports byte-for-byte, including line endings.
+stage4-readings.csv -text
+stage4-readings.json -text

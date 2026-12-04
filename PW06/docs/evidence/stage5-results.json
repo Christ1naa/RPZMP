@@ -1,0 +1,218 @@
+{
+  "stage": 5,
+  "startedDate": "2026-12-02",
+  "closureDate": "2026-12-04",
+  "productionSource": "e128692cbdacf1d1b43eef93d287f9682e370295",
+  "acceptedStage4Head": "150fd1bdf7f0372345c4bfcc98eed0151026da4a",
+  "productionChanged": false,
+  "applicationTestsRerun": false,
+  "evidenceRoot": "C:\\Projects\\PW06-stage5-evidence-20261202",
+  "reportPages": 45,
+  "presentationSlides": 14,
+  "controlQuestions": 84,
+  "questionsPerLesson": 12,
+  "sourceCheckedListings": 9,
+  "reviewedPhysicalOriginals": 38,
+  "selectedPhysicalScreenshots": 24,
+  "reportFigures": 29,
+  "figureTypes": {
+    "physical": 24,
+    "actualHtmlReportCaptures": 2,
+    "actualPhonePdfPages": 3
+  },
+  "requirementsMapped": 38,
+  "google": {
+    "document": "https://docs.google.com/document/d/14gLmstytoniO8kWf8p1VqU-hobXAz2LL5lICyEnqtdY",
+    "presentation": "https://docs.google.com/presentation/d/1tzjRWgFtBSK9LCS2psjFqtg5QN-1_ePSKUbZ6eFZ-uQ",
+    "sharing": "Private; no access changes"
+  },
+  "quality": {
+    "allPdfPagesVisuallyReviewed": 45,
+    "allSlidesVisuallyReviewed": 14,
+    "questionsSourceMatched": 84,
+    "listingsSourceMatched": 9,
+    "tocEntriesMatched": 48,
+    "blankPages": 0,
+    "outOfPageText": 0,
+    "docxNativeDrawings": 29,
+    "docxNativeTables": 7,
+    "docxRoundtripPages": 45,
+    "pixelIdenticalTitleAndBodyPages": 43,
+    "roundtripToc": "Pages2–3 visually reviewed; dotted leaders omitted by reimport, same headings/page references. Original canonical PDF keeps leaders.",
+    "wordProcessorUniversalPaginationGuaranteed": false
+  },
+  "preservedTechnicalResults": {
+    "jvm": {
+      "Standard": {
+        "tests": 54,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "Demo": {
+        "tests": 54,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "android": {
+      "distinctNormalPassed": 29,
+      "retainedGuardedPassed": 8,
+      "uninterruptedPassingSuite": false,
+      "freshStage5Runs": 0
+    },
+    "coverage": [
+      {
+        "scope": "Jvm",
+        "type": "INSTRUCTION",
+        "covered": 4695,
+        "total": 32578,
+        "percent": 14.4116
+      },
+      {
+        "scope": "Jvm",
+        "type": "BRANCH",
+        "covered": 453,
+        "total": 1797,
+        "percent": 25.2087
+      },
+      {
+        "scope": "Jvm",
+        "type": "LINE",
+        "covered": 371,
+        "total": 1822,
+        "percent": 20.3622
+      },
+      {
+        "scope": "Jvm",
+        "type": "METHOD",
+        "covered": 165,
+        "total": 812,
+        "percent": 20.3202
+      },
+      {
+        "scope": "Android",
+        "type": "INSTRUCTION",
+        "covered": 28541,
+        "total": 32578,
+        "percent": 87.6082
+      },
+      {
+        "scope": "Android",
+        "type": "BRANCH",
+        "covered": 1150,
+        "total": 1797,
+        "percent": 63.9955
+      },
+      {
+        "scope": "Android",
+        "type": "LINE",
+        "covered": 1708,
+        "total": 1822,
+        "percent": 93.7431
+      },
+      {
+        "scope": "Android",
+        "type": "METHOD",
+        "covered": 720,
+        "total": 812,
+        "percent": 88.67
+      },
+      {
+        "scope": "Combined",
+        "type": "INSTRUCTION",
+        "covered": 29172,
+        "total": 32578,
+        "percent": 89.5451
+      },
+      {
+        "scope": "Combined",
+        "type": "BRANCH",
+        "covered": 1284,
+        "total": 1797,
+        "percent": 71.4524
+      },
+      {
+        "scope": "Combined",
+        "type": "LINE",
+        "covered": 1725,
+        "total": 1822,
+        "percent": 94.6762
+      },
+      {
+        "scope": "Combined",
+        "type": "METHOD",
+        "covered": 728,
+        "total": 812,
+        "percent": 89.6552
+      }
+    ],
+    "lint": {
+      "Standard": {
+        "Warning": 36,
+        "Hint": 1
+      },
+      "Demo": {
+        "Warning": 36,
+        "Hint": 1
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "file": "PW06_Report.docx",
+      "bytes": 5406329,
+      "sha256": "fc0e418bce6846327a887fefc42480c1a04588dc741cced56613df47382780c6"
+    },
+    {
+      "file": "PW06_Report.pdf",
+      "bytes": 5841629,
+      "sha256": "4aa31b65123b6b897e5f65696105a7cdacd8c62e9ee53c25521cd19d8a3d1fa7"
+    },
+    {
+      "file": "PW06_Presentation.pptx",
+      "bytes": 3495614,
+      "sha256": "c49a9aa83159d2b98d58e970e82db0aa83d45d4be21dffa1348a07f01c6c80b6"
+    },
+    {
+      "file": "PW06_Presentation.pdf",
+      "bytes": 1921532,
+      "sha256": "ac7db9fab5c42e19a594ab14592ecd2020fbde6378317fc4e5328bf25e3649e5"
+    }
+  ],
+  "selectedExports": [
+    {
+      "file": "stage4-readings.csv",
+      "bytes": 1298,
+      "sha256": "d154c0739d5dafba5a09f5f76fd74dec72d6d5657b21c3d632747b18912bc625",
+      "byteIdentical": true
+    },
+    {
+      "file": "stage4-readings.json",
+      "bytes": 2370,
+      "sha256": "554bae42197f44f50cf1d6ea9ed468d5e6667cd22e341cf53e3c6345a0fc2d56",
+      "byteIdentical": true
+    },
+    {
+      "file": "stage4-analytical-report.pdf",
+      "bytes": 149069,
+      "sha256": "61bd577c499eb1d855f135556960d86355c038a6af1339585ab7a6cfbe3cc77e",
+      "byteIdentical": true
+    },
+    {
+      "file": "01-real-sensor-motion.mp4",
+      "bytes": 3898550,
+      "sha256": "031dfb6acbaa6cc719e2eb6105c23538e8e1a294962af1b55c1f8470f145a563",
+      "byteIdentical": true
+    }
+  ],
+  "limits": [
+    "Physical Samsung snooze redelivery unverified; screenshot37 versus machine-record discrepancy disclosed for Stage6 correlation.",
+    "Extended physical OEM idle/reboot reliability and broader device compatibility not established.",
+    "Forecast accuracy not externally validated; no ML claim.",
+    "Google Play not published; owner metadata/store export gates pending.",
+    "GitHub branch not published; intended submission URL verification pending."
+  ],
+  "stage6": "Ready for independent final audit; no final advanced-level acceptance asserted."
+}

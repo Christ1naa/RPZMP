@@ -1,0 +1,2534 @@
+{
+  "meta": {
+    "institution": "КПІ ім. Ігоря Сікорського",
+    "student": "Вахрушева Христина Костянтинівна",
+    "group": "ТВ-з31",
+    "teacher": "Недашківський Олексій Леонідович",
+    "course": "Розробка програмного забезпечення мобільних пристроїв",
+    "variant": "Варіант №1 «Система прогнозування споживання електроенергії»",
+    "application": "EnergyForecast",
+    "deadline": "13.12.2026",
+    "repository": "https://github.com/Christ1naa/RPZMP/tree/feature/pw06/PW06",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "baselineCommit": "150fd1bdf7f0372345c4bfcc98eed0151026da4a",
+    "questionCount": 84
+  },
+  "blocks": [
+    {
+      "type": "h1",
+      "text": "1 Мета та індивідуальне завдання"
+    },
+    {
+      "type": "p",
+      "text": "Мета практичної роботи — розширити Android-застосунок EnergyForecast засобами динамічної візуалізації, локального обліку споживання, роботи з фотографіями та документами, формування аналітичних звітів, комплексного тестування і підготовки підписаного оптимізованого релізу. Робота охоплює заняття 21–27 та базові, середні й просунуті вимоги методичних вказівок [1]."
+    },
+    {
+      "type": "p",
+      "text": "Індивідуальний варіант №1 — «Система прогнозування споживання електроенергії». Номер збережено за підсумковим переліком на с. 278. Проміжна нумерація на с. 27 суперечить цьому переліку, тому не використовується як підстава для зміни теми. Навчальний прогноз побудовано за збереженими добовими показниками одного об’єкта. Вимоги не задають конкретного алгоритму машинного навчання."
+    },
+    {
+      "type": "p",
+      "text": "Користувач додає або імпортує показники, відбирає період та об’єкт, досліджує графік, керує вкладеннями і формує PDF. Сенсори телефона демонструють окремий потік фізичних вимірів; акселерометр і гіроскоп не вимірюють електроспоживання будівлі та не утворюють значень кВт·год. Для перевірок використовувалися контрольовані навчальні набори, а не підтверджені комерційним обліком дані будівлі."
+    },
+    {
+      "type": "table",
+      "caption": "Таблиця 1 – Відповідність розділів методиці",
+      "headers": [
+        "Заняття",
+        "Основні вимоги та домашнє завдання",
+        "Сторінки"
+      ],
+      "rows": [
+        [
+          "21",
+          "Анімації, одночасні сенсори, вектори, налаштування, інтерактивна енергетична візуалізація",
+          "15–16"
+        ],
+        [
+          "22",
+          "CSV і JSON, ручне введення, валідація, фільтри, сортування та графіки з файлів",
+          "27–29"
+        ],
+        [
+          "23",
+          "Фото й документи об’єкта, перегляд PDF/DOCX, галерея, назви та типи",
+          "39–40"
+        ],
+        [
+          "24",
+          "Параметризований багатосторінковий PDF з поясненнями, таблицями і графіками",
+          "51–52"
+        ],
+        [
+          "25",
+          "Модульні, інтеграційні та UI-тести, асинхронність, граничні випадки, звіти й покриття",
+          "63–64"
+        ],
+        [
+          "26",
+          "CPU, RAM, батарея, власні індикатори, історія, теми й асинхронне оновлення",
+          "74–75"
+        ],
+        [
+          "27",
+          "Підписаний реліз, оптимізація, flavors, сумісність, метадані й демонстрація",
+          "85–86"
+        ]
+      ],
+      "widths": [
+        2,
+        12,
+        2.5
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Цільовий рівень — просунутий. Наведені результати підтверджують реалізацію та визначений обсяг перевірок; остаточну відповідність і оцінку встановлюють незалежний аудит та викладач. Термін подання — 13.12.2026."
+    },
+    {
+      "type": "p",
+      "text": "Планований шлях репозиторію: https://github.com/Christ1naa/RPZMP/tree/feature/pw06/PW06. Гілка ще не опублікована; перевірка публічної доступності URL залишається умовою подання. Звіт стосується коду e128692cbdacf1d1b43eef93d287f9682e370295; коміт закриття Stage 4 — 150fd1bdf7f0372345c4bfcc98eed0151026da4a, з ідентичним деревом застосунку."
+    },
+    {
+      "type": "h1",
+      "text": "2 Архітектура та технології"
+    },
+    {
+      "type": "p",
+      "text": "EnergyForecast зберігає архітектуру Kotlin, Jetpack Compose, ViewModel, StateFlow та корутин. UI описує поточний стан, а дії користувача викликають методи моделей екранів. Шар domain містить перевірки, відбір записів, формули прогнозу й розрахунки звіту; data працює із SensorManager, ContentResolver, файлами, PDF та системними метриками. Такий поділ дозволяє перевіряти предметну логіку на JVM і окремо перевіряти Android API та Compose-інтерфейс."
+    },
+    {
+      "type": "table",
+      "caption": "Таблиця 2 – Відповідальність компонентів",
+      "headers": [
+        "Шар",
+        "Компоненти",
+        "Призначення"
+      ],
+      "rows": [
+        [
+          "UI",
+          "MainActivity, ReadingsPanel, AttachmentsPanel, EnergyReportPanel, SensorVisuals, ResourcesPanel",
+          "Введення, навігація, відображення, семантика доступності"
+        ],
+        [
+          "ViewModel",
+          "ReadingsViewModel, ForecastViewModel, AttachmentsViewModel, EnergyReportViewModel, ResourceViewModel",
+          "Стан екранів, фонові операції та реактивні оновлення"
+        ],
+        [
+          "Domain",
+          "EnergyReading, ReadingFilter, DailyEnergyForecast, EnergyReport, DeviceResources",
+          "Валідація, формули, групування, межі та пагінація"
+        ],
+        [
+          "Data",
+          "EnergyReadingStore, ReadingFiles, AttachmentStore, EnergyPdf, AndroidResources",
+          "Приватне сховище, SAF, декодування, PDF і системні показники"
+        ]
+      ],
+      "widths": [
+        2.5,
+        6.8,
+        7.2
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Один ReadingsViewModel належить Activity та надає спільну історію прогнозу, вкладенням і PDF-звіту. Після зміни history.all або готовності сховища MainActivity передає новий знімок ForecastViewModel. Непрочитана історія не підміняється демонстраційними значеннями. Демонстраційний графік DashboardViewModel залишається окремо позначеним навчальним прикладом."
+    },
+    {
+      "type": "code",
+      "number": 1,
+      "caption": "Спільне джерело записів і реактивний зв’язок моделей",
+      "text": "                val readings: ReadingsViewModel = viewModel()\n                val history by readings.state.collectAsStateWithLifecycle()\n                LaunchedEffect(history.all, history.ready) { model.updateReadings(history.all, history.ready) }\n                val dashboard: DashboardViewModel = viewModel()\n                val state by model.state.collectAsStateWithLifecycle()\n                val style by dashboard.state.collectAsStateWithLifecycle()",
+      "file": "MainActivity.kt",
+      "lineStart": 67,
+      "lineEnd": 72,
+      "sha256": "c4725cd2c24de9fd984643c82201da9d35672421d646139a704f0e523114a384"
+    },
+    {
+      "type": "p",
+      "text": "collectAsStateWithLifecycle пов’язує спостереження стану з життєвим циклом. Файлові операції та декодування виконуються на Dispatchers.IO; проєктування списків — на Dispatchers.Default. StateFlow містить дані, busy, повідомлення та помилку; Compose не потребує ручного оновлення всіх елементів списку. SensorRepository використовує callbackFlow та закриває слухача через awaitClose після скасування підписки."
+    },
+    {
+      "type": "p",
+      "text": "Середовище перевірок: Android Studio JBR 25, Gradle wrapper 9.6, installed Android SDK; minSdk 26, compileSdk і targetSdk 37. Java source/target compatibility у конфігурації — 11; це окрема характеристика від версії JBR, на якій запускається Gradle. Для UI використано Compose Material 3, для JSON — kotlinx.serialization.json, для EXIF — AndroidX ExifInterface 1.4.2, для покриття — JaCoCo 0.8.14."
+    },
+    {
+      "type": "h1",
+      "text": "3 Модель даних і математичний прогноз"
+    },
+    {
+      "type": "p",
+      "text": "EnergyReading містить назву об’єкта building, календарну дату date та добову енергію kwh. Ключ — пара «об’єкт, дата». Назва має 1–100 символів без керівних символів і зайвих крайових пробілів; дата повинна існувати, а споживання — бути скінченним невід’ємним числом у встановлених межах моделі. Однаковий нульовий показник є даними, тоді як відсутній день є невідомим значенням."
+    },
+    {
+      "type": "h2",
+      "text": "3.1 Формула та передумови"
+    },
+    {
+      "type": "p",
+      "text": "Для одного вибраного об’єкта використано середнє за наявними добовими записами. Нехай E_i — енергія i-го записаного дня в кВт·год, n — кількість різних дат з показниками, H — горизонт у годинах після останньої записаної дати."
+    },
+    {
+      "type": "equation",
+      "text": "E_mean = (1/n) · Σ(i=1..n) E_i;     F(H) = E_mean · H / 24"
+    },
+    {
+      "type": "p",
+      "text": "E_mean має одиниці кВт·год/добу, а F(H) — кВт·год за вибраний горизонт. Потрібні щонайменше два різні добові записи одного об’єкта. Функція відхиляє дублікати дат, суміш об’єктів і горизонт поза 1–8760 год. Інтерфейс перемикає добу та тиждень: 24 і 168 год. Пропущені дні не включаються у знаменник як нулі."
+    },
+    {
+      "type": "code",
+      "number": 2,
+      "caption": "Обчислення прогнозу за спостережуваними добовими записами",
+      "text": "    fun calculate(readings: List<EnergyReading>, hours: Int): DailyForecast? {\n        require(hours in 1..8760)\n        require(readings.map { it.building }.distinct().size <= 1) { \"Прогноз потребує одного об’єкта.\" }\n        require(readings.distinctBy { it.key }.size == readings.size) { \"Повторна дата показника.\" }\n        if (readings.size < 2) return null\n        val mean = readings.sumOf { it.kwh / readings.size }\n        return DailyForecast(readings.size, readings.minOf { it.date }, readings.maxOf { it.date },\n            mean, mean * (hours / 24.0))\n    }",
+      "file": "domain/DailyEnergyForecast.kt",
+      "lineStart": 14,
+      "lineEnd": 22,
+      "sha256": "139b356699197ae2f7ac2c36da0dfe2567533e815f54a8ca391e077c4663a796"
+    },
+    {
+      "type": "h2",
+      "text": "3.2 Перевірені приклади"
+    },
+    {
+      "type": "table",
+      "caption": "Таблиця 3 – Приклади з фізичного пристрою",
+      "headers": [
+        "Історія",
+        "Розрахунок",
+        "Результат"
+      ],
+      "rows": [
+        [
+          "Корпус А: 35 діб, 827,5 кВт·год",
+          "827,5 / 35 × 168 / 24",
+          "165,50 кВт·год за 168 год"
+        ],
+        [
+          "A54Manual: 12,5 і 17,5 кВт·год",
+          "(12,5 + 17,5) / 2 × 7",
+          "105,00 кВт·год за 168 год"
+        ],
+        [
+          "A54Manual після додавання 30 кВт·год",
+          "(12,5 + 17,5 + 30) / 3 × 7",
+          "140,00 кВт·год за 168 год"
+        ],
+        [
+          "Корпус Б: один запис",
+          "n < 2",
+          "Недостатньо даних, а не нуль"
+        ]
+      ],
+      "widths": [
+        5.3,
+        5.5,
+        5.7
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Збережені записи є реальним вхідним потоком застосунку, але використаний спосіб — детермінована навчальна базова модель, а не машинне навчання. Сезонність, погода, календар, тренд і довірчий інтервал не моделюються; точність на незалежних даних не оцінювалася. Тому F(H) не подається як гарантований прогноз реального об’єкта."
+    },
+    {
+      "type": "figures",
+      "lead": "Окремі стани об’єктів не підміняють один одного; наведено фізичний standardRelease початкового Stage 4.",
+      "images": [
+        {
+          "figure": 1,
+          "file": "evidence/academic/11-insufficient-history.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/11-insufficient-history.png",
+          "caption": "Недостатня історія Корпусу Б з одним записом",
+          "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+          "sha256": "e672ccd6f9e02bc81b05a5fbfc3e1931ef16a9b86d309ef9b6af83b88165d55b",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 2,
+          "file": "evidence/academic/12-imported-forecast-168h.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/12-imported-forecast-168h.png",
+          "caption": "Прогноз Корпусу А за 35 збереженими записами",
+          "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+          "sha256": "7a70bec3b0593145cd82de6ad6f07bc16a754a2d5ede10a4aa880771c054d524",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "figures",
+      "lead": "Порівняння показує зміну вхідної історії й збереження даних та горизонту після реального перезапуску процесу.",
+      "images": [
+        {
+          "figure": 3,
+          "file": "evidence/academic/10-saved-forecast-168h.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/10-saved-forecast-168h.png",
+          "caption": "A54Manual до нового запису: 105 кВт·год на 168 год",
+          "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+          "sha256": "c47b5ff833250957530dec681fb9054d57b665b45e13f03e89800c0b7eba6d57",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 4,
+          "file": "evidence/academic/27-signed-release-restart.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/27-signed-release-restart.png",
+          "caption": "Після додавання і перезапуску: 140 кВт·год на 168 год",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "845f18ce96eb2ddd7b997cd8d55895a3128632d6153d2ba24b4b3d71ad7782b2",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "h1",
+      "text": "4 Заняття 21 Анімації та динамічна візуалізація"
+    },
+    {
+      "type": "h2",
+      "text": "4.1 Мета та вимоги"
+    },
+    {
+      "type": "p",
+      "text": "Мета — створити інформативні анімовані компоненти, які реагують на потоки даних і дії користувача. За с. 15–16 базове завдання — індикатор нахилу з акселерометра; середнє — динамічна шкала або кругова діаграма з плавним переходом; просунуте — одночасні векторні дані кількох сенсорів, взаємодія та налаштування кольору або масштабу. Домашнє завдання вимагає анімованого енергетичного компонента, StateFlow/LiveData, натискання для деталей і пояснення логіки в коді [1]."
+    },
+    {
+      "type": "h2",
+      "text": "4.2 Реалізація та синхронізація"
+    },
+    {
+      "type": "p",
+      "text": "SensorVisuals одержує останні LIVE-виміри акселерометра та гіроскопа. Компоненти X і Y нормуються відносно 9,81 м/с² та 2 рад/с і обмежуються видимим колом; компонент Z наведено текстом. Акселерометр включає гравітацію, тому це візуалізація прискорення та його проєкції, а не калібрований кут нахилу. Недоступний або застарілий вимір не показується як новий нуль."
+    },
+    {
+      "type": "code",
+      "number": 3,
+      "caption": "Спільний перехід координат сенсорних векторів",
+      "text": "    val motion = updateTransition(VectorDisplay(av, gv, accel != null, gyro != null, style.alternate, focus, dark), label = \"sensor dashboard\")\n    val ax = motion.animateFloat({ tween(150) }, label = \"accelX\") { it.accel.first }\n    val ay = motion.animateFloat({ tween(150) }, label = \"accelY\") { it.accel.second }\n    val gx = motion.animateFloat({ tween(150) }, label = \"gyroX\") { it.gyro.first }\n    val gy = motion.animateFloat({ tween(150) }, label = \"gyroY\") { it.gyro.second }",
+      "file": "ui/SensorVisuals.kt",
+      "lineStart": 56,
+      "lineEnd": 60,
+      "sha256": "7af071e55599e7f867769b6b26f8789603d315c0c2fa23e3c00a81e98f870bbc"
+    },
+    {
+      "type": "p",
+      "text": "Єдиний updateTransition отримує стан VectorDisplay і узгоджує рух чотирьох координат та кольорові акценти. Для координат використано tween(150), для кольорів — animateColor; кут дуги обчислюється з уже анімованого вектора. Це запобігає ситуації, коли вектор і його шкала одночасно відображають різні стани. Параметри кольору, масштабу, розміру та фокуса керуються через елементи UI. Документація API пояснює призначення Transition [2]; конкретне обмеження координат і схема синхронізації задані кодом проєкту."
+    },
+    {
+      "type": "p",
+      "text": "Для індивідуального енергетичного потоку ReadingsPanel будує EnergyChart з фактично завантаженої та відфільтрованої історії. Дані графіка впорядковано за датою незалежно від сортування таблиці; натискання точки або доступна кнопка показують точне значення. Збережений стан переходу забезпечує зміну від попереднього графіка, а не повторний старт з нуля після кожної події."
+    },
+    {
+      "type": "h2",
+      "text": "4.3 Перевірка та результат"
+    },
+    {
+      "type": "p",
+      "text": "Реальні вектори й налаштування перевірено на Galaxy A54. Оригінальне відео тривалістю 25,036 с зафіксувало фізичне обертання телефона та реакцію компонентів. Знімок кадру не доводить плавність, тому статичні рисунки доповнено відеозаписом. Логіку сенсорних станів і UI додатково перевірено автоматично; короткий профіль кадрів наведено в розділі 9. Висновок: одночасна реактивна візуалізація і налаштування реалізовані, а точність фізичного вимірювання кута не заявляється."
+    },
+    {
+      "type": "figures",
+      "lead": "Ліворуч — f545, праворуч — e128; сенсорна реалізація між цими версіями не змінювалася. Обидва кадри отримано з фізичного A54.",
+      "images": [
+        {
+          "figure": 5,
+          "file": "evidence/academic/02-simultaneous-vector-indicator.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/02-simultaneous-vector-indicator.png",
+          "caption": "Одночасні вектори акселерометра й гіроскопа",
+          "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+          "sha256": "ef358d819e5febab3f6669d2eed3504edf25c28e9de98c06331724b5ccfcee3e",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 6,
+          "file": "evidence/academic/30-sensor-settings-release.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/30-sensor-settings-release.png",
+          "caption": "Масштаб, кольори та підсвічування гіроскопа",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "fc55a26f7e6c6d7090df6d5a6097d59eabdf2359dac8bca4b9124c6c7af01a9f",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "h1",
+      "text": "5 Заняття 22 CSV JSON та локальна аналітика"
+    },
+    {
+      "type": "h2",
+      "text": "5.1 Мета та вимоги"
+    },
+    {
+      "type": "p",
+      "text": "Мета — організувати перевірений обмін даними й аналітику без блокування UI. На с. 27–29 базовий рівень передбачає ручне введення та внутрішнє збереження/читання CSV; середній — структурований JSON і асинхронність; просунутий — вибір періоду, сортування, фільтрацію об’єктів та інтерактивні графіки за прочитаними файлами. Домашнє завдання об’єднує форму, постійне сховище, таблицю та реактивне відображення помилок [1]."
+    },
+    {
+      "type": "h2",
+      "text": "5.2 Формати та політика збереження"
+    },
+    {
+      "type": "p",
+      "text": "JSON є основним постійним джерелом історії. Схема має version=1 і масив readings з полями building, date та kwh. CSV використовує заголовок building,date,kwh, UTF-8 і десяткову крапку. Назва з комами або лапками екранується подвоєнням лапок. Читач перевіряє структуру, дійсність дат, чисел, ключів та обмежень; розмір вводу обмежено 8 МіБ і 10 000 записами."
+    },
+    {
+      "type": "p",
+      "text": "Після ручного введення JSON зберігається атомарною заміною тимчасового файла. Внутрішня CSV-копія є окремим явним знімком усіх записів: кнопки «Зберегти внутрішню CSV-копію» та «Прочитати…» реалізують буквальну вимогу базового рівня. CSV не конкурує з JSON як друге автоматично синхронізоване сховище. Експорт через SAF містить поточну відфільтровану вибірку; імпорт спочатку перевіряє весь набір."
+    },
+    {
+      "type": "code",
+      "number": 4,
+      "caption": "Об’єднання імпорту без прихованого перезапису конфліктів",
+      "text": "    fun merge(existing: List<EnergyReading>, incoming: List<EnergyReading>): List<EnergyReading> {\n        val merged = existing.associateByTo(linkedMapOf()) { it.key }\n        for (row in incoming) {\n            val saved = merged[row.key]\n            require(saved == null || saved.kwh == row.kwh) {\n                \"Різні показники для «${row.building}» за ${row.date}. Імпорт скасовано.\"\n            }\n            merged.putIfAbsent(row.key, row)\n        }\n        require(merged.size <= MAX_READINGS) { \"Максимум $MAX_READINGS записів.\" }\n        return merged.values.toList()\n    }",
+      "file": "data/ReadingFiles.kt",
+      "lineStart": 79,
+      "lineEnd": 91,
+      "sha256": "bc1cad24fd9a7f1eafdb4ce39a865786671b910165e2d524c75e972446ed306a"
+    },
+    {
+      "type": "p",
+      "text": "Однакові значення за тим самим ключем не створюють дублікатів. Інше значення для наявної дати й об’єкта відхиляє пакет імпорту цілком. Це зберігає попередній узгоджений стан. При пошкодженні основного файла доступний явний сценарій відновлення: спочатку перевіряється заміна, потім зберігаються початкові пошкоджені байти в окремому файлі й лише після цього замінюється історія. Неуспішна спроба відновлення не повинна знищити оригінал."
+    },
+    {
+      "type": "h2",
+      "text": "5.3 Реактивність та робота користувача"
+    },
+    {
+      "type": "p",
+      "text": "ReadingsViewModel виконує IO в корутині, оновлює StateFlow після завершення запису та проєктує список і графік за одним ReadingFilter. Межі дат включні. Сортування доступне за новизною та споживанням; хронологічний порядок точок графіка не залежить від порядку рядків таблиці. Пагінація обмежує таблицю 15 записами, графік — 30 точками на сторінку."
+    },
+    {
+      "type": "p",
+      "text": "На фізичному пристрої додано два ручні записи, 35 рядків CSV Корпусу А та один JSON-запис Корпусу Б. Реальні CSV/JSON-експорти дали 38 еквівалентних записів сумарно 871,5 кВт·год. Пізніше додавання третього ручного запису утворило 39 записів; попередні експорти з 38 рядками не перейменовано на «остаточний» стан. Некоректну дату 2026-02-30 та конфлікт імпорту відхилено."
+    },
+    {
+      "type": "p",
+      "text": "Висновок: реалізовано обидва формати, постійне зберігання, захист історії та аналітику з реальних збережених записів. ForecastViewModel реагує на новий знімок історії, але не заявляє точності прогнозу поза описаною навчальною моделлю."
+    },
+    {
+      "type": "figures",
+      "lead": "Фізичний standardRelease: форма та явні кнопки внутрішньої CSV-копії відповідають базовій вимозі, а імпорт оновлює спільну історію.",
+      "images": [
+        {
+          "figure": 7,
+          "file": "evidence/academic/04-manual-reading-persisted.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/04-manual-reading-persisted.png",
+          "caption": "Ручне введення і постійне збереження показника",
+          "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+          "sha256": "08aae249d23f007a69cf147db4ce9d62128bd908c1d78e00a70fe23905af606c",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 8,
+          "file": "evidence/academic/05-csv-import-completed.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/05-csv-import-completed.png",
+          "caption": "Успішний імпорт 35 CSV-записів Корпусу А",
+          "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+          "sha256": "4f4a65b5de2202c33bc3c1cd1eb262e34ab522c555d3014274fde12a5b3afdb5",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "figures",
+      "lead": "Графік показує першу сторінку з 30 точками із 35 дат Корпусу А; сортування таблиці за споживанням не змінює хронологічної осі X.",
+      "images": [
+        {
+          "figure": 9,
+          "file": "evidence/academic/07-conflicting-import-rejected.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/07-conflicting-import-rejected.png",
+          "caption": "Конфлікт показника відхилено без заміни історії",
+          "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+          "sha256": "ee6ac9adef0f528ddb54cc243b2685aa55c7bc4a9ac202d759a28a22acab863d",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 10,
+          "file": "evidence/academic/09-loaded-chart-point.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/09-loaded-chart-point.png",
+          "caption": "Графік прочитаних записів із підказкою 25,60 кВт·год",
+          "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+          "sha256": "26836462fd2acbfab45a602d7b0c2b799cdade759050b587727ecb02f57ebe04",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "h1",
+      "text": "6 Заняття 23 Фотографії та документи"
+    },
+    {
+      "type": "h2",
+      "text": "6.1 Мета та вимоги"
+    },
+    {
+      "type": "p",
+      "text": "Мета — надати енергетичному об’єкту локальну колекцію перевірених вкладень. За с. 39 базовий рівень включає імпорт, збереження і оптимізований показ фото; середній додає PDF/DOCX, попередній перегляд та типи/дати; просунутий — інтерактивну галерею вибраного об’єкта, перейменування й сортування. Домашнє завдання вимагає зрозумілого доступу до файлів і пояснення роботи зі сховищем."
+    },
+    {
+      "type": "h2",
+      "text": "6.2 Вміст URI та приватна копія"
+    },
+    {
+      "type": "p",
+      "text": "Системний OpenDocument надає URI конкретного вибраного ресурсу [3]. AttachmentStore копіює потік у власний приватний каталог UUID, перевіряє фактичний вміст, а не лише розширення, і зберігає метадані окремо. Формати — JPEG, PNG, WebP, PDF і DOCX; межа одного вкладення — 20 МіБ. Подальший перегляд працює з локальною копією, тому не потребує довготривалого права на початковий URI. Глобальний доступ до особистої галереї для цього сценарію не запитується."
+    },
+    {
+      "type": "p",
+      "text": "Метадані обмежені за довжиною й розміром; сканування ізолює недоступний або пошкоджений елемент, зберігаючи його файли та здорові вкладення. Для фото спочатку читаються межі, далі застосовується inSampleSize. Кеш LruCache обмежений 12 МіБ; назви не використовуються як шляхи. Галерея має фільтр типу, сортування за новизною/типом та пагінацію по вісім вкладень."
+    },
+    {
+      "type": "h2",
+      "text": "6.3 Виправлення орієнтації EXIF"
+    },
+    {
+      "type": "p",
+      "text": "Камера A54 створила JPEG 4080×3060 з EXIF orientation=6. Початкова реалізація показувала його боком. Виправлення читає ExifInterface після зменшення Bitmap, враховує віддзеркалення та поворот і застосовує той самий шлях до мініатюри й великого перегляду. Оригінальні байти та EXIF не переписуються. Якщо необов’язкові EXIF-метадані не читаються, декодоване зображення залишається доступним [5]."
+    },
+    {
+      "type": "code",
+      "number": 5,
+      "caption": "Застосування EXIF до зменшеного зображення",
+      "text": "    val transform = Matrix()\n    try {\n        val exif = ExifInterface(file)\n        if (exif.isFlipped) transform.postScale(-1f, 1f)\n        transform.postRotate(exif.rotationDegrees.toFloat())\n    } catch (_: IOException) {\n        // A decodable image with unreadable optional EXIF still remains viewable.\n    }\n    if (transform.isIdentity) return bitmap\n    return try {\n        Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, transform, true)\n    } finally {\n        bitmap.recycle()\n    }\n}",
+      "file": "data/AttachmentStore.kt",
+      "lineStart": 197,
+      "lineEnd": 212,
+      "sha256": "7b8fa19b3e7e7be2d22b2342bad4fc88efd07934f47cde381baca2a383fea6da"
+    },
+    {
+      "type": "p",
+      "text": "PDF відкривається PdfRenderer по одній сторінці й рендериться в обмежений Bitmap. DOCX читається як ZIP з перевіркою структури; текст обмежено 4 МіБ XML та показано як текст, без заяви про повне відтворення Word-оформлення. Потоки, сторінки та дескриптори закриваються. Недоступні файли дають повідомлення, а не аварійне завершення чи видалення всієї колекції."
+    },
+    {
+      "type": "h2",
+      "text": "6.4 Перевірка та результат"
+    },
+    {
+      "type": "p",
+      "text": "На A54 через системний вибір імпортовано власне неперсональне фото чашки, навчальний PNG, DOCX і фактично згенерований PDF. Перевірено перейменування Mug-A54, фільтри, сортування, помилковий PDF та збереження всіх чотирьох вкладень після реального знищення фонового процесу. Фото чашки є перевіркою реальної камери, а не фотографією енергетичного об’єкта; PNG лічильника прямо позначено навчальною ілюстрацією. У двох нових Android-регресіях перевірено всі вісім орієнтацій/віддзеркалень, розміри, кольорові кути та незмінність оригіналу, а також пошкоджені необов’язкові EXIF-дані."
+    },
+    {
+      "type": "figures",
+      "lead": "Ліворуч збережений дефект версії f545; праворуч виправлений підписаний реліз e128. Це автентичне порівняння, а не цифровий поворот скриншота.",
+      "images": [
+        {
+          "figure": 11,
+          "file": "evidence/academic/13-original-jpeg-preview-audit.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/13-original-jpeg-preview-audit.png",
+          "caption": "До виправлення: JPEG з камери відображався боком",
+          "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+          "sha256": "16fcca71cf42e343e921aa781b43f408e81b51b9ce774bd7572ffbe1900f5d67",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 12,
+          "file": "evidence/academic/14-corrected-camera-photo.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/14-corrected-camera-photo.png",
+          "caption": "Після виправлення: те саме фото відображається правильно",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "60d9021eac3096614705e65de3a0820dbef4c98ad04120f806d1ce62111f0d0c",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "figures",
+      "lead": "Наведено фізичний standardRelease e128. DOCX показує текстовий зміст; відтворення всіх стилів Word не заявляється.",
+      "images": [
+        {
+          "figure": 13,
+          "file": "evidence/academic/15-renamed-gallery.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/15-renamed-gallery.png",
+          "caption": "Галерея об’єкта з перейменуванням і сортуванням",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "26348033cae2e84ba2ff38a4230b17ab7a8435b4fa9a667abe5feeb9beab6557",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 14,
+          "file": "evidence/academic/16-docx-preview.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/16-docx-preview.png",
+          "caption": "Вбудований текстовий перегляд імпортованого DOCX",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "e755621f65ef428191541c9c57fc6066feb0191f7bc5ab9851ae6abb06a35864",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "figures",
+      "lead": "Відхилення некоректного файла не видаляє збережений DOCX. Докладний зміст аналітичного PDF наведено окремими сторінками в додатку Б.",
+      "images": [
+        {
+          "figure": 15,
+          "file": "evidence/academic/17-invalid-pdf-rejected.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/17-invalid-pdf-rejected.png",
+          "caption": "Непідтримуваний вміст PDF відхилено",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "956c30a834f09b3cc652ea601648fb9a4a0217ffdfdc91b036f9ae5dc947bd72",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 16,
+          "file": "evidence/academic/24-imported-pdf-preview.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/24-imported-pdf-preview.png",
+          "caption": "Імпортований аналітичний PDF відкрито в застосунку",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "57b38fdfa5cb16f9e4d817df26edf89be053b7be2df0323dc518340fcf5bd491",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "h1",
+      "text": "7 Заняття 24 Аналітичні PDF-звіти"
+    },
+    {
+      "type": "h2",
+      "text": "7.1 Мета та вимоги"
+    },
+    {
+      "type": "p",
+      "text": "Мета — сформувати придатний до збереження й повторного читання звіт із числових показників об’єкта. Базова вимога с. 51–52 — текст і таблиця; середня — динамічні таблиці, графіки й оформлення; просунута — кілька сторінок і секцій, введені користувачем параметри, асинхронність та економне використання ресурсів. Домашнє завдання вимагає пояснень, таблиць, графіка, внутрішнього зберігання та документації коду."
+    },
+    {
+      "type": "h2",
+      "text": "7.2 Структура та розрахунки"
+    },
+    {
+      "type": "p",
+      "text": "Користувач вибирає об’єкт, початкову й кінцеву дати, автора та примітку. Для нового вибраного об’єкта дати автоматично беруться з його історії. EnergyReport перевіряє період і непорожню вибірку, розраховує суму, середнє й піковий запис. Числа форматуються українською локаллю. Перша сторінка містить ідентифікацію, підсумок, графік та пояснення; наступні — таблицю з нумерацією."
+    },
+    {
+      "type": "code",
+      "number": 6,
+      "caption": "Підсумки, групування графіка й пагінація звіту",
+      "text": "    val totalKwh = rows.sumOf { it.kwh }\n    val meanKwh = totalKwh / rows.size\n    val peak = rows.maxBy { it.kwh }\n    val tablePages = rows.chunked(30)\n    val chartBars = rows.chunked((rows.size + 23) / 24).map { group ->\n        ReportBar(group.first().date, group.last().date, group.map { it.kwh }.average())\n    }",
+      "file": "domain/EnergyReport.kt",
+      "lineStart": 20,
+      "lineEnd": 26,
+      "sha256": "4bb4055e08c765a7aabec52a2a781646538280b83e0e2ecc081eded28f5ff97c"
+    },
+    {
+      "type": "p",
+      "text": "Таблиця ділиться по 30 записів. Число сторінок дорівнює 1 + ceil(n/30), тому 35 рядків дають три сторінки. Графік обмежено максимум 24 групами; висота стовпчика — середнє добових записів відповідної групи. Це не сума всіх елементів групи: загальну енергію наведено окремим підсумком. Такий вибір зберігає зіставність стовпчиків та обмежує обсяг малювання."
+    },
+    {
+      "type": "p",
+      "text": "EnergyPdf використовує Android PdfDocument і Canvas [4]. Генерація запускається в корутині через Dispatchers.IO, пише тимчасовий файл і атомарно замінює попередній PDF лише після успіху. Документ, сторінки й вихідний потік закриваються. Перегляд завантажує одну сторінку, а не всі сторінки як великі зображення. Експорт копії через SAF не змінює основний збережений звіт."
+    },
+    {
+      "type": "h2",
+      "text": "7.3 Фактичний результат"
+    },
+    {
+      "type": "p",
+      "text": "На A54 сформовано PDF Корпусу А за 01.10.2026–04.11.2026: 35 рядків, сума 827,5 кВт·год, середнє 23,643 кВт·год/добу, максимум 27,2 кВт·год за 03.11.2026. Перевірено всі три сторінки у вбудованому перегляді та після окремого рендерингу експортованого файла; український текст, таблиці й графік читаються. Файл збережено через реальний системний діалог, повторно імпортовано і відкрито після знищення процесу."
+    },
+    {
+      "type": "p",
+      "text": "Висновок: вимоги багатосекційного звіту й асинхронного збереження виконані у перевіреному наборі. Шифрування PDF не реалізовано: це питання самоперевірки, а не безумовна просунута вимога цього заняття. Приватне сховище захищає доступ засобами Android, але не робить експортований PDF зашифрованим."
+    },
+    {
+      "type": "figures",
+      "lead": "Ці кадри підтверджують параметри та сценарій відкриття. Для читання таблиці й графіка у звіті використано окреме повнорозмірне відтворення PDF в додатку Б.",
+      "images": [
+        {
+          "figure": 17,
+          "file": "evidence/academic/18-generated-report-ready.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/18-generated-report-ready.png",
+          "caption": "Параметри і повідомлення про три сторінки PDF",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "8cdfcc4622064e56e70b14447ee8d61ec16353f4e0e8960eec28794f2ed6b8c9",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 18,
+          "file": "evidence/academic/19-pdf-summary-preview.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/19-pdf-summary-preview.png",
+          "caption": "Відкриття збереженого PDF у внутрішньому перегляді",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "66b02b24cff1f9d4b200be74b95706900cae4b0e9ad7ab47b7fe67e9a4c643c8",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "h1",
+      "text": "8 Заняття 25 Комплексне тестування"
+    },
+    {
+      "type": "h2",
+      "text": "8.1 Мета та вимоги"
+    },
+    {
+      "type": "p",
+      "text": "Мета — показати правильність предметної логіки, взаємодії компонентів і критичних сценаріїв користувача. На с. 63–64 базовий рівень вимагає додаткових модульних перевірок; середній — UI-тести кількох екранів із контрольованими даними; просунутий — спільне застосування unit-, інтеграційних і UI-тестів, автоматизацію, асинхронні та граничні сценарії, звіти й оцінку покриття. Домашнє завдання охоплює бізнес-логіку та щонайменше один ключовий UI-екран."
+    },
+    {
+      "type": "h2",
+      "text": "8.2 Стратегія та регресії"
+    },
+    {
+      "type": "p",
+      "text": "JVM-тести перевіряють формулу прогнозу, межі горизонту, відсутню історію, нульові дані, змішані об’єкти, дублікати, CSV/JSON, конфлікти та відновлення пошкодженого сховища, фільтрацію, підсумки й пагінацію PDF, правила сенсорів і сповіщень, CPU та обмеження історії ресурсів. Фіксовані дати та підміни сенсорного backend відокремлюють логіку від випадкових системних вимірів."
+    },
+    {
+      "type": "code",
+      "number": 7,
+      "caption": "Детермінована регресія прогнозу з пропущеними днями",
+      "text": "    @Test fun unorderedGappedDaysUseObservedMeanAndScaleHours() {\n        val forecast = requireNotNull(DailyEnergyForecast.calculate(listOf(b, a), 168))\n        assertEquals(24.0, forecast.meanDailyKwh, 0.0)\n        assertEquals(168.0, forecast.totalKwh, 0.0)\n        assertEquals(a.date, forecast.historyFrom)\n        assertEquals(b.date, forecast.historyTo)\n        assertEquals(2, forecast.count)\n        assertEquals(1.0, requireNotNull(DailyEnergyForecast.calculate(listOf(a, b), 1)).totalKwh, 0.0)\n    }",
+      "file": "app/src/test/java/ua/kpi/energyforecast/pw06/domain/DailyEnergyForecastTest.kt",
+      "lineStart": 12,
+      "lineEnd": 21,
+      "sha256": "f721062eb9e98f72ee0be27a41b7a8385e49bf5dc904ac5db9a9c68b908692c8"
+    },
+    {
+      "type": "p",
+      "text": "Android-тести використовують реальні API файлових провайдерів, декодери, PdfRenderer, Activity та Compose UI Test. Перевіряються введення й навігація, імпорт/експорт, галерея, звіти, ресурси, теми та прогноз після змін історії. Окремі сценарії з аргументами перевіряють відмову дозволу сповіщень, дії, відкладання, відновлення після справжнього перезавантаження емулятора й сенсори. Пропуски через захисні умови за замовчуванням не рахуються успіхом."
+    },
+    {
+      "type": "p",
+      "text": "Залишкова помилка тесту галереї була помилкою обв’язки: провайдер може повернути іншу назву, мініатюра вставляється асинхронно, а блокувальне очікування всередині runBlocking не давало завершитися роботі preview. Виправлено підготовку й очікування через delay з тим самим п’ятисекундним обмеженням. Assertions не послаблювалися. Остаточний окремий тест пройшов 1/1; попередні невдалі спроби збережено."
+    },
+    {
+      "type": "h2",
+      "text": "8.3 Підсумки та походження результатів"
+    },
+    {
+      "type": "table",
+      "caption": "Таблиця 4 – Автоматизовані результати",
+      "headers": [
+        "Набір",
+        "Успішно",
+        "Невдалі остаточні / пропущені",
+        "Походження"
+      ],
+      "rows": [
+        [
+          "standardDebug JVM",
+          "54 / 54",
+          "0 / 0",
+          "Свіжий запуск для EXIF-корекції"
+        ],
+        [
+          "demoDebug JVM",
+          "54 / 54",
+          "0 / 0",
+          "Свіжий запуск того самого набору"
+        ],
+        [
+          "Звичайні Android, API 37",
+          "29 різних сценаріїв",
+          "0 / 0 після виправлення",
+          "28 успіхів повного запуску + успіх тесту галереї"
+        ],
+        [
+          "Спеціальні Android",
+          "8 різних сценаріїв",
+          "Остаточні проходження збережені",
+          "Попередній Stage 3, незмінна сенсорна/notification-логіка, API 36/37"
+        ]
+      ],
+      "widths": [
+        3.6,
+        2.5,
+        4.3,
+        6.1
+      ]
+    },
+    {
+      "type": "p",
+      "text": "54 JVM-сценарії виконано у двох flavors; це 108 виконань, а не 108 різних сценаріїв. З 29 звичайних Android-сценаріїв два нові перевіряють EXIF. Разом з вісьмома збереженими спеціальними сценаріями є проходження для 37 різних Android-сценаріїв, але вони не виконувалися одним безперервним успішним набором. На API 36/37 збережено окремі Stage 3 докази, а не заявлено новий запуск усіх 37 на кожному пристрої."
+    },
+    {
+      "type": "p",
+      "text": "Початковий JVM/lint-запуск відбувся перед комітом корекції й містив незакомічені зміни. Для прив’язки результатів перевірено побайтову тотожність 49 файлів production/JVM/configuration з джерелом e128. Подальші зміни стосувалися лише тесту галереї. Під час підготовки звіту технічні тести повторно не запускалися."
+    },
+    {
+      "type": "wideImage",
+      "image": {
+        "figure": 19,
+        "file": "evidence/academic/jvm-report.png",
+        "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/jvm-report.png",
+        "caption": "Оригінальний HTML-звіт Gradle для standardDebug JVM після EXIF-корекції",
+        "sha256": "6b76077e2b395fe11c47589e13ffd35b1b7b2289c0e10a206e6fc5aa200b86b3",
+        "kind": "reportCapture"
+      }
+    },
+    {
+      "type": "h2",
+      "text": "8.4 Покриття та технічна якість"
+    },
+    {
+      "type": "table",
+      "caption": "Таблиця 5 – Поточне покриття production-коду",
+      "headers": [
+        "Метрика",
+        "JVM",
+        "Android",
+        "Об’єднане"
+      ],
+      "rows": [
+        [
+          "Рядки",
+          "371 / 1822 = 20,36%",
+          "1708 / 1822 = 93,74%",
+          "1725 / 1822 = 94,68%"
+        ],
+        [
+          "Гілки",
+          "453 / 1797 = 25,21%",
+          "1150 / 1797 = 64,00%",
+          "1284 / 1797 = 71,45%"
+        ],
+        [
+          "Методи",
+          "165 / 812 = 20,32%",
+          "720 / 812 = 88,67%",
+          "728 / 812 = 89,66%"
+        ],
+        [
+          "Інструкції",
+          "4695 / 32578 = 14,41%",
+          "28541 / 32578 = 87,61%",
+          "29172 / 32578 = 89,55%"
+        ]
+      ],
+      "widths": [
+        2.2,
+        4.7,
+        4.7,
+        4.9
+      ]
+    },
+    {
+      "type": "p",
+      "text": "JaCoCo аналізує початкові production-класи standardDebug. Застосовано штатні фільтри компілятора без нових ручних виключень пакетів; тести та зовнішні залежності не входять до production-області. Об’єднання виконується за execution data, тому одна виконана інструкція не рахується двічі. Відсотки звітів не додаються. Поточні probes отримано зі свіжого JVM-набору, звичайного Android-запуску та успішного тесту галереї; старі спеціальні probes не змішані з поточними. Виконані probes невдалої спроби галереї збережено й описано як частину виконання, а не як успіх перевірки."
+    },
+    {
+      "type": "p",
+      "text": "Покриття рядка означає виконання принаймні частини його байткоду, а не доведення всіх очікувань. Гілки умов є суворішим окремим виміром [6]. Різниця між 94,68% рядків і 71,45% гілок показує, що не всі альтернативні шляхи виконані в поточній області. Методика вимагає свідчення покриття, але не встановлює вигаданого числового порогу для оцінки."
+    },
+    {
+      "type": "wideImage",
+      "image": {
+        "figure": 20,
+        "file": "evidence/academic/coverage-report.png",
+        "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/coverage-report.png",
+        "caption": "Збережений HTML-звіт JaCoCo Combined для поточної EXIF-реалізації",
+        "sha256": "5124eb9636445457045743d9a4eb43c7f1dbacaa69b4e67c80ba33a5b9dc2d4c",
+        "kind": "reportCapture"
+      }
+    },
+    {
+      "type": "p",
+      "text": "Lint для кожного flavor: 0 помилок, 36 розглянутих попереджень та 1 підказка. Додане попередження UseTomlInstead стосується стилю каталогу залежностей. Попередження про commit у журналі залишено через потребу синхронного довговічного запису; singleton AlertCenter отримує applicationContext, а не Activity. Версійні та стилістичні поради не подавалися як runtime-помилки й не спричинили стороннього рефакторингу."
+    },
+    {
+      "type": "p",
+      "text": "Висновок: автоматизація виявила як справжній дефект орієнтації фото, так і дефект очікування у тесті. Джерела, сирі XML/HTML, журнали, невдалі спроби й уточнення області покриття дозволяють відтворити висновки та відокремити їх від загального враження про якість."
+    },
+    {
+      "type": "h1",
+      "text": "9 Заняття 26 Ресурси та теми"
+    },
+    {
+      "type": "h2",
+      "text": "9.1 Мета та вимоги"
+    },
+    {
+      "type": "p",
+      "text": "Мета — відображати системні показники й історію без надмірного навантаження. Базовий рівень с. 74–75 вимагає CPU, пам’ять і батарею; середній додає власні графіки/індикатори та світлу/темну тему; просунутий — асинхронний збір, анімації й постійний вибір теми. Домашнє завдання передбачає власну динамічну візуалізацію та документацію. Мережа і сховище зазначені як можливе доповнення, а не обов’язкова умова."
+    },
+    {
+      "type": "h2",
+      "text": "9.2 Межі вимірювання та життєвий цикл"
+    },
+    {
+      "type": "p",
+      "text": "CPU обчислюється для процесу EnergyForecast як приріст Process.getElapsedCpuTime, поділений на приріст uptimeMillis і кількість доступних логічних ядер. Значення 100% означає використання процесом усієї доступної логічної обчислювальної місткості; це не загальний відсоток CPU всього телефона. Перший замір або скидання лічильників повертають недоступність, а не хибний нуль. RAM береться з ActivityManager.MemoryInfo для пристрою, батарея — зі sticky ACTION_BATTERY_CHANGED."
+    },
+    {
+      "type": "code",
+      "number": 8,
+      "caption": "Асинхронний збір ресурсів з інтервалом близько двох секунд",
+      "text": "    fun samples(): Flow<ResourceSample> = flow {\n        var previous: CpuTick? = null\n        while (currentCoroutineContext().isActive) {\n            val tick = CpuTick(Process.getElapsedCpuTime(), SystemClock.uptimeMillis())\n            val cpu = processCpuPercent(previous, tick, Runtime.getRuntime().availableProcessors())\n            emit(ResourceSample(tick.uptimeMs, cpu, ram(), battery()))\n            previous = tick\n            delay(2_000)\n        }\n    }.flowOn(Dispatchers.IO)",
+      "file": "data/AndroidResources.kt",
+      "lineStart": 24,
+      "lineEnd": 34,
+      "sha256": "e0db9fc7b36dd10632fbc364a6700af8cf2b12d5d37eb27f1da05ad7258811fc"
+    },
+    {
+      "type": "p",
+      "text": "Flow працює на Dispatchers.IO і перевіряє скасування. Історію обмежено 60 замірами. shareResourceHistory застосовує SharingStarted.WhileSubscribed(0,0): після останнього спостерігача колекція зупиняється та сесійна історія скидається. Постійно зберігається вибір теми, а не нескінченна ресурсна телеметрія. На екрані можна обрати CPU, пам’ять або батарею, натиснути історичну точку чи перейти до попереднього/наступного заміру."
+    },
+    {
+      "type": "p",
+      "text": "ResourceViewModel зберігає SYSTEM, LIGHT або DARK у SharedPreferences. EnergyTheme застосовує відповідну MaterialTheme-палітру. Картки та графік змінюють стан анімовано; інтерфейс адаптує розміщення до ширини й зберігає текстові значення для доступності."
+    },
+    {
+      "type": "h2",
+      "text": "9.3 Перевірка та результат"
+    },
+    {
+      "type": "p",
+      "text": "На A54 перевірено реальні CPU, RAM і батарею, зміну історії й вибір виміру, світлу/темну/системну теми та збереження теми після реального знищення процесу. Поведінку підписки й обмеження історії перевірено тестами. Короткий app-scoped профіль оптимізованого релізу: PSS 47 093 КіБ, RSS 149 908 КіБ; 22 з 501 кадру позначені janky (4,39%); p50=9 мс, p90=13 мс, p95=18 мс, p99=44 мс."
+    },
+    {
+      "type": "p",
+      "text": "Це спостереження змішаних автоматизованих сценаріїв, а не ізольований тест анімації чи тривалий бенчмарк. Воно не доводить калібрування батареї або стабільність на всіх OEM. Висновок: основні ресурси, інтерактивна історія та постійна тема реалізовані з явно визначеним обсягом і життєвим циклом збору."
+    },
+    {
+      "type": "figures",
+      "lead": "CPU підписано як CPU застосунку, пам’ять — як пам’ять пристрою. Вибір показника не змінює математичний зміст його відсотків.",
+      "images": [
+        {
+          "figure": 21,
+          "file": "evidence/academic/22-resources-light.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/22-resources-light.png",
+          "caption": "Поточні показники ресурсів у світлій темі",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "4d6935bd188638a73a78e68958ed57d465a6695e9ac4aff4cc72ee5737e04927",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 22,
+          "file": "evidence/academic/23-resource-history-dark.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/23-resource-history-dark.png",
+          "caption": "Темна тема й вибраний історичний замір пам’яті",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "f7cca61d9163012a41453552e7615d9d3c98dbbc94713159282f942de9881a3e",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "figures",
+      "lead": "Ця пара підтверджує окремі постійні стани: налаштування теми і створений файл. Вона не стверджує, що всі ViewModel автоматично зберігають сесійну історію.",
+      "images": [
+        {
+          "figure": 23,
+          "file": "evidence/academic/35-persistent-dark-theme.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/35-persistent-dark-theme.png",
+          "caption": "Темна тема збереглася після знищення процесу",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "61424d34cbb19de39fe5c61ab420f75bfe3929cde98ebfb18904877ab6f6a784",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 24,
+          "file": "evidence/academic/34-report-after-process-restart.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/34-report-after-process-restart.png",
+          "caption": "Збережений аналітичний PDF повторно відкрито після знищення процесу",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "48436dbfadccc5c12756b70fe9ab480523ccd8f4813f2ec9b74f0edc7e70c1a1",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "h1",
+      "text": "10 Заняття 27 Підготовка релізу та демонстрації"
+    },
+    {
+      "type": "h2",
+      "text": "10.1 Мета та вимоги"
+    },
+    {
+      "type": "p",
+      "text": "Мета — отримати перевірений підписаний оптимізований пакет і продемонструвати ключові функції. Сторінки 85–86 вимагають APK/AAB, підпис і тестове встановлення; середній рівень додає R8/ProGuard та build flavors; просунутий — перевірку ключових функцій на одному або двох пристроях і скриншоти/відео. Домашнє завдання охоплює метадані Google Play, сумісність, архітектуру, технології, тестування та пояснення кроків підготовки. Публікація в магазині не виконувалася."
+    },
+    {
+      "type": "h2",
+      "text": "10.2 Конфігурація та захист матеріалів"
+    },
+    {
+      "type": "code",
+      "number": 9,
+      "caption": "Налаштування R8, ресурсного зменшення та підпису",
+      "text": "        release {\n            isMinifyEnabled = true\n            isShrinkResources = true\n            proguardFiles(getDefaultProguardFile(\"proguard-android-optimize.txt\"))\n            if (signingAvailable) signingConfig = signingConfigs.getByName(\"pw06Release\")\n        }",
+      "file": "app/build.gradle.kts",
+      "lineStart": 97,
+      "lineEnd": 102,
+      "sha256": "9380747bce11e48f1cf814bd25090e007dc7f61203bc7abbb235565acd85f0ce"
+    },
+    {
+      "type": "p",
+      "text": "Flavors standard і demo відрізняються applicationId, видимою назвою та versionName. Demo не містить окремої прогнозної логіки, а використовує ту саму реалізацію з іншим ідентифікатором. Підпис конфігурується через чотири приватні змінні середовища; у звіт не включено їх значення, приватні ключі чи паролі. Ключ зберігається поза Git і поза публічним пакетом доказів. Обфускація ускладнює аналіз коду, але не є безпечним способом приховати секрет у APK."
+    },
+    {
+      "type": "table",
+      "caption": "Таблиця 6 – Метадані підготовлених пакетів",
+      "headers": [
+        "Параметр",
+        "Standard",
+        "Demo"
+      ],
+      "rows": [
+        [
+          "Application ID",
+          "ua.kpi.energyforecast.pw06",
+          "ua.kpi.energyforecast.pw06.demo"
+        ],
+        [
+          "Версія",
+          "versionCode 1; versionName 1.0",
+          "versionCode 1; versionName 1.0-demo"
+        ],
+        [
+          "SDK",
+          "min 26; compile/target 37",
+          "min 26; compile/target 37"
+        ],
+        [
+          "Оптимізація",
+          "R8 + resource shrinking",
+          "R8 + resource shrinking"
+        ],
+        [
+          "Пакети",
+          "APK 1 394 298 байтів; AAB 3 445 364 байти",
+          "APK 1 394 302 байти"
+        ]
+      ],
+      "widths": [
+        3,
+        6.7,
+        6.8
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Свіжі задачі minify…WithR8, convertShrunkResourcesToBinary… та optimize…Resources завершилися успішно. Збережено mapping, конфігурацію та журнали збірки. APK перевірено apksigner: схема v2 дійсна; minSdk 26 сумісний з таким підписом. AAB перевірено jarsigner і bundletool; окреме читання всіх 95 підписаних вмістових записів дало 0 непідписаних. Попередження про самопідписаний навчальний сертифікат/відсутність timestamp і розташування MANIFEST у ZIP збережено та не приховано."
+    },
+    {
+      "type": "table",
+      "caption": "Таблиця 7 – SHA-256 фінальних артефактів",
+      "headers": [
+        "Артефакт",
+        "SHA-256"
+      ],
+      "rows": [
+        [
+          "standard APK",
+          "30e1ec826316fff9153691cac6cc68636b67f4793290045904ebd247de4efade"
+        ],
+        [
+          "demo APK",
+          "4c01afddceb3a1921e00aa2f2bfe84748a8ac630c7a85b6cf64d9a21247daeb0"
+        ],
+        [
+          "standard AAB",
+          "85751b61094d764c02e0f6e6d817833ccdf34bd1783297c3eb1ae110be4c9f96"
+        ]
+      ],
+      "widths": [
+        3.2,
+        13.3
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Встановлений на A54 APK витягнуто й порівняно побайтово за SHA-256 з підписаним standardRelease — збіг підтверджено. Фінальний demoRelease встановлено й запущено на емуляторі API 37. Попередні Stage 3 перевірки API 36/37 є debug/instrumentation-доказами й не підміняють фізичний реліз; попередній API 36 emulator release UI мав обмеження через сторонній launcher ANR."
+    },
+    {
+      "type": "h2",
+      "text": "10.3 Метадані Google Play та подання"
+    },
+    {
+      "type": "p",
+      "text": "Підготовлено чернетку назви/опису, іконку 512×512 і feature graphic 1024×500; відібрано автентичні зображення застосунку. Перед будь-якою публікацією власник має завершити контактні поля, privacy/App Content і фінальну перевірку актуальних правил та експортів зображень [8]. Play Console не використовувалася для публічного розміщення. Сам факт створення AAB не означає доступності застосунку в Google Play."
+    },
+    {
+      "type": "p",
+      "text": "Планований GitHub URL на титульній сторінці ще потребує опублікування гілки й перевірки доступу перед поданням. Цей етап не містить push, Classroom submission або незалежного фінального приймання. Classroom-коментар підготовлено окремо як чернетку."
+    },
+    {
+      "type": "h2",
+      "text": "10.4 Сценарій демонстрації"
+    },
+    {
+      "type": "p",
+      "text": "Коротка демонстрація послідовно показує: збережену історію й вибір об’єкта; фільтр та точку графіка; зміну горизонту прогнозу; галерею і DOCX/PDF; створення звіту; реальні вектори; ресурси й тему; таблицю тестів та підписаний пакет. Самостійна презентація відображає цю послідовність і містить архітектуру, технології та результати. Відео 01-real-sensor-motion.mp4 показує фізичний рух, який неможливо довести одним статичним кадром."
+    },
+    {
+      "type": "p",
+      "text": "Підтвердження спадкових сповіщень обмежено спостереженнями: дозвіл, негайне повідомлення, дві незалежні заплановані доставки, відкладання й журнал після знищення процесу. Публікація трьох PendingIntent-дій підтверджена діагностикою; фізичні натискання дій виконувалися через журнал застосунку, а не через шторку. Після перевірок тестові події завершено, початковий timeout 600 000 мс, системну тему застосунку та відхилений дозвіл сповіщень відновлено."
+    },
+    {
+      "type": "figures",
+      "lead": "На лівому кадрі подія №1 ще запланована; це доказ збереження, а не доказ повторної доставки. Правий кадр показує кінцеве очищення тестових сповіщень без видалення історії.",
+      "images": [
+        {
+          "figure": 25,
+          "file": "evidence/academic/33-persisted-samsung-snooze.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/33-persisted-samsung-snooze.png",
+          "caption": "Журнал зберіг відкладену подію після знищення процесу",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "4349e5380664776bb58c6e1ff3fff3d8e24e8783d01105878e23e2a349656611",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        },
+        {
+          "figure": 26,
+          "file": "evidence/academic/38-samsung-terminal-journal-cleanup.png",
+          "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/38-samsung-terminal-journal-cleanup.png",
+          "caption": "Після перевірки всі тестові записи мають кінцеві стани",
+          "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+          "sha256": "89e723afb0f559021a266a206dd38cfdf1b7b37dc9420165c7c5bd4617b40e7f",
+          "kind": "physicalScreenshot",
+          "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+        }
+      ],
+      "heightCm": 15.8
+    },
+    {
+      "type": "h1",
+      "text": "11 Межі перевірки та відомі обмеження"
+    },
+    {
+      "type": "p",
+      "text": "На фізичному A54 повторну доставку відкладеного повідомлення в прийнятому протоколі залишено непідтвердженою. Під час редакційного перегляду на кадрі 37 виявлено «Показано», що відрізняється від машинного запису останнього спостереження. Без окремого зіставлення часу, ревізії події та системного NotificationRecord результат не підвищено до пройденого; розбіжність передано незалежному аудиту Stage 6. Це не є новою доведеною помилкою застосунку."
+    },
+    {
+      "type": "p",
+      "text": "Фізичне перезавантаження Samsung і тривалу поведінку в OEM idle/Doze не перевірено вичерпно; проходження перезавантаження та persisted snooze на емуляторах API 36/37 наведено окремо. Звук не сертифікувався через незмінений режим тиші/«Не турбувати». Одного A54 та емуляторів недостатньо для висновку про всі моделі чи API 26–35."
+    },
+    {
+      "type": "p",
+      "text": "Фізично перевірено JPEG, PNG, PDF і DOCX; WebP та всі гонки відкликання URI/провайдерів і великі стрес-набори повторно не проганялися. Короткий профіль ресурсів не є тривалим бенчмарком. Прогноз не має зовнішньої оцінки похибки. Метадані Play та публічний GitHub URL ще потребують дій власника/етапу подання. Ці межі не підміняють опис реалізованих можливостей і не приховуються у висновках."
+    },
+    {
+      "type": "h1",
+      "text": "12 Висновок"
+    },
+    {
+      "type": "p",
+      "text": "У практичній роботі №6 розширено EnergyForecast відповідно до занять 21–27 для варіанта №1. Спільна історія добового споживання поєднує ручне введення, CSV/JSON, фільтрацію, графік, детермінований прогноз і багатосторінковий PDF. Користувач може керувати вкладеннями об’єкта, переглядати документи, змінювати сенсорну візуалізацію та тему, досліджувати історію ресурсів. Код зберігає реактивну архітектуру, явні помилки й межі використання пам’яті."
+    },
+    {
+      "type": "p",
+      "text": "Фізична перевірка виявила справжній дефект EXIF-орієнтації; його усунуто без переписування оригінального фото та доповнено регресіями. Для остаточного джерела є 54/54 JVM-сценарії в кожному flavor, проходження 29 звичайних Android-сценаріїв і вісім збережених спеціальних; поточне об’єднане покриття становить 94,68% рядків та 71,45% гілок. Підписані оптимізовані APK/AAB перевірено, основні сценарії standardRelease виконано на Galaxy A54."
+    },
+    {
+      "type": "p",
+      "text": "Результат готовий до незалежного фінального аудиту та підготовки подання з переліченими обмеженнями. Не заявляються машинне навчання, точність прогнозу, фізична надійність усіх OEM-таймерів або публікація в магазині. Найвища оцінка не проголошується автоматично: її підстава — перевірка вимог, якості реалізації, пояснень і доказів викладачем."
+    },
+    {
+      "type": "h1",
+      "text": "13 Джерела"
+    },
+    {
+      "type": "p",
+      "text": "[1] Методичні вказівки PW_06 RPZMP.pdf з дисципліни «Розробка програмного забезпечення мобільних пристроїв». 278 с. Завдання: с. 15–16, 27–29, 39–40, 51–52, 63–64, 74–75, 85–86; варіант — с. 278."
+    },
+    {
+      "type": "p",
+      "text": "[2] Android Developers. Value-based animations. https://developer.android.com/develop/ui/compose/animation/value-based (дата звернення 02.12.2026)."
+    },
+    {
+      "type": "p",
+      "text": "[3] Android Developers. Access documents and other files from shared storage. https://developer.android.com/training/data-storage/shared/documents-files (02.12.2026)."
+    },
+    {
+      "type": "p",
+      "text": "[4] Android Developers. PdfDocument API reference. https://developer.android.com/reference/android/graphics/pdf/PdfDocument (02.12.2026)."
+    },
+    {
+      "type": "p",
+      "text": "[5] Android Developers. ExifInterface API reference. https://developer.android.com/reference/androidx/exifinterface/media/ExifInterface (02.12.2026)."
+    },
+    {
+      "type": "p",
+      "text": "[6] JaCoCo. Coverage Counters. https://www.jacoco.org/jacoco/trunk/doc/counters.html (02.12.2026)."
+    },
+    {
+      "type": "p",
+      "text": "[7] Android Developers. Sign your app. https://developer.android.com/studio/publish/app-signing (02.12.2026)."
+    },
+    {
+      "type": "p",
+      "text": "[8] Google Play Console Help. Add preview assets to showcase your app. https://support.google.com/googleplay/android-developer/answer/9866151 (02.12.2026)."
+    },
+    {
+      "type": "p",
+      "text": "[9] EnergyForecast PW06. Вихідний код e128692cbdacf1d1b43eef93d287f9682e370295; stage4-closure.md, implementation-plan.md, verification.md, сирі JUnit/JaCoCo/lint/signature reports та індекс Stage 4. Планований URL: https://github.com/Christ1naa/RPZMP/tree/feature/pw06/PW06; доступ після публікації ще перевіряється."
+    },
+    {
+      "type": "h1",
+      "text": "Додаток А Відповіді на контрольні питання"
+    },
+    {
+      "type": "p",
+      "text": "Перевірено 84 питання: по 12 на кожне заняття. Формулювання звірено з оригіналом на с. 16, 29, 40, 52, 64, 75, 86; нумерація всередині заняття збережена. Відповіді поєднують загальне пояснення й конкретну реалізацію EnergyForecast."
+    },
+    {
+      "type": "h2",
+      "text": "А.1 Заняття 21 Анімації та сенсори"
+    },
+    {
+      "type": "qa",
+      "question": "1. Що таке анімація в Jetpack Compose і для чого вона використовується?",
+      "answer": "Це плавна зміна властивості між станами, наприклад положення вектора або висоти стовпчика."
+    },
+    {
+      "type": "qa",
+      "question": "2. Які основні типи анімацій доступні в Compose?",
+      "answer": "animate*AsState для одного значення, Transition для кількох, Animatable для керованої послідовності, AnimatedVisibility і AnimatedContent для змін складу UI."
+    },
+    {
+      "type": "qa",
+      "question": "3. Що таке StateFlow і як він використовується для анімації?",
+      "answer": "Зберігає останній стан і повідомляє підписників про зміни. Compose читає його з урахуванням життєвого циклу та передає нове цільове значення анімації."
+    },
+    {
+      "type": "qa",
+      "question": "4. Чим LiveData відрізняється від StateFlow у контексті анімацій?",
+      "answer": "LiveData має спостерігачів, прив’язаних до Android Lifecycle. StateFlow належить до корутин і потребує керованої підписки, наприклад collectAsStateWithLifecycle."
+    },
+    {
+      "type": "qa",
+      "question": "5. Як реалізувати плавний перехід між старим і новим значенням числового параметра?",
+      "answer": "animateFloatAsState(targetValue) інтерполює значення після зміни цілі. tween задає тривалість, spring фізичну реакцію."
+    },
+    {
+      "type": "qa",
+      "question": "6. Що таке Transition і коли його варто застосовувати?",
+      "answer": "Transition пов’язує кілька анімацій з одним цільовим станом. У SensorVisuals стан VectorDisplay узгоджує X/Y двох векторів, прозорість і колір через один updateTransition; tween(150) задає короткий перехід. Дуга використовує вже анімовані координати."
+    },
+    {
+      "type": "qa",
+      "question": "7. Як анімувати зміни розміру компонента?",
+      "answer": "animateContentSize анімує зміну виміряного розміру вмісту. Для явної висоти або ширини використовують animateDpAsState."
+    },
+    {
+      "type": "qa",
+      "question": "8. Що таке динамічна візуалізація даних і чим вона відрізняється від статичної?",
+      "answer": "Перебудовує графік при нових вимірах або фільтрах, тоді як статична показує фіксований набір."
+    },
+    {
+      "type": "qa",
+      "question": "9. Які ефекти можна додавати до анімацій для підвищення інформативності UI?",
+      "answer": "Колір підкреслює вибір, прозорість показує недоступний датчик, переміщення показує величину й напрям."
+    },
+    {
+      "type": "qa",
+      "question": "10. Як забезпечити взаємодію користувача з анімованими компонентами?",
+      "answer": "Кнопки та обробники натискань змінюють стан вибору. Доступність забезпечують текстові підказки та семантика."
+    },
+    {
+      "type": "qa",
+      "question": "11. Яких принципів слід дотримуватися при використанні анімацій для графіків і дашбордів?",
+      "answer": "Спільна шкала, послідовні кольори, зрозумілі одиниці, короткі переходи та точні значення в підписах."
+    },
+    {
+      "type": "qa",
+      "question": "12. Як перевіряти коректність анімацій у Compose?",
+      "answer": "Перевіряти початковий і кінцевий стани, відсутність даних та швидкі зміни. У Compose UI-тесті можна керувати mainClock."
+    },
+    {
+      "type": "h2",
+      "text": "А.2 Заняття 22 CSV і JSON"
+    },
+    {
+      "type": "qa",
+      "question": "1. Що таке CSV-файл і де його зазвичай використовують?",
+      "answer": "Текстовий формат табличних даних із роздільником. Застосовується для обміну між електронними таблицями й системами обліку."
+    },
+    {
+      "type": "qa",
+      "question": "2. Що таке JSON і які його основні переваги?",
+      "answer": "Текстовий формат масивів, об’єктів і примітивів. Зручний для структурованих даних і версіонування схеми."
+    },
+    {
+      "type": "qa",
+      "question": "3. Чим відрізняється CSV від JSON?",
+      "answer": "CSV задає плоскі рядки, JSON підтримує типи й вкладення. Обидва можуть переносити ту саму енергетичну історію."
+    },
+    {
+      "type": "qa",
+      "question": "4. Як відбувається читання CSV у Kotlin/Android?",
+      "answer": "Потік URI читається ContentResolver у фоновій корутині. ReadingFiles перевіряє UTF-8, межу 8 МіБ, заголовок та CSV-поля з лапками. Простий split(\",\") не підходить для назв із комами; некоректні дати й числа відхиляються до заміни історії."
+    },
+    {
+      "type": "qa",
+      "question": "5. Як записати дані у CSV-файл?",
+      "answer": "Записують заголовок і рядки в заданому порядку, екранують лапки, для числа використовують десяткову крапку."
+    },
+    {
+      "type": "qa",
+      "question": "6. Як десеріалізувати JSON у Kotlin?",
+      "answer": "Десеріалізація перетворює JSON на перевірені Kotlin-значення. У PW06 Json.parseToJsonElement читає version і readings, далі перевіряються ключі, типи, дата й kwh. Це явне структурне читання, а не автоматичне перетворення будь-якого JSON на EnergyReading."
+    },
+    {
+      "type": "qa",
+      "question": "7. Як серіалізувати об’єкт Kotlin у JSON?",
+      "answer": "Серіалізація перетворює модель на JSON. PW06 використовує buildJsonObject і putJsonArray, записуючи version=1 та поля building/date/kwh. Дата має ISO-формат, kwh — числовий тип. Результат зберігається у UTF-8 атомарною заміною."
+    },
+    {
+      "type": "qa",
+      "question": "8. Що таке StateFlow/LiveData у контексті роботи з файлами?",
+      "answer": "Публікують стан завантаження, дані чи помилку, щоб UI оновився після фонової операції."
+    },
+    {
+      "type": "qa",
+      "question": "9. Як обробляти помилки при роботі з файлами?",
+      "answer": "Окремо обробляють недоступний URI, помилку запису й неправильний вміст. Користувач бачить повідомлення."
+    },
+    {
+      "type": "qa",
+      "question": "10. Чому важливо перевіряти формат CSV/JSON перед обробкою?",
+      "answer": "Запобігає збереженню зіпсованих записів, конфліктам дат і неправильним підсумкам."
+    },
+    {
+      "type": "qa",
+      "question": "11. Як реалізувати фільтрацію даних після зчитування з файлу?",
+      "answer": "Порівнює об’єкт та дати з вибраним періодом включно з межами."
+    },
+    {
+      "type": "qa",
+      "question": "12. Як реалізувати сортування даних після зчитування?",
+      "answer": "Kotlin-компаратор упорядковує записи за датою або числовим значенням і має стабільні додаткові критерії."
+    },
+    {
+      "type": "h2",
+      "text": "А.3 Заняття 23 Фото й документи"
+    },
+    {
+      "type": "qa",
+      "question": "1. Які основні формати зображень підтримуються на Android для відображення у застосунку?",
+      "answer": "Поширені JPEG, PNG, WebP, GIF та інші залежно від API. PW06 імпортує JPEG, PNG і WebP."
+    },
+    {
+      "type": "qa",
+      "question": "2. Що таке внутрішнє та зовнішнє сховище на Android і в чому їхня різниця?",
+      "answer": "Внутрішні файли ізольовані пісочницею застосунку. Зовнішнє сховище не тотожне необмежено спільній папці: сучасний Android розрізняє app-specific і shared storage. PW06 утримує перевірені приватні копії, а вибір/експорт користувацьких документів виконує через SAF."
+    },
+    {
+      "type": "qa",
+      "question": "3. Як перевірити тип файлу перед його завантаженням у застосунок?",
+      "answer": "MIME і розширення є підказками, але не доказом формату. PW06 перевіряє декодування зображення, відкриття PDF і потрібну ZIP/XML-структуру DOCX, межі розміру й метадані. Зіпсований або замаскований файл відхиляється без знищення здорової колекції."
+    },
+    {
+      "type": "qa",
+      "question": "4. Які компоненти Jetpack Compose можна використовувати для відображення списку файлів?",
+      "answer": "Для великої колекції підходять LazyColumn і LazyVerticalGrid. PW06 показує список по вісім елементів на сторінку."
+    },
+    {
+      "type": "qa",
+      "question": "5. Що таке URI та як він використовується для доступу до файлів на Android?",
+      "answer": "Це ідентифікатор ресурсу у провайдера Android. Потік відкривається через ContentResolver."
+    },
+    {
+      "type": "qa",
+      "question": "6. Які дозволи потрібні для роботи з медіафайлами на Android?",
+      "answer": "Потреба в дозволах залежить від способу доступу та API. OpenDocument надає доступ до вибраного URI без загального читання галереї; для прямого MediaStore-доступу діють відповідні версійні дозволи. PW06 копіює вибраний файл у своє сховище, тому надалі не залежить від постійного URI-дозволу."
+    },
+    {
+      "type": "qa",
+      "question": "7. Як забезпечити безпечне зберігання документів у застосунку?",
+      "answer": "Приватний каталог, згенеровані імена каталогів, ліміт розміру, перевірка вмісту та атомарне переміщення."
+    },
+    {
+      "type": "qa",
+      "question": "8. Як відобразити зображення з URI у Jetpack Compose?",
+      "answer": "URI відкривається через ContentResolver; декодування виконується на IO з обмеженням розміру, результат Bitmap перетворюється на ImageBitmap для Image. У PW06 враховано всі EXIF-повороти/віддзеркалення після downsampling; незмінений оригінал залишається на диску."
+    },
+    {
+      "type": "qa",
+      "question": "9. Яким чином застосунок може відображати PDF-документи?",
+      "answer": "PdfRenderer відкриває сторінку й малює її в обмежений за розміром Bitmap. Сторінка закривається після рендеру."
+    },
+    {
+      "type": "qa",
+      "question": "10. Як оновлювати UI списку файлів після додавання нового елемента?",
+      "answer": "ViewModel оновлює потік після завершення копіювання, Compose повторно відображає список."
+    },
+    {
+      "type": "qa",
+      "question": "11. Чим відрізняється робота з медіафайлами на старих та нових версіях Android?",
+      "answer": "Старі сценарії часто використовували загальні дозволи на сховище. Сучасний Android обмежує доступ і пропонує SAF, Photo Picker та MediaStore."
+    },
+    {
+      "type": "qa",
+      "question": "12. Як забезпечити інтуїтивний користувацький досвід при роботі з фото та документами?",
+      "answer": "Показати тип, назву й дату, підтримати фільтр і сортування, надати перегляд та зрозумілу помилку."
+    },
+    {
+      "type": "h2",
+      "text": "А.4 Заняття 24 PDF-звіти"
+    },
+    {
+      "type": "qa",
+      "question": "1. Що таке PDF і для чого його використовують у мобільних застосунках для енергетичних об’єктів?",
+      "answer": "Формат зі сталою розкладкою для передачі таблиць і графіків про енергоспоживання."
+    },
+    {
+      "type": "qa",
+      "question": "2. Які основні компоненти PDF-документа можна генерувати програмно?",
+      "answer": "Заголовки, текст, таблиці, зображення, діаграми й колонтитули."
+    },
+    {
+      "type": "qa",
+      "question": "3. Як реалізується збереження PDF-файлу у внутрішньому сховищі Android-пристрою?",
+      "answer": "Запис у потік тимчасового файла в приватному каталозі, після успіху атомарна заміна поточної копії."
+    },
+    {
+      "type": "qa",
+      "question": "4. Які бібліотеки найчастіше використовуються для генерації PDF у Kotlin/Android?",
+      "answer": "Є платформний android.graphics.pdf.PdfDocument і сторонні бібліотеки з різними можливостями та ліцензіями. EnergyForecast використовує PdfDocument, Canvas, Paint і StaticLayout; сторонній PDF-двигун для генерації не додано. PdfRenderer застосовується для перегляду, а не для створення PDF."
+    },
+    {
+      "type": "qa",
+      "question": "5. Як додати текстові таблиці до PDF-документа і забезпечити їх динамічне заповнення даними?",
+      "answer": "Цикл заповнює колонки з моделей записів. Заголовок повторюється, коли таблиця переходить на нову сторінку."
+    },
+    {
+      "type": "qa",
+      "question": "6. Які підходи існують для додавання графіків і діаграм у PDF-документи?",
+      "answer": "Малювання примітивами Canvas дає контроль над шкалою. Готове растрове зображення можна вставити, якщо це потрібно для складної графіки."
+    },
+    {
+      "type": "qa",
+      "question": "7. Як організувати багатосторінковий PDF і контролювати нумерацію сторінок?",
+      "answer": "Документ розбивають на сторінки з контрольованими межами, повторюваними заголовками та footer. У PW06 одна сторінка підсумку і ceil(n/30) сторінок таблиці, тому35 записів дають3 сторінки. Кожну сторінку завершують finishPage, а номер має вигляд «Сторінка i із N»."
+    },
+    {
+      "type": "qa",
+      "question": "8. Що таке асинхронна генерація PDF і які її переваги у мобільному застосунку?",
+      "answer": "Робота виконується поза UI-потоком. Інтерфейс залишається чутливим і показує прогрес операції."
+    },
+    {
+      "type": "qa",
+      "question": "9. Як забезпечити базовий захист PDF-файлу від несанкціонованого відкриття?",
+      "answer": "Внутрішнє сховище обмежує доступ до файла засобами Android. Парольне шифрування PDF потребує підтримки відповідного формату/бібліотеки й керування ключем; PdfDocument такого режиму не надає. PW06 не реалізує PDF-паролі і не видає приватне сховище за шифрування експортованої копії."
+    },
+    {
+      "type": "qa",
+      "question": "10. Які способи оптимізації пам’яті та ресурсів пристрою під час генерації великих PDF-документів?",
+      "answer": "Обмежують кількість елементів на сторінку, уникають великих Bitmap і пишуть результат у потік."
+    },
+    {
+      "type": "qa",
+      "question": "11. Як документувати код при роботі з PDF, щоб його було легко підтримувати?",
+      "answer": "Пояснюють координатну систему, правила пагінації, джерело показників і механізм збереження."
+    },
+    {
+      "type": "qa",
+      "question": "12. Які помилки найчастіше виникають при створенні PDF у мобільних застосунках і як їх уникати?",
+      "answer": "Порожня вибірка, обрізаний текст, переплутані одиниці або недоступний файл. Допомагають валідація й тести різних обсягів."
+    },
+    {
+      "type": "h2",
+      "text": "А.5 Заняття 25 Тестування"
+    },
+    {
+      "type": "qa",
+      "question": "1. Що таке Unit тест?",
+      "answer": "Перевіряє окрему функцію або клас на контрольованих вхідних даних."
+    },
+    {
+      "type": "qa",
+      "question": "2. Для чого використовуються UI-тести?",
+      "answer": "Перевіряють поведінку екрана після дій користувача та доступність потрібних елементів."
+    },
+    {
+      "type": "qa",
+      "question": "3. Яка основна мета юніт-тестів?",
+      "answer": "Виявити регресію логіки рано й показати очікувану поведінку на межах."
+    },
+    {
+      "type": "qa",
+      "question": "4. Що таке mocked?",
+      "answer": "Mock — керована підміна залежності з можливістю задати поведінку і перевірити взаємодії. Fake містить спрощену робочу реалізацію, stub повертає задані відповіді, а mocked data — підготовлені дані. У PW06 фіксовані енергетичні записи та fake sensor backend усувають випадковість реального обладнання."
+    },
+    {
+      "type": "qa",
+      "question": "5. Чим відрізняється інтеграційний тест від юніт-тесту?",
+      "answer": "Перевіряє взаємодію компонентів, наприклад збереження, повторне відкриття й читання файла."
+    },
+    {
+      "type": "qa",
+      "question": "6. Що таке тестовий сценарій у UI-тестах?",
+      "answer": "Послідовність кроків, наприклад ввести дані, натиснути «Додати» й перевірити підсумок."
+    },
+    {
+      "type": "qa",
+      "question": "7. Яку функцію виконують механізми верифікації (assertions) у тестових сценаріях?",
+      "answer": "Порівнюють фактичний результат з очікуваним і сигналізують, де саме сталась невдача. Наприклад, Compose-тест галереї вводить назву, перейменовує файл, очікує асинхронний preview й перевіряє типове фільтрування."
+    },
+    {
+      "type": "qa",
+      "question": "8. Що таке покриття коду (code coverage)?",
+      "answer": "Coverage вимірює виконані інструкції, гілки, методи та рядки в чітко заданій області. JaCoCo Combined для PW06 дає1725/1822 рядків і1284/1797 гілок. Дані JVM/Android об’єднано за probes без подвійного рахунку; високий відсоток не гарантує повноти assertions або фізичної сумісності."
+    },
+    {
+      "type": "qa",
+      "question": "9. Чому важливо автоматизувати тестування?",
+      "answer": "Дає відтворюваний запуск після змін і збирає результати без ручного повторення кроків."
+    },
+    {
+      "type": "qa",
+      "question": "10. Які тести слід виконувати першочергово при змінах коду?",
+      "answer": "Спочатку запускають регресії зміненого компонента і критичних залежних сценаріїв, потім ширший набір за ризиком. Для EXIF це декодер/галерея, JVM-регресії й оновлене покриття та release-збірка. Незмінні спеціальні notification-сценарії Stage3 не повторювали без потреби, а походження результатів зберегли."
+    },
+    {
+      "type": "qa",
+      "question": "11. Що таке фреймворк для тестування?",
+      "answer": "Надає правила запуску, тестові анотації й assertions. У PW06 використовуються JUnit і Compose UI Test."
+    },
+    {
+      "type": "qa",
+      "question": "12. Чим корисні звіти про тестування?",
+      "answer": "Фіксує кількість результатів, невдачі, область покриття й обмеження середовища."
+    },
+    {
+      "type": "h2",
+      "text": "А.6 Заняття 26 Моніторинг ресурсів"
+    },
+    {
+      "type": "qa",
+      "question": "1. Що таке моніторинг ресурсів пристрою?",
+      "answer": "Це періодичне отримання й аналіз показників процесу або пристрою. Треба зазначати обсяг виміру. PW06 показує CPU власного процесу, нормований на доступні логічні ядра, RAM усього пристрою та батарею; ці величини не є одним спільним відсотком."
+    },
+    {
+      "type": "qa",
+      "question": "2. Які основні ресурси можна відслідковувати на Android-пристрої?",
+      "answer": "CPU, RAM, батарея, сховище та мережа за доступними API. PW06 показує CPU свого процесу, RAM і батарею."
+    },
+    {
+      "type": "qa",
+      "question": "3. Для чого потрібно налаштування інтерфейсу користувача?",
+      "answer": "Допомагає адаптувати застосунок до освітлення, розміру екрана й уподобань користувача."
+    },
+    {
+      "type": "qa",
+      "question": "4. Які види тем підтримуються у застосунках Android?",
+      "answer": "Світла, темна або системна. MaterialTheme передає палітру всьому Compose-інтерфейсу. Вибір теми зберігається у SharedPreferences, системна тема повторює налаштування Android."
+    },
+    {
+      "type": "qa",
+      "question": "5. Що таке багатопоточність у контексті моніторингу ресурсів?",
+      "answer": "Збір метрик можна виконувати поза головним потоком, поки UI продовжує приймати введення."
+    },
+    {
+      "type": "qa",
+      "question": "6. Які методи оновлення UI використовуються при асинхронній обробці даних?",
+      "answer": "Flow передає стан із ViewModel, collectAsStateWithLifecycle керує підпискою в Compose."
+    },
+    {
+      "type": "qa",
+      "question": "7. Чому важливо оптимізувати оновлення показників ресурсів?",
+      "answer": "Зайві оновлення витрачають CPU, пам’ять і батарею та можуть погіршити кадри. PW06 збирає приблизно раз на2с, зберігає максимум60 замірів і зупиняє потік без спостерігачів через WhileSubscribed(0,0). IO виконується поза UI-потоком; сесійна історія не росте безмежно."
+    },
+    {
+      "type": "qa",
+      "question": "8. Як можна візуально відобразити стан ресурсів?",
+      "answer": "Картки з поточним значенням і лінійний графік історії. Колір виділяє критичний стан."
+    },
+    {
+      "type": "qa",
+      "question": "9. Що таке адаптивний інтерфейс?",
+      "answer": "На вузькому екрані картки йдуть стовпчиком, на широкому можуть розміщуватися поруч."
+    },
+    {
+      "type": "qa",
+      "question": "10. Які переваги використання користувацьких компонентів UI?",
+      "answer": "Дають контроль над геометрією, семантикою й палітрою, зберігаючи сталі шкали."
+    },
+    {
+      "type": "qa",
+      "question": "11. Що таке асинхронне оновлення даних у Compose?",
+      "answer": "UI спостерігає потік стану, що оновлюється у фоновій корутині."
+    },
+    {
+      "type": "qa",
+      "question": "12. Чому важлива перевірка стабільності при моніторингу ресурсів?",
+      "answer": "Потрібно перевірити недоступні метрики, вихід з екрана, повторну підписку та обмеження історії."
+    },
+    {
+      "type": "h2",
+      "text": "А.7 Заняття 27 Підготовка до релізу"
+    },
+    {
+      "type": "qa",
+      "question": "1. Що таке APK та App Bundle?",
+      "answer": "APK можна встановити на Android. AAB містить ресурси для генерації оптимізованих APK платформою доставки. APK перевірено на фізичному пристрої; standard AAB пройшов bundletool validate, але не публікувався."
+    },
+    {
+      "type": "qa",
+      "question": "2. Для чого потрібне підписання APK?",
+      "answer": "Перевіряє цілісність та ідентичність підписувача. Android використовує його для встановлення сумісних оновлень."
+    },
+    {
+      "type": "qa",
+      "question": "3. Що таке release build?",
+      "answer": "Варіант для доставки користувачу з налаштованим підписом, версією й оптимізацією."
+    },
+    {
+      "type": "qa",
+      "question": "4. Яка роль proguard або R8 у збірці?",
+      "answer": "R8 видаляє невикористаний байткод, оптимізує й обфускує символи, застосовуючи сумісні правила ProGuard. Resource shrinking окремо усуває непотрібні ресурси. У PW06 увімкнено обидві опції, збережено mapping і перевірено оптимізований APK на A54; це не гарантує приховування секретів усередині APK."
+    },
+    {
+      "type": "qa",
+      "question": "5. Що таке build flavor?",
+      "answer": "Різновид продукту зі своїм ідентифікатором, ресурсами або конфігурацією. PW06 має standard і demo."
+    },
+    {
+      "type": "qa",
+      "question": "6. Які основні вимоги до іконки та скріншотів у Google Play?",
+      "answer": "На дату перевірки іконка Play — PNG512×512 до1024КБ; feature graphic —1024×500. Для телефона приймаються2–8 реальних PNG/JPEG-скриншотів із допустимими розмірами; чинні деталі перевіряються в Play Console Help перед поданням. PW06 має підготовлені активи, але фінальний store-export і публікація не виконані."
+    },
+    {
+      "type": "qa",
+      "question": "7. Що таке versionCode і versionName?",
+      "answer": "versionCode слугує числовим порядком оновлень. versionName відображається користувачу."
+    },
+    {
+      "type": "qa",
+      "question": "8. Для чого потрібна Google Play Console?",
+      "answer": "Play Console керує лістингом, треками, версіями, політиками й розповсюдженням. Локально перевірений підпис/AAB не означає наявності публічної сторінки. Для PW06 підготовлено чернетки; потрібні owner contact/privacy/App Content і остаточна перевірка перед будь-яким завантаженням."
+    },
+    {
+      "type": "qa",
+      "question": "9. Що таке internal, closed та open testing у Play Market?",
+      "answer": "Internal доступний невеликій команді, closed обмеженій групі, open відкритий для ширшого тестування в межах умов треку."
+    },
+    {
+      "type": "qa",
+      "question": "10. Що потрібно враховувати при підготовці опису застосунку для Play Market?",
+      "answer": "Назвати призначення й фактичні функції, підібрати локалізовані скриншоти запущеного застосунку та перевірити вимоги Play."
+    },
+    {
+      "type": "qa",
+      "question": "11. Для чого потрібний захист від зворотного проєктування коду перед релізом?",
+      "answer": "Ускладнює читання байткоду й допомагає зменшити розмір. Секрети потрібно тримати поза APK."
+    },
+    {
+      "type": "qa",
+      "question": "12. Які ключові кроки включає презентація проєкту?",
+      "answer": "Пояснити задачу й індивідуальний варіант, показати архітектуру/потоки даних, продемонструвати критичні сценарії, подати тести та межі покриття, підтвердити підписаний реліз і назвати обмеження. У PW06 статичні рисунки доповнює оригінальне відео фізичних сенсорів; усі матеріали відповідають перевіреному джерелу."
+    },
+    {
+      "type": "h1",
+      "text": "Додаток Б Аналітичний PDF із фізичного пристрою"
+    },
+    {
+      "type": "p",
+      "text": "Нижче наведено рендери всіх трьох сторінок реального stage4-analytical-report.pdf, створеного EnergyForecast на A54. Це відтворення збереженого PDF, а не реконструкція екрана чи новий академічний розрахунок. SHA-256 оригіналу: 61bd577c499eb1d855f135556960d86355c038a6af1339585ab7a6cfbe3cc77e."
+    },
+    {
+      "type": "wideImage",
+      "image": {
+        "figure": 27,
+        "file": "evidence/academic/analytical-pdf-page-1.png",
+        "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/analytical-pdf-page-1.png",
+        "caption": "Сторінка 1 з 3 фактичного аналітичного PDF Корпусу А",
+        "sha256": "521133507503725a38ad69b62a94a262cbc5f6cc9664729826ada2874e644066",
+        "kind": "generatedPdfPage"
+      }
+    },
+    {
+      "type": "wideImage",
+      "image": {
+        "figure": 28,
+        "file": "evidence/academic/analytical-pdf-page-2.png",
+        "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/analytical-pdf-page-2.png",
+        "caption": "Сторінка 2 з 3 фактичного аналітичного PDF Корпусу А",
+        "sha256": "5aef5335154cc913a1700aabf7292b4555184daac771e7e9e725ff57879e8a46",
+        "kind": "generatedPdfPage"
+      }
+    },
+    {
+      "type": "wideImage",
+      "image": {
+        "figure": 29,
+        "file": "evidence/academic/analytical-pdf-page-3.png",
+        "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/analytical-pdf-page-3.png",
+        "caption": "Сторінка 3 з 3 фактичного аналітичного PDF Корпусу А",
+        "sha256": "f8987a647db5730d6e27adfc3341066f6979fb574e8974dccca193173a1eb5b6",
+        "kind": "generatedPdfPage"
+      }
+    }
+  ],
+  "qa": [
+    {
+      "lesson": 21,
+      "page": 16,
+      "title": "Анімації та сенсори",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Що таке анімація в Jetpack Compose і для чого вона використовується?",
+          "answer": "Це плавна зміна властивості між станами, наприклад положення вектора або висоти стовпчика."
+        },
+        {
+          "number": 2,
+          "question": "Які основні типи анімацій доступні в Compose?",
+          "answer": "animate*AsState для одного значення, Transition для кількох, Animatable для керованої послідовності, AnimatedVisibility і AnimatedContent для змін складу UI."
+        },
+        {
+          "number": 3,
+          "question": "Що таке StateFlow і як він використовується для анімації?",
+          "answer": "Зберігає останній стан і повідомляє підписників про зміни. Compose читає його з урахуванням життєвого циклу та передає нове цільове значення анімації."
+        },
+        {
+          "number": 4,
+          "question": "Чим LiveData відрізняється від StateFlow у контексті анімацій?",
+          "answer": "LiveData має спостерігачів, прив’язаних до Android Lifecycle. StateFlow належить до корутин і потребує керованої підписки, наприклад collectAsStateWithLifecycle."
+        },
+        {
+          "number": 5,
+          "question": "Як реалізувати плавний перехід між старим і новим значенням числового параметра?",
+          "answer": "animateFloatAsState(targetValue) інтерполює значення після зміни цілі. tween задає тривалість, spring фізичну реакцію."
+        },
+        {
+          "number": 6,
+          "question": "Що таке Transition і коли його варто застосовувати?",
+          "answer": "Transition пов’язує кілька анімацій з одним цільовим станом. У SensorVisuals стан VectorDisplay узгоджує X/Y двох векторів, прозорість і колір через один updateTransition; tween(150) задає короткий перехід. Дуга використовує вже анімовані координати."
+        },
+        {
+          "number": 7,
+          "question": "Як анімувати зміни розміру компонента?",
+          "answer": "animateContentSize анімує зміну виміряного розміру вмісту. Для явної висоти або ширини використовують animateDpAsState."
+        },
+        {
+          "number": 8,
+          "question": "Що таке динамічна візуалізація даних і чим вона відрізняється від статичної?",
+          "answer": "Перебудовує графік при нових вимірах або фільтрах, тоді як статична показує фіксований набір."
+        },
+        {
+          "number": 9,
+          "question": "Які ефекти можна додавати до анімацій для підвищення інформативності UI?",
+          "answer": "Колір підкреслює вибір, прозорість показує недоступний датчик, переміщення показує величину й напрям."
+        },
+        {
+          "number": 10,
+          "question": "Як забезпечити взаємодію користувача з анімованими компонентами?",
+          "answer": "Кнопки та обробники натискань змінюють стан вибору. Доступність забезпечують текстові підказки та семантика."
+        },
+        {
+          "number": 11,
+          "question": "Яких принципів слід дотримуватися при використанні анімацій для графіків і дашбордів?",
+          "answer": "Спільна шкала, послідовні кольори, зрозумілі одиниці, короткі переходи та точні значення в підписах."
+        },
+        {
+          "number": 12,
+          "question": "Як перевіряти коректність анімацій у Compose?",
+          "answer": "Перевіряти початковий і кінцевий стани, відсутність даних та швидкі зміни. У Compose UI-тесті можна керувати mainClock."
+        }
+      ]
+    },
+    {
+      "lesson": 22,
+      "page": 29,
+      "title": "CSV і JSON",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Що таке CSV-файл і де його зазвичай використовують?",
+          "answer": "Текстовий формат табличних даних із роздільником. Застосовується для обміну між електронними таблицями й системами обліку."
+        },
+        {
+          "number": 2,
+          "question": "Що таке JSON і які його основні переваги?",
+          "answer": "Текстовий формат масивів, об’єктів і примітивів. Зручний для структурованих даних і версіонування схеми."
+        },
+        {
+          "number": 3,
+          "question": "Чим відрізняється CSV від JSON?",
+          "answer": "CSV задає плоскі рядки, JSON підтримує типи й вкладення. Обидва можуть переносити ту саму енергетичну історію."
+        },
+        {
+          "number": 4,
+          "question": "Як відбувається читання CSV у Kotlin/Android?",
+          "answer": "Потік URI читається ContentResolver у фоновій корутині. ReadingFiles перевіряє UTF-8, межу 8 МіБ, заголовок та CSV-поля з лапками. Простий split(\",\") не підходить для назв із комами; некоректні дати й числа відхиляються до заміни історії."
+        },
+        {
+          "number": 5,
+          "question": "Як записати дані у CSV-файл?",
+          "answer": "Записують заголовок і рядки в заданому порядку, екранують лапки, для числа використовують десяткову крапку."
+        },
+        {
+          "number": 6,
+          "question": "Як десеріалізувати JSON у Kotlin?",
+          "answer": "Десеріалізація перетворює JSON на перевірені Kotlin-значення. У PW06 Json.parseToJsonElement читає version і readings, далі перевіряються ключі, типи, дата й kwh. Це явне структурне читання, а не автоматичне перетворення будь-якого JSON на EnergyReading."
+        },
+        {
+          "number": 7,
+          "question": "Як серіалізувати об’єкт Kotlin у JSON?",
+          "answer": "Серіалізація перетворює модель на JSON. PW06 використовує buildJsonObject і putJsonArray, записуючи version=1 та поля building/date/kwh. Дата має ISO-формат, kwh — числовий тип. Результат зберігається у UTF-8 атомарною заміною."
+        },
+        {
+          "number": 8,
+          "question": "Що таке StateFlow/LiveData у контексті роботи з файлами?",
+          "answer": "Публікують стан завантаження, дані чи помилку, щоб UI оновився після фонової операції."
+        },
+        {
+          "number": 9,
+          "question": "Як обробляти помилки при роботі з файлами?",
+          "answer": "Окремо обробляють недоступний URI, помилку запису й неправильний вміст. Користувач бачить повідомлення."
+        },
+        {
+          "number": 10,
+          "question": "Чому важливо перевіряти формат CSV/JSON перед обробкою?",
+          "answer": "Запобігає збереженню зіпсованих записів, конфліктам дат і неправильним підсумкам."
+        },
+        {
+          "number": 11,
+          "question": "Як реалізувати фільтрацію даних після зчитування з файлу?",
+          "answer": "Порівнює об’єкт та дати з вибраним періодом включно з межами."
+        },
+        {
+          "number": 12,
+          "question": "Як реалізувати сортування даних після зчитування?",
+          "answer": "Kotlin-компаратор упорядковує записи за датою або числовим значенням і має стабільні додаткові критерії."
+        }
+      ]
+    },
+    {
+      "lesson": 23,
+      "page": 40,
+      "title": "Фото й документи",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Які основні формати зображень підтримуються на Android для відображення у застосунку?",
+          "answer": "Поширені JPEG, PNG, WebP, GIF та інші залежно від API. PW06 імпортує JPEG, PNG і WebP."
+        },
+        {
+          "number": 2,
+          "question": "Що таке внутрішнє та зовнішнє сховище на Android і в чому їхня різниця?",
+          "answer": "Внутрішні файли ізольовані пісочницею застосунку. Зовнішнє сховище не тотожне необмежено спільній папці: сучасний Android розрізняє app-specific і shared storage. PW06 утримує перевірені приватні копії, а вибір/експорт користувацьких документів виконує через SAF."
+        },
+        {
+          "number": 3,
+          "question": "Як перевірити тип файлу перед його завантаженням у застосунок?",
+          "answer": "MIME і розширення є підказками, але не доказом формату. PW06 перевіряє декодування зображення, відкриття PDF і потрібну ZIP/XML-структуру DOCX, межі розміру й метадані. Зіпсований або замаскований файл відхиляється без знищення здорової колекції."
+        },
+        {
+          "number": 4,
+          "question": "Які компоненти Jetpack Compose можна використовувати для відображення списку файлів?",
+          "answer": "Для великої колекції підходять LazyColumn і LazyVerticalGrid. PW06 показує список по вісім елементів на сторінку."
+        },
+        {
+          "number": 5,
+          "question": "Що таке URI та як він використовується для доступу до файлів на Android?",
+          "answer": "Це ідентифікатор ресурсу у провайдера Android. Потік відкривається через ContentResolver."
+        },
+        {
+          "number": 6,
+          "question": "Які дозволи потрібні для роботи з медіафайлами на Android?",
+          "answer": "Потреба в дозволах залежить від способу доступу та API. OpenDocument надає доступ до вибраного URI без загального читання галереї; для прямого MediaStore-доступу діють відповідні версійні дозволи. PW06 копіює вибраний файл у своє сховище, тому надалі не залежить від постійного URI-дозволу."
+        },
+        {
+          "number": 7,
+          "question": "Як забезпечити безпечне зберігання документів у застосунку?",
+          "answer": "Приватний каталог, згенеровані імена каталогів, ліміт розміру, перевірка вмісту та атомарне переміщення."
+        },
+        {
+          "number": 8,
+          "question": "Як відобразити зображення з URI у Jetpack Compose?",
+          "answer": "URI відкривається через ContentResolver; декодування виконується на IO з обмеженням розміру, результат Bitmap перетворюється на ImageBitmap для Image. У PW06 враховано всі EXIF-повороти/віддзеркалення після downsampling; незмінений оригінал залишається на диску."
+        },
+        {
+          "number": 9,
+          "question": "Яким чином застосунок може відображати PDF-документи?",
+          "answer": "PdfRenderer відкриває сторінку й малює її в обмежений за розміром Bitmap. Сторінка закривається після рендеру."
+        },
+        {
+          "number": 10,
+          "question": "Як оновлювати UI списку файлів після додавання нового елемента?",
+          "answer": "ViewModel оновлює потік після завершення копіювання, Compose повторно відображає список."
+        },
+        {
+          "number": 11,
+          "question": "Чим відрізняється робота з медіафайлами на старих та нових версіях Android?",
+          "answer": "Старі сценарії часто використовували загальні дозволи на сховище. Сучасний Android обмежує доступ і пропонує SAF, Photo Picker та MediaStore."
+        },
+        {
+          "number": 12,
+          "question": "Як забезпечити інтуїтивний користувацький досвід при роботі з фото та документами?",
+          "answer": "Показати тип, назву й дату, підтримати фільтр і сортування, надати перегляд та зрозумілу помилку."
+        }
+      ]
+    },
+    {
+      "lesson": 24,
+      "page": 52,
+      "title": "PDF-звіти",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Що таке PDF і для чого його використовують у мобільних застосунках для енергетичних об’єктів?",
+          "answer": "Формат зі сталою розкладкою для передачі таблиць і графіків про енергоспоживання."
+        },
+        {
+          "number": 2,
+          "question": "Які основні компоненти PDF-документа можна генерувати програмно?",
+          "answer": "Заголовки, текст, таблиці, зображення, діаграми й колонтитули."
+        },
+        {
+          "number": 3,
+          "question": "Як реалізується збереження PDF-файлу у внутрішньому сховищі Android-пристрою?",
+          "answer": "Запис у потік тимчасового файла в приватному каталозі, після успіху атомарна заміна поточної копії."
+        },
+        {
+          "number": 4,
+          "question": "Які бібліотеки найчастіше використовуються для генерації PDF у Kotlin/Android?",
+          "answer": "Є платформний android.graphics.pdf.PdfDocument і сторонні бібліотеки з різними можливостями та ліцензіями. EnergyForecast використовує PdfDocument, Canvas, Paint і StaticLayout; сторонній PDF-двигун для генерації не додано. PdfRenderer застосовується для перегляду, а не для створення PDF."
+        },
+        {
+          "number": 5,
+          "question": "Як додати текстові таблиці до PDF-документа і забезпечити їх динамічне заповнення даними?",
+          "answer": "Цикл заповнює колонки з моделей записів. Заголовок повторюється, коли таблиця переходить на нову сторінку."
+        },
+        {
+          "number": 6,
+          "question": "Які підходи існують для додавання графіків і діаграм у PDF-документи?",
+          "answer": "Малювання примітивами Canvas дає контроль над шкалою. Готове растрове зображення можна вставити, якщо це потрібно для складної графіки."
+        },
+        {
+          "number": 7,
+          "question": "Як організувати багатосторінковий PDF і контролювати нумерацію сторінок?",
+          "answer": "Документ розбивають на сторінки з контрольованими межами, повторюваними заголовками та footer. У PW06 одна сторінка підсумку і ceil(n/30) сторінок таблиці, тому35 записів дають3 сторінки. Кожну сторінку завершують finishPage, а номер має вигляд «Сторінка i із N»."
+        },
+        {
+          "number": 8,
+          "question": "Що таке асинхронна генерація PDF і які її переваги у мобільному застосунку?",
+          "answer": "Робота виконується поза UI-потоком. Інтерфейс залишається чутливим і показує прогрес операції."
+        },
+        {
+          "number": 9,
+          "question": "Як забезпечити базовий захист PDF-файлу від несанкціонованого відкриття?",
+          "answer": "Внутрішнє сховище обмежує доступ до файла засобами Android. Парольне шифрування PDF потребує підтримки відповідного формату/бібліотеки й керування ключем; PdfDocument такого режиму не надає. PW06 не реалізує PDF-паролі і не видає приватне сховище за шифрування експортованої копії."
+        },
+        {
+          "number": 10,
+          "question": "Які способи оптимізації пам’яті та ресурсів пристрою під час генерації великих PDF-документів?",
+          "answer": "Обмежують кількість елементів на сторінку, уникають великих Bitmap і пишуть результат у потік."
+        },
+        {
+          "number": 11,
+          "question": "Як документувати код при роботі з PDF, щоб його було легко підтримувати?",
+          "answer": "Пояснюють координатну систему, правила пагінації, джерело показників і механізм збереження."
+        },
+        {
+          "number": 12,
+          "question": "Які помилки найчастіше виникають при створенні PDF у мобільних застосунках і як їх уникати?",
+          "answer": "Порожня вибірка, обрізаний текст, переплутані одиниці або недоступний файл. Допомагають валідація й тести різних обсягів."
+        }
+      ]
+    },
+    {
+      "lesson": 25,
+      "page": 64,
+      "title": "Тестування",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Що таке Unit тест?",
+          "answer": "Перевіряє окрему функцію або клас на контрольованих вхідних даних."
+        },
+        {
+          "number": 2,
+          "question": "Для чого використовуються UI-тести?",
+          "answer": "Перевіряють поведінку екрана після дій користувача та доступність потрібних елементів."
+        },
+        {
+          "number": 3,
+          "question": "Яка основна мета юніт-тестів?",
+          "answer": "Виявити регресію логіки рано й показати очікувану поведінку на межах."
+        },
+        {
+          "number": 4,
+          "question": "Що таке mocked?",
+          "answer": "Mock — керована підміна залежності з можливістю задати поведінку і перевірити взаємодії. Fake містить спрощену робочу реалізацію, stub повертає задані відповіді, а mocked data — підготовлені дані. У PW06 фіксовані енергетичні записи та fake sensor backend усувають випадковість реального обладнання."
+        },
+        {
+          "number": 5,
+          "question": "Чим відрізняється інтеграційний тест від юніт-тесту?",
+          "answer": "Перевіряє взаємодію компонентів, наприклад збереження, повторне відкриття й читання файла."
+        },
+        {
+          "number": 6,
+          "question": "Що таке тестовий сценарій у UI-тестах?",
+          "answer": "Послідовність кроків, наприклад ввести дані, натиснути «Додати» й перевірити підсумок."
+        },
+        {
+          "number": 7,
+          "question": "Яку функцію виконують механізми верифікації (assertions) у тестових сценаріях?",
+          "answer": "Порівнюють фактичний результат з очікуваним і сигналізують, де саме сталась невдача. Наприклад, Compose-тест галереї вводить назву, перейменовує файл, очікує асинхронний preview й перевіряє типове фільтрування."
+        },
+        {
+          "number": 8,
+          "question": "Що таке покриття коду (code coverage)?",
+          "answer": "Coverage вимірює виконані інструкції, гілки, методи та рядки в чітко заданій області. JaCoCo Combined для PW06 дає1725/1822 рядків і1284/1797 гілок. Дані JVM/Android об’єднано за probes без подвійного рахунку; високий відсоток не гарантує повноти assertions або фізичної сумісності."
+        },
+        {
+          "number": 9,
+          "question": "Чому важливо автоматизувати тестування?",
+          "answer": "Дає відтворюваний запуск після змін і збирає результати без ручного повторення кроків."
+        },
+        {
+          "number": 10,
+          "question": "Які тести слід виконувати першочергово при змінах коду?",
+          "answer": "Спочатку запускають регресії зміненого компонента і критичних залежних сценаріїв, потім ширший набір за ризиком. Для EXIF це декодер/галерея, JVM-регресії й оновлене покриття та release-збірка. Незмінні спеціальні notification-сценарії Stage3 не повторювали без потреби, а походження результатів зберегли."
+        },
+        {
+          "number": 11,
+          "question": "Що таке фреймворк для тестування?",
+          "answer": "Надає правила запуску, тестові анотації й assertions. У PW06 використовуються JUnit і Compose UI Test."
+        },
+        {
+          "number": 12,
+          "question": "Чим корисні звіти про тестування?",
+          "answer": "Фіксує кількість результатів, невдачі, область покриття й обмеження середовища."
+        }
+      ]
+    },
+    {
+      "lesson": 26,
+      "page": 75,
+      "title": "Моніторинг ресурсів",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Що таке моніторинг ресурсів пристрою?",
+          "answer": "Це періодичне отримання й аналіз показників процесу або пристрою. Треба зазначати обсяг виміру. PW06 показує CPU власного процесу, нормований на доступні логічні ядра, RAM усього пристрою та батарею; ці величини не є одним спільним відсотком."
+        },
+        {
+          "number": 2,
+          "question": "Які основні ресурси можна відслідковувати на Android-пристрої?",
+          "answer": "CPU, RAM, батарея, сховище та мережа за доступними API. PW06 показує CPU свого процесу, RAM і батарею."
+        },
+        {
+          "number": 3,
+          "question": "Для чого потрібно налаштування інтерфейсу користувача?",
+          "answer": "Допомагає адаптувати застосунок до освітлення, розміру екрана й уподобань користувача."
+        },
+        {
+          "number": 4,
+          "question": "Які види тем підтримуються у застосунках Android?",
+          "answer": "Світла, темна або системна. MaterialTheme передає палітру всьому Compose-інтерфейсу. Вибір теми зберігається у SharedPreferences, системна тема повторює налаштування Android."
+        },
+        {
+          "number": 5,
+          "question": "Що таке багатопоточність у контексті моніторингу ресурсів?",
+          "answer": "Збір метрик можна виконувати поза головним потоком, поки UI продовжує приймати введення."
+        },
+        {
+          "number": 6,
+          "question": "Які методи оновлення UI використовуються при асинхронній обробці даних?",
+          "answer": "Flow передає стан із ViewModel, collectAsStateWithLifecycle керує підпискою в Compose."
+        },
+        {
+          "number": 7,
+          "question": "Чому важливо оптимізувати оновлення показників ресурсів?",
+          "answer": "Зайві оновлення витрачають CPU, пам’ять і батарею та можуть погіршити кадри. PW06 збирає приблизно раз на2с, зберігає максимум60 замірів і зупиняє потік без спостерігачів через WhileSubscribed(0,0). IO виконується поза UI-потоком; сесійна історія не росте безмежно."
+        },
+        {
+          "number": 8,
+          "question": "Як можна візуально відобразити стан ресурсів?",
+          "answer": "Картки з поточним значенням і лінійний графік історії. Колір виділяє критичний стан."
+        },
+        {
+          "number": 9,
+          "question": "Що таке адаптивний інтерфейс?",
+          "answer": "На вузькому екрані картки йдуть стовпчиком, на широкому можуть розміщуватися поруч."
+        },
+        {
+          "number": 10,
+          "question": "Які переваги використання користувацьких компонентів UI?",
+          "answer": "Дають контроль над геометрією, семантикою й палітрою, зберігаючи сталі шкали."
+        },
+        {
+          "number": 11,
+          "question": "Що таке асинхронне оновлення даних у Compose?",
+          "answer": "UI спостерігає потік стану, що оновлюється у фоновій корутині."
+        },
+        {
+          "number": 12,
+          "question": "Чому важлива перевірка стабільності при моніторингу ресурсів?",
+          "answer": "Потрібно перевірити недоступні метрики, вихід з екрана, повторну підписку та обмеження історії."
+        }
+      ]
+    },
+    {
+      "lesson": 27,
+      "page": 86,
+      "title": "Підготовка до релізу",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Що таке APK та App Bundle?",
+          "answer": "APK можна встановити на Android. AAB містить ресурси для генерації оптимізованих APK платформою доставки. APK перевірено на фізичному пристрої; standard AAB пройшов bundletool validate, але не публікувався."
+        },
+        {
+          "number": 2,
+          "question": "Для чого потрібне підписання APK?",
+          "answer": "Перевіряє цілісність та ідентичність підписувача. Android використовує його для встановлення сумісних оновлень."
+        },
+        {
+          "number": 3,
+          "question": "Що таке release build?",
+          "answer": "Варіант для доставки користувачу з налаштованим підписом, версією й оптимізацією."
+        },
+        {
+          "number": 4,
+          "question": "Яка роль proguard або R8 у збірці?",
+          "answer": "R8 видаляє невикористаний байткод, оптимізує й обфускує символи, застосовуючи сумісні правила ProGuard. Resource shrinking окремо усуває непотрібні ресурси. У PW06 увімкнено обидві опції, збережено mapping і перевірено оптимізований APK на A54; це не гарантує приховування секретів усередині APK."
+        },
+        {
+          "number": 5,
+          "question": "Що таке build flavor?",
+          "answer": "Різновид продукту зі своїм ідентифікатором, ресурсами або конфігурацією. PW06 має standard і demo."
+        },
+        {
+          "number": 6,
+          "question": "Які основні вимоги до іконки та скріншотів у Google Play?",
+          "answer": "На дату перевірки іконка Play — PNG512×512 до1024КБ; feature graphic —1024×500. Для телефона приймаються2–8 реальних PNG/JPEG-скриншотів із допустимими розмірами; чинні деталі перевіряються в Play Console Help перед поданням. PW06 має підготовлені активи, але фінальний store-export і публікація не виконані."
+        },
+        {
+          "number": 7,
+          "question": "Що таке versionCode і versionName?",
+          "answer": "versionCode слугує числовим порядком оновлень. versionName відображається користувачу."
+        },
+        {
+          "number": 8,
+          "question": "Для чого потрібна Google Play Console?",
+          "answer": "Play Console керує лістингом, треками, версіями, політиками й розповсюдженням. Локально перевірений підпис/AAB не означає наявності публічної сторінки. Для PW06 підготовлено чернетки; потрібні owner contact/privacy/App Content і остаточна перевірка перед будь-яким завантаженням."
+        },
+        {
+          "number": 9,
+          "question": "Що таке internal, closed та open testing у Play Market?",
+          "answer": "Internal доступний невеликій команді, closed обмеженій групі, open відкритий для ширшого тестування в межах умов треку."
+        },
+        {
+          "number": 10,
+          "question": "Що потрібно враховувати при підготовці опису застосунку для Play Market?",
+          "answer": "Назвати призначення й фактичні функції, підібрати локалізовані скриншоти запущеного застосунку та перевірити вимоги Play."
+        },
+        {
+          "number": 11,
+          "question": "Для чого потрібний захист від зворотного проєктування коду перед релізом?",
+          "answer": "Ускладнює читання байткоду й допомагає зменшити розмір. Секрети потрібно тримати поза APK."
+        },
+        {
+          "number": 12,
+          "question": "Які ключові кроки включає презентація проєкту?",
+          "answer": "Пояснити задачу й індивідуальний варіант, показати архітектуру/потоки даних, продемонструвати критичні сценарії, подати тести та межі покриття, підтвердити підписаний реліз і назвати обмеження. У PW06 статичні рисунки доповнює оригінальне відео фізичних сенсорів; усі матеріали відповідають перевіреному джерелу."
+        }
+      ]
+    }
+  ],
+  "listings": [
+    {
+      "type": "code",
+      "number": 1,
+      "caption": "Спільне джерело записів і реактивний зв’язок моделей",
+      "text": "                val readings: ReadingsViewModel = viewModel()\n                val history by readings.state.collectAsStateWithLifecycle()\n                LaunchedEffect(history.all, history.ready) { model.updateReadings(history.all, history.ready) }\n                val dashboard: DashboardViewModel = viewModel()\n                val state by model.state.collectAsStateWithLifecycle()\n                val style by dashboard.state.collectAsStateWithLifecycle()",
+      "file": "MainActivity.kt",
+      "lineStart": 67,
+      "lineEnd": 72,
+      "sha256": "c4725cd2c24de9fd984643c82201da9d35672421d646139a704f0e523114a384"
+    },
+    {
+      "type": "code",
+      "number": 2,
+      "caption": "Обчислення прогнозу за спостережуваними добовими записами",
+      "text": "    fun calculate(readings: List<EnergyReading>, hours: Int): DailyForecast? {\n        require(hours in 1..8760)\n        require(readings.map { it.building }.distinct().size <= 1) { \"Прогноз потребує одного об’єкта.\" }\n        require(readings.distinctBy { it.key }.size == readings.size) { \"Повторна дата показника.\" }\n        if (readings.size < 2) return null\n        val mean = readings.sumOf { it.kwh / readings.size }\n        return DailyForecast(readings.size, readings.minOf { it.date }, readings.maxOf { it.date },\n            mean, mean * (hours / 24.0))\n    }",
+      "file": "domain/DailyEnergyForecast.kt",
+      "lineStart": 14,
+      "lineEnd": 22,
+      "sha256": "139b356699197ae2f7ac2c36da0dfe2567533e815f54a8ca391e077c4663a796"
+    },
+    {
+      "type": "code",
+      "number": 3,
+      "caption": "Спільний перехід координат сенсорних векторів",
+      "text": "    val motion = updateTransition(VectorDisplay(av, gv, accel != null, gyro != null, style.alternate, focus, dark), label = \"sensor dashboard\")\n    val ax = motion.animateFloat({ tween(150) }, label = \"accelX\") { it.accel.first }\n    val ay = motion.animateFloat({ tween(150) }, label = \"accelY\") { it.accel.second }\n    val gx = motion.animateFloat({ tween(150) }, label = \"gyroX\") { it.gyro.first }\n    val gy = motion.animateFloat({ tween(150) }, label = \"gyroY\") { it.gyro.second }",
+      "file": "ui/SensorVisuals.kt",
+      "lineStart": 56,
+      "lineEnd": 60,
+      "sha256": "7af071e55599e7f867769b6b26f8789603d315c0c2fa23e3c00a81e98f870bbc"
+    },
+    {
+      "type": "code",
+      "number": 4,
+      "caption": "Об’єднання імпорту без прихованого перезапису конфліктів",
+      "text": "    fun merge(existing: List<EnergyReading>, incoming: List<EnergyReading>): List<EnergyReading> {\n        val merged = existing.associateByTo(linkedMapOf()) { it.key }\n        for (row in incoming) {\n            val saved = merged[row.key]\n            require(saved == null || saved.kwh == row.kwh) {\n                \"Різні показники для «${row.building}» за ${row.date}. Імпорт скасовано.\"\n            }\n            merged.putIfAbsent(row.key, row)\n        }\n        require(merged.size <= MAX_READINGS) { \"Максимум $MAX_READINGS записів.\" }\n        return merged.values.toList()\n    }",
+      "file": "data/ReadingFiles.kt",
+      "lineStart": 79,
+      "lineEnd": 91,
+      "sha256": "bc1cad24fd9a7f1eafdb4ce39a865786671b910165e2d524c75e972446ed306a"
+    },
+    {
+      "type": "code",
+      "number": 5,
+      "caption": "Застосування EXIF до зменшеного зображення",
+      "text": "    val transform = Matrix()\n    try {\n        val exif = ExifInterface(file)\n        if (exif.isFlipped) transform.postScale(-1f, 1f)\n        transform.postRotate(exif.rotationDegrees.toFloat())\n    } catch (_: IOException) {\n        // A decodable image with unreadable optional EXIF still remains viewable.\n    }\n    if (transform.isIdentity) return bitmap\n    return try {\n        Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, transform, true)\n    } finally {\n        bitmap.recycle()\n    }\n}",
+      "file": "data/AttachmentStore.kt",
+      "lineStart": 197,
+      "lineEnd": 212,
+      "sha256": "7b8fa19b3e7e7be2d22b2342bad4fc88efd07934f47cde381baca2a383fea6da"
+    },
+    {
+      "type": "code",
+      "number": 6,
+      "caption": "Підсумки, групування графіка й пагінація звіту",
+      "text": "    val totalKwh = rows.sumOf { it.kwh }\n    val meanKwh = totalKwh / rows.size\n    val peak = rows.maxBy { it.kwh }\n    val tablePages = rows.chunked(30)\n    val chartBars = rows.chunked((rows.size + 23) / 24).map { group ->\n        ReportBar(group.first().date, group.last().date, group.map { it.kwh }.average())\n    }",
+      "file": "domain/EnergyReport.kt",
+      "lineStart": 20,
+      "lineEnd": 26,
+      "sha256": "4bb4055e08c765a7aabec52a2a781646538280b83e0e2ecc081eded28f5ff97c"
+    },
+    {
+      "type": "code",
+      "number": 7,
+      "caption": "Детермінована регресія прогнозу з пропущеними днями",
+      "text": "    @Test fun unorderedGappedDaysUseObservedMeanAndScaleHours() {\n        val forecast = requireNotNull(DailyEnergyForecast.calculate(listOf(b, a), 168))\n        assertEquals(24.0, forecast.meanDailyKwh, 0.0)\n        assertEquals(168.0, forecast.totalKwh, 0.0)\n        assertEquals(a.date, forecast.historyFrom)\n        assertEquals(b.date, forecast.historyTo)\n        assertEquals(2, forecast.count)\n        assertEquals(1.0, requireNotNull(DailyEnergyForecast.calculate(listOf(a, b), 1)).totalKwh, 0.0)\n    }",
+      "file": "app/src/test/java/ua/kpi/energyforecast/pw06/domain/DailyEnergyForecastTest.kt",
+      "lineStart": 12,
+      "lineEnd": 21,
+      "sha256": "f721062eb9e98f72ee0be27a41b7a8385e49bf5dc904ac5db9a9c68b908692c8"
+    },
+    {
+      "type": "code",
+      "number": 8,
+      "caption": "Асинхронний збір ресурсів з інтервалом близько двох секунд",
+      "text": "    fun samples(): Flow<ResourceSample> = flow {\n        var previous: CpuTick? = null\n        while (currentCoroutineContext().isActive) {\n            val tick = CpuTick(Process.getElapsedCpuTime(), SystemClock.uptimeMillis())\n            val cpu = processCpuPercent(previous, tick, Runtime.getRuntime().availableProcessors())\n            emit(ResourceSample(tick.uptimeMs, cpu, ram(), battery()))\n            previous = tick\n            delay(2_000)\n        }\n    }.flowOn(Dispatchers.IO)",
+      "file": "data/AndroidResources.kt",
+      "lineStart": 24,
+      "lineEnd": 34,
+      "sha256": "e0db9fc7b36dd10632fbc364a6700af8cf2b12d5d37eb27f1da05ad7258811fc"
+    },
+    {
+      "type": "code",
+      "number": 9,
+      "caption": "Налаштування R8, ресурсного зменшення та підпису",
+      "text": "        release {\n            isMinifyEnabled = true\n            isShrinkResources = true\n            proguardFiles(getDefaultProguardFile(\"proguard-android-optimize.txt\"))\n            if (signingAvailable) signingConfig = signingConfigs.getByName(\"pw06Release\")\n        }",
+      "file": "app/build.gradle.kts",
+      "lineStart": 97,
+      "lineEnd": 102,
+      "sha256": "9380747bce11e48f1cf814bd25090e007dc7f61203bc7abbb235565acd85f0ce"
+    }
+  ],
+  "images": [
+    {
+      "figure": 1,
+      "file": "evidence/academic/11-insufficient-history.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/11-insufficient-history.png",
+      "caption": "Недостатня історія Корпусу Б з одним записом",
+      "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+      "sha256": "e672ccd6f9e02bc81b05a5fbfc3e1931ef16a9b86d309ef9b6af83b88165d55b",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 2,
+      "file": "evidence/academic/12-imported-forecast-168h.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/12-imported-forecast-168h.png",
+      "caption": "Прогноз Корпусу А за 35 збереженими записами",
+      "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+      "sha256": "7a70bec3b0593145cd82de6ad6f07bc16a754a2d5ede10a4aa880771c054d524",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 3,
+      "file": "evidence/academic/10-saved-forecast-168h.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/10-saved-forecast-168h.png",
+      "caption": "A54Manual до нового запису: 105 кВт·год на 168 год",
+      "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+      "sha256": "c47b5ff833250957530dec681fb9054d57b665b45e13f03e89800c0b7eba6d57",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 4,
+      "file": "evidence/academic/27-signed-release-restart.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/27-signed-release-restart.png",
+      "caption": "Після додавання і перезапуску: 140 кВт·год на 168 год",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "845f18ce96eb2ddd7b997cd8d55895a3128632d6153d2ba24b4b3d71ad7782b2",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 5,
+      "file": "evidence/academic/02-simultaneous-vector-indicator.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/02-simultaneous-vector-indicator.png",
+      "caption": "Одночасні вектори акселерометра й гіроскопа",
+      "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+      "sha256": "ef358d819e5febab3f6669d2eed3504edf25c28e9de98c06331724b5ccfcee3e",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 6,
+      "file": "evidence/academic/30-sensor-settings-release.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/30-sensor-settings-release.png",
+      "caption": "Масштаб, кольори та підсвічування гіроскопа",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "fc55a26f7e6c6d7090df6d5a6097d59eabdf2359dac8bca4b9124c6c7af01a9f",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 7,
+      "file": "evidence/academic/04-manual-reading-persisted.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/04-manual-reading-persisted.png",
+      "caption": "Ручне введення і постійне збереження показника",
+      "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+      "sha256": "08aae249d23f007a69cf147db4ce9d62128bd908c1d78e00a70fe23905af606c",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 8,
+      "file": "evidence/academic/05-csv-import-completed.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/05-csv-import-completed.png",
+      "caption": "Успішний імпорт 35 CSV-записів Корпусу А",
+      "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+      "sha256": "4f4a65b5de2202c33bc3c1cd1eb262e34ab522c555d3014274fde12a5b3afdb5",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 9,
+      "file": "evidence/academic/07-conflicting-import-rejected.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/07-conflicting-import-rejected.png",
+      "caption": "Конфлікт показника відхилено без заміни історії",
+      "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+      "sha256": "ee6ac9adef0f528ddb54cc243b2685aa55c7bc4a9ac202d759a28a22acab863d",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 10,
+      "file": "evidence/academic/09-loaded-chart-point.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/09-loaded-chart-point.png",
+      "caption": "Графік прочитаних записів із підказкою 25,60 кВт·год",
+      "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+      "sha256": "26836462fd2acbfab45a602d7b0c2b799cdade759050b587727ecb02f57ebe04",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 11,
+      "file": "evidence/academic/13-original-jpeg-preview-audit.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/13-original-jpeg-preview-audit.png",
+      "caption": "До виправлення: JPEG з камери відображався боком",
+      "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+      "sha256": "16fcca71cf42e343e921aa781b43f408e81b51b9ce774bd7572ffbe1900f5d67",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 12,
+      "file": "evidence/academic/14-corrected-camera-photo.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/14-corrected-camera-photo.png",
+      "caption": "Після виправлення: те саме фото відображається правильно",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "60d9021eac3096614705e65de3a0820dbef4c98ad04120f806d1ce62111f0d0c",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 13,
+      "file": "evidence/academic/15-renamed-gallery.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/15-renamed-gallery.png",
+      "caption": "Галерея об’єкта з перейменуванням і сортуванням",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "26348033cae2e84ba2ff38a4230b17ab7a8435b4fa9a667abe5feeb9beab6557",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 14,
+      "file": "evidence/academic/16-docx-preview.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/16-docx-preview.png",
+      "caption": "Вбудований текстовий перегляд імпортованого DOCX",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "e755621f65ef428191541c9c57fc6066feb0191f7bc5ab9851ae6abb06a35864",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 15,
+      "file": "evidence/academic/17-invalid-pdf-rejected.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/17-invalid-pdf-rejected.png",
+      "caption": "Непідтримуваний вміст PDF відхилено",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "956c30a834f09b3cc652ea601648fb9a4a0217ffdfdc91b036f9ae5dc947bd72",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 16,
+      "file": "evidence/academic/24-imported-pdf-preview.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/24-imported-pdf-preview.png",
+      "caption": "Імпортований аналітичний PDF відкрито в застосунку",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "57b38fdfa5cb16f9e4d817df26edf89be053b7be2df0323dc518340fcf5bd491",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 17,
+      "file": "evidence/academic/18-generated-report-ready.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/18-generated-report-ready.png",
+      "caption": "Параметри і повідомлення про три сторінки PDF",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "8cdfcc4622064e56e70b14447ee8d61ec16353f4e0e8960eec28794f2ed6b8c9",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 18,
+      "file": "evidence/academic/19-pdf-summary-preview.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/19-pdf-summary-preview.png",
+      "caption": "Відкриття збереженого PDF у внутрішньому перегляді",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "66b02b24cff1f9d4b200be74b95706900cae4b0e9ad7ab47b7fe67e9a4c643c8",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 19,
+      "file": "evidence/academic/jvm-report.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/jvm-report.png",
+      "caption": "Оригінальний HTML-звіт Gradle для standardDebug JVM після EXIF-корекції",
+      "sha256": "6b76077e2b395fe11c47589e13ffd35b1b7b2289c0e10a206e6fc5aa200b86b3",
+      "kind": "reportCapture"
+    },
+    {
+      "figure": 20,
+      "file": "evidence/academic/coverage-report.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/coverage-report.png",
+      "caption": "Збережений HTML-звіт JaCoCo Combined для поточної EXIF-реалізації",
+      "sha256": "5124eb9636445457045743d9a4eb43c7f1dbacaa69b4e67c80ba33a5b9dc2d4c",
+      "kind": "reportCapture"
+    },
+    {
+      "figure": 21,
+      "file": "evidence/academic/22-resources-light.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/22-resources-light.png",
+      "caption": "Поточні показники ресурсів у світлій темі",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "4d6935bd188638a73a78e68958ed57d465a6695e9ac4aff4cc72ee5737e04927",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 22,
+      "file": "evidence/academic/23-resource-history-dark.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/23-resource-history-dark.png",
+      "caption": "Темна тема й вибраний історичний замір пам’яті",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "f7cca61d9163012a41453552e7615d9d3c98dbbc94713159282f942de9881a3e",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 23,
+      "file": "evidence/academic/35-persistent-dark-theme.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/35-persistent-dark-theme.png",
+      "caption": "Темна тема збереглася після знищення процесу",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "61424d34cbb19de39fe5c61ab420f75bfe3929cde98ebfb18904877ab6f6a784",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 24,
+      "file": "evidence/academic/34-report-after-process-restart.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/34-report-after-process-restart.png",
+      "caption": "Збережений аналітичний PDF повторно відкрито після знищення процесу",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "48436dbfadccc5c12756b70fe9ab480523ccd8f4813f2ec9b74f0edc7e70c1a1",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 25,
+      "file": "evidence/academic/33-persisted-samsung-snooze.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/33-persisted-samsung-snooze.png",
+      "caption": "Журнал зберіг відкладену подію після знищення процесу",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "4349e5380664776bb58c6e1ff3fff3d8e24e8783d01105878e23e2a349656611",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 26,
+      "file": "evidence/academic/38-samsung-terminal-journal-cleanup.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/38-samsung-terminal-journal-cleanup.png",
+      "caption": "Після перевірки всі тестові записи мають кінцеві стани",
+      "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+      "sha256": "89e723afb0f559021a266a206dd38cfdf1b7b37dc9420165c7c5bd4617b40e7f",
+      "kind": "physicalScreenshot",
+      "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+    },
+    {
+      "figure": 27,
+      "file": "evidence/academic/analytical-pdf-page-1.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/analytical-pdf-page-1.png",
+      "caption": "Сторінка 1 з 3 фактичного аналітичного PDF Корпусу А",
+      "sha256": "521133507503725a38ad69b62a94a262cbc5f6cc9664729826ada2874e644066",
+      "kind": "generatedPdfPage"
+    },
+    {
+      "figure": 28,
+      "file": "evidence/academic/analytical-pdf-page-2.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/analytical-pdf-page-2.png",
+      "caption": "Сторінка 2 з 3 фактичного аналітичного PDF Корпусу А",
+      "sha256": "5aef5335154cc913a1700aabf7292b4555184daac771e7e9e725ff57879e8a46",
+      "kind": "generatedPdfPage"
+    },
+    {
+      "figure": 29,
+      "file": "evidence/academic/analytical-pdf-page-3.png",
+      "path": "C:/Projects/RPZMP/tmp/pw06-isolated/PW06/docs/evidence/academic/analytical-pdf-page-3.png",
+      "caption": "Сторінка 3 з 3 фактичного аналітичного PDF Корпусу А",
+      "sha256": "f8987a647db5730d6e27adfc3341066f6979fb574e8974dccca193173a1eb5b6",
+      "kind": "generatedPdfPage"
+    }
+  ]
+}

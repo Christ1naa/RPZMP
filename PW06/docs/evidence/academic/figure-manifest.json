@@ -1,0 +1,253 @@
+[
+  {
+    "figure": 1,
+    "file": "evidence/academic/11-insufficient-history.png",
+    "caption": "Недостатня історія Корпусу Б з одним записом",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "sha256": "e672ccd6f9e02bc81b05a5fbfc3e1931ef16a9b86d309ef9b6af83b88165d55b",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 2,
+    "file": "evidence/academic/12-imported-forecast-168h.png",
+    "caption": "Прогноз Корпусу А за 35 збереженими записами",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "sha256": "7a70bec3b0593145cd82de6ad6f07bc16a754a2d5ede10a4aa880771c054d524",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 3,
+    "file": "evidence/academic/10-saved-forecast-168h.png",
+    "caption": "A54Manual до нового запису: 105 кВт·год на 168 год",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "sha256": "c47b5ff833250957530dec681fb9054d57b665b45e13f03e89800c0b7eba6d57",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 4,
+    "file": "evidence/academic/27-signed-release-restart.png",
+    "caption": "Після додавання і перезапуску: 140 кВт·год на 168 год",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "845f18ce96eb2ddd7b997cd8d55895a3128632d6153d2ba24b4b3d71ad7782b2",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 5,
+    "file": "evidence/academic/02-simultaneous-vector-indicator.png",
+    "caption": "Одночасні вектори акселерометра й гіроскопа",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "sha256": "ef358d819e5febab3f6669d2eed3504edf25c28e9de98c06331724b5ccfcee3e",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 6,
+    "file": "evidence/academic/30-sensor-settings-release.png",
+    "caption": "Масштаб, кольори та підсвічування гіроскопа",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "fc55a26f7e6c6d7090df6d5a6097d59eabdf2359dac8bca4b9124c6c7af01a9f",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 7,
+    "file": "evidence/academic/04-manual-reading-persisted.png",
+    "caption": "Ручне введення і постійне збереження показника",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "sha256": "08aae249d23f007a69cf147db4ce9d62128bd908c1d78e00a70fe23905af606c",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 8,
+    "file": "evidence/academic/05-csv-import-completed.png",
+    "caption": "Успішний імпорт 35 CSV-записів Корпусу А",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "sha256": "4f4a65b5de2202c33bc3c1cd1eb262e34ab522c555d3014274fde12a5b3afdb5",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 9,
+    "file": "evidence/academic/07-conflicting-import-rejected.png",
+    "caption": "Конфлікт показника відхилено без заміни історії",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "sha256": "ee6ac9adef0f528ddb54cc243b2685aa55c7bc4a9ac202d759a28a22acab863d",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 10,
+    "file": "evidence/academic/09-loaded-chart-point.png",
+    "caption": "Графік прочитаних записів із підказкою 25,60 кВт·год",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "sha256": "26836462fd2acbfab45a602d7b0c2b799cdade759050b587727ecb02f57ebe04",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 11,
+    "file": "evidence/academic/13-original-jpeg-preview-audit.png",
+    "caption": "До виправлення: JPEG з камери відображався боком",
+    "sourceCommit": "f545b1c475ad6fb2b9e044e62e54f5bc7d069f4b",
+    "sha256": "16fcca71cf42e343e921aa781b43f408e81b51b9ce774bd7572ffbe1900f5d67",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 12,
+    "file": "evidence/academic/14-corrected-camera-photo.png",
+    "caption": "Після виправлення: те саме фото відображається правильно",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "60d9021eac3096614705e65de3a0820dbef4c98ad04120f806d1ce62111f0d0c",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 13,
+    "file": "evidence/academic/15-renamed-gallery.png",
+    "caption": "Галерея об’єкта з перейменуванням і сортуванням",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "26348033cae2e84ba2ff38a4230b17ab7a8435b4fa9a667abe5feeb9beab6557",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 14,
+    "file": "evidence/academic/16-docx-preview.png",
+    "caption": "Вбудований текстовий перегляд імпортованого DOCX",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "e755621f65ef428191541c9c57fc6066feb0191f7bc5ab9851ae6abb06a35864",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 15,
+    "file": "evidence/academic/17-invalid-pdf-rejected.png",
+    "caption": "Непідтримуваний вміст PDF відхилено",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "956c30a834f09b3cc652ea601648fb9a4a0217ffdfdc91b036f9ae5dc947bd72",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 16,
+    "file": "evidence/academic/24-imported-pdf-preview.png",
+    "caption": "Імпортований аналітичний PDF відкрито в застосунку",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "57b38fdfa5cb16f9e4d817df26edf89be053b7be2df0323dc518340fcf5bd491",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 17,
+    "file": "evidence/academic/18-generated-report-ready.png",
+    "caption": "Параметри і повідомлення про три сторінки PDF",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "8cdfcc4622064e56e70b14447ee8d61ec16353f4e0e8960eec28794f2ed6b8c9",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 18,
+    "file": "evidence/academic/19-pdf-summary-preview.png",
+    "caption": "Відкриття збереженого PDF у внутрішньому перегляді",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "66b02b24cff1f9d4b200be74b95706900cae4b0e9ad7ab47b7fe67e9a4c643c8",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 19,
+    "file": "evidence/academic/jvm-report.png",
+    "caption": "Оригінальний HTML-звіт Gradle для standardDebug JVM після EXIF-корекції",
+    "sha256": "6b76077e2b395fe11c47589e13ffd35b1b7b2289c0e10a206e6fc5aa200b86b3",
+    "kind": "reportCapture"
+  },
+  {
+    "figure": 20,
+    "file": "evidence/academic/coverage-report.png",
+    "caption": "Збережений HTML-звіт JaCoCo Combined для поточної EXIF-реалізації",
+    "sha256": "5124eb9636445457045743d9a4eb43c7f1dbacaa69b4e67c80ba33a5b9dc2d4c",
+    "kind": "reportCapture"
+  },
+  {
+    "figure": 21,
+    "file": "evidence/academic/22-resources-light.png",
+    "caption": "Поточні показники ресурсів у світлій темі",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "4d6935bd188638a73a78e68958ed57d465a6695e9ac4aff4cc72ee5737e04927",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 22,
+    "file": "evidence/academic/23-resource-history-dark.png",
+    "caption": "Темна тема й вибраний історичний замір пам’яті",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "f7cca61d9163012a41453552e7615d9d3c98dbbc94713159282f942de9881a3e",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 23,
+    "file": "evidence/academic/35-persistent-dark-theme.png",
+    "caption": "Темна тема збереглася після знищення процесу",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "61424d34cbb19de39fe5c61ab420f75bfe3929cde98ebfb18904877ab6f6a784",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 24,
+    "file": "evidence/academic/34-report-after-process-restart.png",
+    "caption": "Збережений аналітичний PDF повторно відкрито після знищення процесу",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "48436dbfadccc5c12756b70fe9ab480523ccd8f4813f2ec9b74f0edc7e70c1a1",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 25,
+    "file": "evidence/academic/33-persisted-samsung-snooze.png",
+    "caption": "Журнал зберіг відкладену подію після знищення процесу",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "4349e5380664776bb58c6e1ff3fff3d8e24e8783d01105878e23e2a349656611",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 26,
+    "file": "evidence/academic/38-samsung-terminal-journal-cleanup.png",
+    "caption": "Після перевірки всі тестові записи мають кінцеві стани",
+    "sourceCommit": "e128692cbdacf1d1b43eef93d287f9682e370295",
+    "sha256": "89e723afb0f559021a266a206dd38cfdf1b7b37dc9420165c7c5bd4617b40e7f",
+    "kind": "physicalScreenshot",
+    "device": "Samsung Galaxy A54 SM-A546B, Android16/API36, standardRelease"
+  },
+  {
+    "figure": 27,
+    "file": "evidence/academic/analytical-pdf-page-1.png",
+    "caption": "Сторінка 1 з 3 фактичного аналітичного PDF Корпусу А",
+    "sha256": "521133507503725a38ad69b62a94a262cbc5f6cc9664729826ada2874e644066",
+    "kind": "generatedPdfPage"
+  },
+  {
+    "figure": 28,
+    "file": "evidence/academic/analytical-pdf-page-2.png",
+    "caption": "Сторінка 2 з 3 фактичного аналітичного PDF Корпусу А",
+    "sha256": "5aef5335154cc913a1700aabf7292b4555184daac771e7e9e725ff57879e8a46",
+    "kind": "generatedPdfPage"
+  },
+  {
+    "figure": 29,
+    "file": "evidence/academic/analytical-pdf-page-3.png",
+    "caption": "Сторінка 3 з 3 фактичного аналітичного PDF Корпусу А",
+    "sha256": "f8987a647db5730d6e27adfc3341066f6979fb574e8974dccca193173a1eb5b6",
+    "kind": "generatedPdfPage"
+  }
+]

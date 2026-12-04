@@ -109,3 +109,24 @@ Limits: one physical model/API; no physical reboot or prolonged OEM idle/battery
 ## Stage 4 closure addendum — 2026-12-02
 
 See [Stage4 technical closure](stage4-closure.md) for final source binding, artifact hashes, lesson results, current coverage and explicit limits. Physical snooze scheduling/persistence passed, but redelivery before cleanup remains **unverified**, not passed; Stage3 emulator results are separate. Interrupted cleanup is now verified: journal terminal, no own active notification/alarm, timeout600000ms, System app theme and original denied notification permission restored. Source is unchanged e128; closure changes are documentation only. Evidence inventory and all original failures remain preserved. Stage5 academic generation/publication has not started.
+
+
+## Stage 5 closure — 2026-12-04
+
+Final Ukrainian report DOCX/PDF45 pages and demonstration PPTX/PDF14 slides completed
+from existing drafts through Google Docs/Slides; no Office activation or production changes.
+84 methodology questions answered,9 source-checked listings,24 selected physical screenshots
+(29 report figures). All45 PDF pages and14 slides visually reviewed;48 TOC references correct;
+0 blank pages/out-of-page text. Final DOCX independently reimported/rendered:45 pages,
+43 title/body pages pixel-identical; two TOC pages have correct entries without dotted leaders.
+Raw Stage4 JUnit, JaCoCo and lint XML recounted; verified values preserved, no application tests rerun.
+Actual38-record CSV/JSON,3-page PDF and25.036s physical video included byte-identically.
+See [Stage5 closure](stage5-closure.md), [results](evidence/stage5-results.json),
+[requirements mapping](evidence/stage5-requirements.json) and [evidence index](evidence/README.md).
+
+Physical Samsung snooze redelivery remains unverified. Editorial review found screenshot37
+shows SHOWN while the machine closure retained unverified; report§11 records this discrepancy
+for Stage6 correlation rather than reclassifying a pass. Extended OEM idle/reboot, broader
+compatibility, external forecast accuracy, owner Play fields and public GitHub URL remain
+limited/pending. Classroom comment is a draft. Ready for independent final audit; no final
+advanced acceptance, push, merge, Google Play publication or Classroom submission.
