@@ -1,0 +1,10 @@
+.gradle/
+**/build/
+local.properties
+*.keystore
+*.jks
+.idea/
+__pycache__/
+.venv/
+docs/sources/*.txt
+!docs/sources/methodology.txt

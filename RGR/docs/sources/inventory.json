@@ -1,0 +1,62 @@
+[
+  {
+    "name": "PW_01 RPZMP (1).pdf",
+    "pages": 126,
+    "sha256": "7f31ac47d40e7bd2a33120da0edb433a72a5c0daede1fee149e8a744cb4abece"
+  },
+  {
+    "name": "PW_01 RPZMP (2).pdf",
+    "pages": 126,
+    "sha256": "7f31ac47d40e7bd2a33120da0edb433a72a5c0daede1fee149e8a744cb4abece"
+  },
+  {
+    "name": "PW_01 RPZMP.pdf",
+    "pages": 126,
+    "sha256": "7f31ac47d40e7bd2a33120da0edb433a72a5c0daede1fee149e8a744cb4abece"
+  },
+  {
+    "name": "PW_02 RPZMP (1).pdf",
+    "pages": 192,
+    "sha256": "04aeb83a7f88c25cc829413a39f46a49bfc843ec9db2a671288ca15637683d11"
+  },
+  {
+    "name": "PW_02 RPZMP.pdf",
+    "pages": 192,
+    "sha256": "04aeb83a7f88c25cc829413a39f46a49bfc843ec9db2a671288ca15637683d11"
+  },
+  {
+    "name": "PW_03 RPZMP.pdf",
+    "pages": 212,
+    "sha256": "873c71265b7afbeff308d88c4a47c62da6692d55db6e87ebbf34b7972ced9882"
+  },
+  {
+    "name": "PW_04 RPZMP.pdf",
+    "pages": 137,
+    "sha256": "cb20d6e684616064b75249d58e6e7ec38aeb0c8f457d7befdf3461f3f785d3e9"
+  },
+  {
+    "name": "PW_05 RPZMP.pdf",
+    "pages": 145,
+    "sha256": "9700bdad76d2e61f2e48e0c8e764033eb91579d0eef5efa509f94a2774bae17b"
+  },
+  {
+    "name": "PW_06 RPZMP.pdf",
+    "pages": 278,
+    "sha256": "e5840c053869c1c948a8abc731e3d47245968f0d21b3dbfb4ddd4a11bbf2ba77"
+  },
+  {
+    "name": "RGR RPZMP (1).pdf",
+    "pages": 22,
+    "sha256": "29254b0dccfdd232c2ed77969a177da73bf17eed849297196c2cfa72a7f91365"
+  },
+  {
+    "name": "RGR RPZMP.pdf",
+    "pages": 22,
+    "sha256": "29254b0dccfdd232c2ed77969a177da73bf17eed849297196c2cfa72a7f91365"
+  },
+  {
+    "name": "Посібник_ДР_бакалаври.pdf",
+    "pages": 39,
+    "sha256": "23374860fe5e5bbcd8a4c3070a0dcf0b5793c1baf24ec96a0a695fbda54821fc"
+  }
+]

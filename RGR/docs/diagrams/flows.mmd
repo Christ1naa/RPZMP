@@ -1,0 +1,11 @@
+flowchart LR
+  UI[Compose input / SAF / API action] --> VM[ViewModel validation]
+  VM --> Repo[Repository]
+  HTTP[FastAPI simulated daily readings] --> Retrofit
+  Retrofit --> Repo
+  Repo --> TX[Validate whole batch + Room transaction]
+  TX --> DB[(Room)]
+  DB --> Flow[DAO Flow]
+  Flow --> State[StateFlow UI state]
+  State --> Screens[History / chart / forecast / PDF snapshot]
+  Screens --> Export[CSV / JSON / PDF via SAF]

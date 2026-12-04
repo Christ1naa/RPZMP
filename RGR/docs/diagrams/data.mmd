@@ -1,0 +1,21 @@
+erDiagram
+  ENERGY_OBJECT ||--o{ READING : contains
+  ENERGY_OBJECT ||--o{ ATTACHMENT_FILE : owns
+  ENERGY_OBJECT {
+    string id PK
+    string name UK
+    string type
+    string address
+  }
+  READING {
+    string objectId PK,FK
+    string date PK
+    double kwh
+  }
+  ATTACHMENT_FILE {
+    string id PK
+    string objectId FK
+    string kind
+    string name
+    long size
+  }

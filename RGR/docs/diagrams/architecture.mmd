@@ -1,0 +1,14 @@
+classDiagram
+  MainActivity --> EnergyViewModel
+  MainActivity --> NavHost
+  EnergyViewModel --> EnergyRepository
+  EnergyViewModel --> DailyEnergyForecast
+  EnergyRepository <|.. RoomEnergyRepository
+  RoomEnergyRepository --> EnergyDatabase
+  RoomEnergyRepository --> EnergyApi
+  EnergyDatabase --> EnergyDao
+  EnergyDao --> EnergyObject
+  EnergyDao --> ReadingEntity
+  ReadingEntity --> EnergyObject : objectId FK
+  EnergyViewModel --> AttachmentStore
+  EnergyViewModel --> EnergyPdf
