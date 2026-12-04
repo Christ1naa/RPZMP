@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.kpi.energyforecast.rgr.data.ReadingFilesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-04T22:07:21.931Z" hostname="CHRISTINA" time="0.133">
+  <properties/>
+  <testcase name="jsonRoundTripPreservesValues" classname="ua.kpi.energyforecast.rgr.data.ReadingFilesTest" time="0.083"/>
+  <testcase name="csvRoundTripUnicodeQuotesCommasAndBom" classname="ua.kpi.energyforecast.rgr.data.ReadingFilesTest" time="0.017"/>
+  <testcase name="malformedDatesNumbersAndDuplicateRowsAreRejected" classname="ua.kpi.energyforecast.rgr.data.ReadingFilesTest" time="0.003"/>
+  <testcase name="domainRejectsInvalidIdentifiersAndValues" classname="ua.kpi.energyforecast.rgr.data.ReadingFilesTest" time="0.002"/>
+  <testcase name="conflictsDoNotMutateInputAndIdenticalValuesAreIdempotent" classname="ua.kpi.energyforecast.rgr.data.ReadingFilesTest" time="0.001"/>
+  <testcase name="schemaAndTypesAreStrict" classname="ua.kpi.energyforecast.rgr.data.ReadingFilesTest" time="0.001"/>
+  <testcase name="invalidUtf8AndLargeInputAreRejected" classname="ua.kpi.energyforecast.rgr.data.ReadingFilesTest" time="0.024"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

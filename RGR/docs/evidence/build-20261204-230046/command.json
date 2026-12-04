@@ -1,0 +1,15 @@
+﻿{
+    "startedUtc":  "2026-12-04T22:00:46.6706288Z",
+    "tasks":  [
+                  ":app:assembleDebug",
+                  ":app:testDebugUnitTest",
+                  ":app:lintDebug",
+                  "--console=plain",
+                  "--stacktrace"
+              ],
+    "source":  "RGR",
+    "sha":  "96b870dfcc95d38fe9b242899d8774487d215b7e",
+    "dirty":  [
+
+              ]
+}

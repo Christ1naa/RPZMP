@@ -1,0 +1,1 @@
+-keep class ua.kpi.energyforecast.rgr.data.Remote** { *; }

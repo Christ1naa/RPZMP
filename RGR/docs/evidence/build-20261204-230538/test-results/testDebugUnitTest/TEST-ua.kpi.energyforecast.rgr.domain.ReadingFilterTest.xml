@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.kpi.energyforecast.rgr.domain.ReadingFilterTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-04T22:03:59.796Z" hostname="CHRISTINA" time="0.009">
+  <properties/>
+  <testcase name="invalidPeriodsAreRejectedAndOpenEndsWork" classname="ua.kpi.energyforecast.rgr.domain.ReadingFilterTest" time="0.001"/>
+  <testcase name="chartAggregatesOnlySelectedRowsInChronologicalOrder" classname="ua.kpi.energyforecast.rgr.domain.ReadingFilterTest" time="0.006"/>
+  <testcase name="filtersBothBoundaryDatesAndOneBuildingAndSortsTable" classname="ua.kpi.energyforecast.rgr.domain.ReadingFilterTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
