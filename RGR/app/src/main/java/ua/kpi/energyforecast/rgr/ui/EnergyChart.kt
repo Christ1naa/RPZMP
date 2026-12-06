@@ -43,7 +43,7 @@ fun EnergyChart(points: List<ChartPoint>, mode: Int, animated: Boolean = false) 
         }
     }
     Text("Y: енергія, кВт·год (0…${energy(max)}). X: інтервали / категорії")
-    Text(when(mode) { 0 -> "Легенда: синя лінія. Натисніть точку."; 1 -> "Легенда: зелені стовпчики. Натисніть стовпчик."; else -> "Легенда: синя лінія, зелені стовпчики. Натисніть точку або стовпчик." })
+    Text(when(mode) { 0 -> "Легенда: лінія. Натисніть точку."; 1 -> "Легенда: стовпчики. Натисніть стовпчик."; else -> "Легенда: лінія та стовпчики. Натисніть точку або стовпчик." })
     val density = LocalDensity.current
     val palette = MaterialTheme.colorScheme
     val paint = remember(density, palette.onSurface) { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {

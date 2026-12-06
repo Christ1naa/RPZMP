@@ -27,11 +27,13 @@ assert [results[k]['tests'] for k in ('jvm','android','server')] == [26,13,4]
 assert all(not results[k].get(x,0) for k in ('jvm','android','server') for x in ('failure','error','skipped'))
 issues = ET.parse(out/'lint/lint-results-debug.xml').findall('issue')
 results['lint'] = dict(collections.Counter(i.get('severity') for i in issues))
-assert results['lint'].get('Error',0) == 0 and results['lint']['Warning'] == 24
+assert results['lint'].get('Error',0) == 0 and results['lint']['Warning'] == 17
 changed = set(git('diff','--name-only','ee50f979c0132a8ac4a7521b6c7a34405083f1a1'))
 changed.update(git('ls-files','--others','--exclude-standard'))
 assert all(p.startswith('RGR/') for p in changed), changed
 results['outsideRgrChanges'] = []
+assert git('ls-files','--','RGR/gradle/wrapper/gradle-wrapper.jar') == ['RGR/gradle/wrapper/gradle-wrapper.jar']
+results['trackedWrapperJar'] = sha(root/'gradle/wrapper/gradle-wrapper.jar')
 files = git('ls-files','--cached','--others','--exclude-standard','--','RGR')
 for name in files:
     p = root.parent/name
@@ -58,6 +60,21 @@ for stem, count in [('RGR_Report',80),('RGR_Presentation',14)]:
     assert len(doc)==count
     artifacts[p.name]={'pages':len(doc),'sha256':sha(p)}
 report=pymupdf.open(root/'docs/RGR_Report.pdf')
+body='\n'.join(page.get_text() for page in list(report)[3:28])
+assert all(f'[{n}]' in body or f'[{n},' in body for n in (2,15,16))
+assert 'AnalyticsScreen' in report[20].get_text() and 'Рисунок 3.7' in report[20].get_text()
+assert 'DocumentsViewModel' in report[22].get_text() and 'Рисунок 3.9' in report[22].get_text()
+assert 'У таблиці 4.1' in re.sub(r'\s+',' ',report[24].get_text())
+assert '???' not in body
+with zipfile.ZipFile(root/'docs/RGR_Report.docx') as z:
+    xml=ET.fromstring(z.read('word/document.xml'))
+    ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+    for para in xml.findall('.//w:body/w:p',ns):
+        value=''.join(para.itertext())
+        if re.match(r'^\d+\.\d+\s',value) or re.match(r'^\d+\.\d+\.\d+\s',value):
+            expected='Heading3' if re.match(r'^\d+\.\d+\.\d+\s',value) else 'Heading2'
+            assert para.find('w:pPr/w:pStyle',ns).get('{'+ns['w']+'}val')==expected, value
+results['auditRemediationDocumentChecks']='Pass: heading levels, module 4/5 snippets, table reference, bibliography 2/15/16.'
 assert 'https://github.com/Christ1naa/RPZMP/tree/feature/rgr/RGR' in report[0].get_text().replace('\n','')
 mapping=json.loads((root/'docs/build/page-map.json').read_text(encoding='utf-8'))
 assert list(mapping.values()) == [4,6,10,15,25,28,29,31,71,80]
@@ -77,7 +94,8 @@ assert validation['packageIntegrity']['status']=='pass'
 (out/'presentation-validation.json').write_text(json.dumps(validation,ensure_ascii=False,indent=2),encoding='utf-8')
 results['artifacts']=artifacts
 (out/'local-checks.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
-qa={'date':'2026-12-06','method':'Individual visual review of rendered PDF pages; LibreOffice export. Native Microsoft Office execution was not performed.', 'reportPagesReviewed':list(range(1,81)),'slidesReviewed':list(range(1,15)),'artifacts':artifacts}
+comparison=json.loads((out/'audit-render-comparison.json').read_text(encoding='utf-8'))
+qa={'date':'2026-12-06','method':'All pages were individually visually reviewed before independent audit. After remediation, every changed page was visually reviewed again; all remaining pages were verified pixel-identical to the audited base. LibreOffice export; native Microsoft Office execution was not performed.', 'reportPagesCovered':list(range(1,81)),'slidesCovered':list(range(1,15)),'comparison':comparison,'artifacts':artifacts}
 (out/'document-qa.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf-8')
 hashpaths=[p for p in root.rglob('*') if p.is_file() and (p.suffix=='.kt' or p.name in artifacts) and 'build' not in p.parts]
 (out/'SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(root).as_posix()}\n' for p in sorted(hashpaths)),encoding='utf-8')

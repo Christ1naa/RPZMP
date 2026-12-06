@@ -81,8 +81,12 @@ UI-тести створюють об’єкти з фіксованими на�
 джерело та SHA-256 у [demo/README.md](demo/README.md).
 
 Фактичні власні результати: 26 JVM, 13 Android на API36, 4 FastAPI — успішно.
-Lint: 0 errors, 24 warnings. Debug та оптимізовані release APK/AAB зібрано.
+Lint: 0 errors, 17 warnings. Debug та оптимізовані release APK/AAB зібрано.
 [Журнал перевірок](docs/verification.md), XML/HTML і скриншоти — [docs/evidence](docs/evidence).
+Виправлення незалежного аудиту та короткі повторні перевірки 06.12.2026:
+[матриця S1, N1–N6](docs/audit-remediation.md). Wrapper JAR входить до Git;
+запуск --version перевірено з чистого експорту. Після правки тексту легенди повторено
+один AppScenarioTest, debug/AndroidTest/release збірки та Lint.
 
 ## Документи та межі
 

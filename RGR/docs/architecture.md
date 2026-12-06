@@ -46,4 +46,9 @@ FK, ключі, транзакційність імпорту, спостере�
 Compose instrumented: створення об'єкта → запис → прогноз → аналітика → документи/back.
 Ручний сценарій: API → Room → перезапуск offline → імпорт → вкладення → PDF/CSV/JSON.
 
-Діаграми — diagrams/*.mmd; актуалізувати після завершення реалізації.
+Актуальні UML, ER, потоки й навігація — diagrams/classes.dot, er.dot, dataflow.dot,
+navigation.dot та відповідні PNG у записці. Mermaid-варіанти architecture.mmd,
+data.mmd, flows.mmd і navigation.mmd узгоджено з реалізацією. У data.mmd сутність
+ATTACHMENT_FILE описує приватні файли; її поле building посилається на UUID об’єкта
+на рівні застосунку. Це не третя таблиця Room і не зовнішній ключ SQLite;
+цей прикладний зв’язок показано пунктиром у фінальній er.dot/er.png.

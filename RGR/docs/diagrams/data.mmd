@@ -1,6 +1,6 @@
 erDiagram
   ENERGY_OBJECT ||--o{ READING : contains
-  ENERGY_OBJECT ||--o{ ATTACHMENT_FILE : owns
+  ENERGY_OBJECT ||..o{ ATTACHMENT_FILE : "application UUID relation, not SQLite FK"
   ENERGY_OBJECT {
     string id PK
     string name UK
@@ -13,9 +13,10 @@ erDiagram
     double kwh
   }
   ATTACHMENT_FILE {
-    string id PK
-    string objectId FK
+    string id "UUID directory, private files"
+    string building "object UUID, application relation; not SQLite FK"
     string kind
     string name
     long size
+    long addedAt
   }

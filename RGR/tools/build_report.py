@@ -1,6 +1,6 @@
 """Build the native DOCX from verified RGR content, actual sources and actual screenshots."""
 from pathlib import Path
-import json, textwrap
+import json, textwrap, re
 import math
 from docx import Document
 from docx.shared import Mm, Pt, RGBColor
@@ -39,7 +39,7 @@ doc=Document();section=doc.sections[0]
 section.page_width=Mm(210);section.page_height=Mm(297)
 section.top_margin=section.bottom_margin=section.left_margin=Mm(25);section.right_margin=Mm(10)
 section.footer_distance=Mm(12)
-for name in ['Normal','Title','Heading 1','Heading 2','Caption']:
+for name in ['Normal','Title','Heading 1','Heading 2','Heading 3','Caption']:
     style=doc.styles[name];style.font.name='Times New Roman';style.font.size=Pt(14);style.font.color.rgb=RGBColor(0,0,0)
     style.paragraph_format.space_before=Pt(0);style.paragraph_format.space_after=Pt(0)
     style.paragraph_format.line_spacing=1.5
@@ -54,9 +54,11 @@ normal.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
 doc.styles['Heading 1'].paragraph_format.first_line_indent=Mm(0)
 doc.styles['Heading 1'].paragraph_format.alignment=WD_ALIGN_PARAGRAPH.CENTER
 doc.styles['Heading 1'].font.bold=True
-doc.styles['Heading 2'].paragraph_format.first_line_indent=Mm(12.5)
-doc.styles['Heading 2'].font.bold=True
-for name in ['Heading 1','Heading 2']:
+for name in ['Heading 2','Heading 3']:
+    doc.styles[name].paragraph_format.first_line_indent=Mm(12.5)
+    doc.styles[name].paragraph_format.alignment=WD_ALIGN_PARAGRAPH.LEFT
+    doc.styles[name].font.bold=True
+for name in ['Heading 1','Heading 2','Heading 3']:
     doc.styles[name].paragraph_format.keep_with_next=True
     doc.styles[name].paragraph_format.space_after=Pt(14)
 
@@ -72,7 +74,9 @@ def p(text='',align=None,size=None,bold=False):
         if size:r.font.size=Pt(size)
         r.bold=bold
     return value
-def title(text):apply_break(doc.add_paragraph(text,'Heading 1'))
+def title(text):
+    level = 3 if re.match(r'^\d+\.\d+\.\d+\s',text) else 2 if re.match(r'^\d+\.\d+\s',text) or text=='Завдання та межі розробки' else 1
+    apply_break(doc.add_paragraph(text,f'Heading {level}'))
 def br():
     global pending_break
     pending_break=True
@@ -140,6 +144,7 @@ for index,page in enumerate(pages):
             p('Ê(h) = (ΣEᵢ / n) · h / 24                         (3.1)',WD_ALIGN_PARAGRAPH.CENTER)
             p('де Eᵢ — добове споживання у кВт·год; n — кількість наявних днів; h — горизонт у годинах.')
             p('Для 20 і 30 кВт·год середнє становить 25 кВт·год/добу, а прогноз на сім діб — 175 кВт·год. Це перевірка формули (3.1), а не оцінка похибки для реального об’єкта.')
+        elif re.match(r'^\d+\.\d+\s',text):title(text)
         else:p(text)
     if 'code' in page:
         image=code_image(page['code'],index)
@@ -147,7 +152,10 @@ for index,page in enumerate(pages):
         p('Джерело: '+page['code']['file']+f", рядки {page['code']['start']}–{page['code']['end']}.",WD_ALIGN_PARAGRAPH.LEFT,10)
     if 'image' in page:picture(docs/page['image'],page.get('imageHeight',130),page['caption'])
     if 'table' in page:
-        spec=page['table'];p(spec['caption'],WD_ALIGN_PARAGRAPH.LEFT,12)
+        spec=page['table'];cap=p(spec['caption'],size=12)
+        cap.alignment=WD_ALIGN_PARAGRAPH.LEFT
+        cap.paragraph_format.space_before=Pt(21)
+        cap.paragraph_format.keep_with_next=True
         table=doc.add_table(rows=1,cols=len(spec['headers']));table.style='Table Grid'
         for cell,text in zip(table.rows[0].cells,spec['headers']):cell.text=text
         for row in spec['rows']:
@@ -158,6 +166,8 @@ for index,page in enumerate(pages):
                 for para in cell.paragraphs:
                     para.paragraph_format.first_line_indent=Mm(0);para.paragraph_format.line_spacing=1.05
                     for run in para.runs:run.font.size=Pt(12);run.bold=False
+        gap=p('');gap.paragraph_format.line_spacing=1.5;gap.paragraph_format.space_after=Pt(0)
+        for run in gap.runs:run.font.size=Pt(21)
     for text in page.get('after',[]):p(text)
 for offset in (0,8):
     br();title('СПИСОК ВИКОРИСТАНИХ ДЖЕРЕЛ' if offset==0 else 'Список використаних джерел (продовження)')
@@ -186,7 +196,7 @@ for index,path in enumerate(sorted((docs/'evidence/screenshots').glob('*.png')),
     br();title(f'Екран Б.{index}')
     picture(path,205,f'Рисунок Б.{index} - {labels[index-1]}')
 br();title('ДОДАТОК В');p('Фактичні результати перевірок',WD_ALIGN_PARAGRAPH.CENTER,14,True)
-for text in ['JVM: 26 тестів, 0 failures. Android: 13 тестів на API36, 0 failures. FastAPI: 4 тести, 0 failures.','Debug APK та androidTest APK зібрано. Lint: 0 errors, 24 warnings. Повні журнали, XML та HTML розташовані в docs/evidence.','Android-сценарії: ApiUiTest (1), AppScenarioTest (1), DocumentsTest (3), LiveApiTest (1), RepositoryTest (7).','Докази прив’язані до RGR, а не до попередніх практичних робіт. Перед відтворенням перевірок слід запустити FastAPI; UI-сценарії створюють навчальні об’єкти та потребують чистої тестової БД.','Межі: API24/34 не запускалися окремо, фізичний пристрій не підключався, системні SAF-діалоги не пройдено наскрізним UI-тестом. Погодження завдання викладачем і остаточне оцінювання не замінюються результатами тестів.']:
+for text in ['JVM: 26 тестів, 0 failures. Android: 13 тестів на API36, 0 failures. FastAPI: 4 тести, 0 failures.','Debug APK та androidTest APK зібрано. Lint: 0 errors, 17 warnings. Повні журнали, XML та HTML розташовані в docs/evidence.','Android-сценарії: ApiUiTest (1), AppScenarioTest (1), DocumentsTest (3), LiveApiTest (1), RepositoryTest (7).','Докази прив’язані до RGR, а не до попередніх практичних робіт. Перед відтворенням перевірок слід запустити FastAPI; UI-сценарії створюють навчальні об’єкти та потребують чистої тестової БД.','Межі: API24/34 не запускалися окремо, фізичний пристрій не підключався, системні SAF-діалоги не пройдено наскрізним UI-тестом. Погодження завдання викладачем і остаточне оцінювання не замінюються результатами тестів.']:
     p(text)
 doc.save(docs/'RGR_Report.docx')
 (build/'sources.json').write_text(json.dumps(sources,ensure_ascii=False,indent=2),encoding='utf-8')

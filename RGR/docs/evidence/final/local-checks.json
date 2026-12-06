@@ -19,11 +19,13 @@
     "skipped": 0
   },
   "lint": {
-    "Warning": 24
+    "Warning": 17
   },
   "outsideRgrChanges": [],
+  "trackedWrapperJar": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3",
   "publicationScan": "No keystore/local.properties/build cache or recognizable private key/GitHub/AWS credential patterns in included text files.",
   "brokenLocalMarkdownLinks": [],
+  "auditRemediationDocumentChecks": "Pass: heading levels, module 4/5 snippets, table reference, bibliography 2/15/16.",
   "reportPageMap": {
     "Вступ": 4,
     "1 Аналіз предметної галузі": 6,
@@ -40,17 +42,17 @@
   "artifacts": {
     "RGR_Report.pdf": {
       "pages": 80,
-      "sha256": "0d485722abe611d3b425031bbab813221486354d5306bfa1cee1c3ba6776e422"
+      "sha256": "2889c7da42a6ecf43762567578a1b0108ee5b3ce632546cbcd9abb358e4a6aa8"
     },
     "RGR_Presentation.pdf": {
       "pages": 14,
-      "sha256": "dadab384348a118ade5a1db819d77b6229d2b1485db901393bd426e3b091e7d3"
+      "sha256": "a892243d7331b7357708f6de335e87c3c36b072857603b8910bb688df94ff8ff"
     },
     "RGR_Report.docx": {
-      "sha256": "9bf8e13f42c2640e32ffc82549475f153601eacfa2de4843395234fc5d0b4401"
+      "sha256": "23b2c2e6a0a44194d9ca2ab87b8c67dd06cdeacac733b085222551032d3c2617"
     },
     "RGR_Presentation.pptx": {
-      "sha256": "8c11e9ac52940145419e4d5ccec89ed0d30d03ad36e4536d7916d9e7801fa294"
+      "sha256": "32e31e1fd0f282568f213a2c9aef98319e98e9890eabfe122f9ebcc76cd436c5"
     }
   }
 }

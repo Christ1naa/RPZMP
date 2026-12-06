@@ -1,7 +1,7 @@
 {
   "schemaVersion": "presentation-finalization.v1",
-  "finalSha256": "8c11e9ac52940145419e4d5ccec89ed0d30d03ad36e4536d7916d9e7801fa294",
-  "byteCount": 1928482,
+  "finalSha256": "32e31e1fd0f282568f213a2c9aef98319e98e9890eabfe122f9ebcc76cd436c5",
+  "byteCount": 1927271,
   "packageIntegrity": {
     "chart_count": 0,
     "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
@@ -130,7 +130,7 @@
     "performed": true,
     "passed": true,
     "slideCount": 14,
-    "sha256": "8c11e9ac52940145419e4d5ccec89ed0d30d03ad36e4536d7916d9e7801fa294",
+    "sha256": "32e31e1fd0f282568f213a2c9aef98319e98e9890eabfe122f9ebcc76cd436c5",
     "runtimeNodeModules": "C:/Users/tinav/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
     "nodeExecutable": "C:\\Users\\tinav\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe"
   },
@@ -169,7 +169,7 @@
     "native_chart_count": 0,
     "native_powerpoint_verified": false,
     "passed": true,
-    "presentation_sha256": "8c11e9ac52940145419e4d5ccec89ed0d30d03ad36e4536d7916d9e7801fa294",
+    "presentation_sha256": "32e31e1fd0f282568f213a2c9aef98319e98e9890eabfe122f9ebcc76cd436c5",
     "review_items": [],
     "schema_version": "presentation-native-chart-titles.v1",
     "slide_count": 14,

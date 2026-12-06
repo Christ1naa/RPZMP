@@ -1,0 +1,7 @@
+﻿{
+    "export":  "C:/Projects/RGR-wrapper-check-20261206-100020",
+    "sourceCommit":  "23c06884beafd648cdd4c7712a18cd712ce2f6b7",
+    "exitCode":  0,
+    "wrapperSHA256":  "76805E32C009C0CF0DD5D206BDDC9FB22EA42E84DB904B764F3047DE095493F3",
+    "note":  "Fresh git archive extraction; existing Gradle distribution cache reused. No local.properties or old build directories copied."
+}

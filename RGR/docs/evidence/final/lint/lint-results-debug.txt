@@ -20,39 +20,13 @@ C:\Projects\RPZMP-RGR\RGR\app\build.gradle.kts:12: Warning: Not targeting the la
 
    https://developer.android.com/distribute/best-practices/develop/target-sdk.html
 
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:2: Warning: A newer version of com.android.application than 9.4.1 is available: 9.5.3 [AndroidGradlePluginVersion]
-agp = "9.4.1"
-      ~~~~~~~
-
-   Explanation for issues of type "AndroidGradlePluginVersion":
-   This detector looks for usage of the Android Gradle Plugin where the
-   version you are using is not the current stable release. Using older
-   versions is fine, and there are cases where you deliberately want to stick
-   with an older version. However, you may simply not be aware that a more
-   recent version is available, and that is what this lint check helps find.
-
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:5: Warning: A newer version of androidx.compose:compose-bom than 2026.02.01 is available: 2026.12.00 [GradleDependency]
-compose = "2026.02.01"
-          ~~~~~~~~~~~~
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:6: Warning: A newer version of androidx.room:room-compiler than 2.8.4 is available: 2.8.5 [GradleDependency]
-room = "2.8.4"
-       ~~~~~~~
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:6: Warning: A newer version of androidx.room:room-ktx than 2.8.4 is available: 2.8.5 [GradleDependency]
-room = "2.8.4"
-       ~~~~~~~
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:6: Warning: A newer version of androidx.room:room-runtime than 2.8.4 is available: 2.8.5 [GradleDependency]
-room = "2.8.4"
-       ~~~~~~~
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:6: Warning: A newer version of androidx.room:room-testing than 2.8.4 is available: 2.8.5 [GradleDependency]
-room = "2.8.4"
-       ~~~~~~~
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:7: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.10.0 is available: 2.11.1 [GradleDependency]
+C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:7: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.10.0 is available: 2.11.0 [GradleDependency]
 lifecycle = "2.10.0"
             ~~~~~~~~
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:7: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.10.0 is available: 2.11.1 [GradleDependency]
+C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:7: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.10.0 is available: 2.11.0 [GradleDependency]
 lifecycle = "2.10.0"
             ~~~~~~~~
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:7: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-ktx than 2.10.0 is available: 2.11.1 [GradleDependency]
+C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:7: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel-ktx than 2.10.0 is available: 2.11.0 [GradleDependency]
 lifecycle = "2.10.0"
             ~~~~~~~~
 C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:17: Warning: A newer version of androidx.activity:activity-compose than 1.8.0 is available: 1.13.0 [GradleDependency]
@@ -61,9 +35,6 @@ activity = { module = "androidx.activity:activity-compose", version = "1.8.0" }
 C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:18: Warning: A newer version of androidx.core:core-ktx than 1.10.1 is available: 1.19.1 [GradleDependency]
 core = { module = "androidx.core:core-ktx", version = "1.10.1" }
                                                       ~~~~~~~~
-C:\Projects\RPZMP-RGR\RGR\gradle\libs.versions.toml:22: Warning: A newer version of androidx.navigation:navigation-compose than 2.9.8 is available: 2.10.2 [GradleDependency]
-navigation = { module = "androidx.navigation:navigation-compose", version = "2.9.8" }
-                                                                            ~~~~~~~
 
    Explanation for issues of type "GradleDependency":
    This detector looks for usages of libraries where the version you are using
@@ -196,4 +167,4 @@ C:\Projects\RPZMP-RGR\RGR\app\src\main\java\ua\kpi\energyforecast\rgr\data\Energ
    </lint>
    ```
 
-0 errors, 24 warnings
+0 errors, 17 warnings

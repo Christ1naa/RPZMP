@@ -1,14 +1,20 @@
 classDiagram
-  MainActivity --> EnergyViewModel
-  MainActivity --> NavHost
+  MainActivity --> EnergyApp
+  EnergyApp --> NavHost
+  EnergyApp --> EnergyViewModel
+  EnergyApp --> ForecastViewModel
+  EnergyApp --> DocumentsViewModel
   EnergyViewModel --> EnergyRepository
-  EnergyViewModel --> DailyEnergyForecast
+  ForecastViewModel --> EnergyViewModel : StateFlow history
+  ForecastViewModel --> DailyEnergyForecast
   EnergyRepository <|.. RoomEnergyRepository
   RoomEnergyRepository --> EnergyDatabase
   RoomEnergyRepository --> EnergyApi
   EnergyDatabase --> EnergyDao
-  EnergyDao --> EnergyObject
+  EnergyDao --> ObjectEntity
   EnergyDao --> ReadingEntity
-  ReadingEntity --> EnergyObject : objectId FK
-  EnergyViewModel --> AttachmentStore
-  EnergyViewModel --> EnergyPdf
+  ReadingEntity --> ObjectEntity : objectId FK
+  ObjectEntity --> EnergyObject : domain mapping
+  DocumentsViewModel --> AttachmentStore
+  DocumentsViewModel --> EnergyReport
+  DocumentsViewModel --> EnergyPdf

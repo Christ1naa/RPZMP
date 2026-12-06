@@ -1,0 +1,14 @@
+﻿{
+    "startedUtc":  "2026-12-06T09:03:29.5964826Z",
+    "tasks":  [
+                  ":app:assembleRelease",
+                  ":app:bundleRelease",
+                  "--console=plain",
+                  "--offline"
+              ],
+    "source":  "RGR",
+    "sha":  "23c06884beafd648cdd4c7712a18cd712ce2f6b7",
+    "dirty":  [
+
+              ]
+}

@@ -1,0 +1,15 @@
+﻿{
+    "startedUtc":  "2026-12-06T08:59:45.8839840Z",
+    "tasks":  [
+                  ":app:assembleDebug",
+                  ":app:assembleDebugAndroidTest",
+                  ":app:lintDebug",
+                  "--console=plain",
+                  "--offline"
+              ],
+    "source":  "RGR",
+    "sha":  "a572479f5837798267925d5295342ef2f42e9422",
+    "dirty":  [
+
+              ]
+}
