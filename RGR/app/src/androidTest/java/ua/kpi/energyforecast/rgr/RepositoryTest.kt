@@ -75,4 +75,19 @@ class RepositoryTest {
         try {repo.saveObject(EnergyObject(name=obj.name));fail("Expected name conflict")}catch(_:IllegalArgumentException){}
         assertEquals(1,repo.objects.first().size)
     }
+    @Test fun persistedHistorySurvivesDatabaseCloseAndOfflineReopen()=runBlocking {
+        val context=ApplicationProvider.getApplicationContext<android.content.Context>()
+        val name="rgr-persistence-test.db"
+        context.deleteDatabase(name)
+        fun open()=Room.databaseBuilder(context,EnergyDatabase::class.java,name).build()
+        var saved=open()
+        try {
+            var repository=RoomEnergyRepository(saved,energyApi())
+            repository.saveObject(obj);repository.addReading(obj.id,"2026-11-01",42.0)
+            saved.close();saved=open()
+            repository=RoomEnergyRepository(saved,object:EnergyApi {override suspend fun readings(objectId:String):RemoteBatch=throw IOException("offline")})
+            assertEquals(42.0,repository.readings.first().single().kwh,0.0)
+            assertEquals(obj,repository.objects.first().single())
+        } finally {saved.close();context.deleteDatabase(name)}
+    }
 }
