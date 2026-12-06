@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=TB,bgcolor=white];
+node [shape=box,fontname="Arial",fontsize=13,style="rounded,filled",fillcolor="#F0F7F7",color="#14686E"];
+catalog [label="Каталог\nпошук, тип, сортування"];
+form [label="Створення / редагування\nназва, тип, адреса"];
+details [label="Деталі об'єкта\nстабільний UUID"];
+readings [label="Показники\nвведення, API, CSV/JSON"];
+forecast [label="Прогноз\nгоризонт 1–365 діб"];
+analytics [label="Аналітика\nграфік, періоди, об'єкти"];
+docs [label="Документи\nфото, PDF, DOCX, звіт"];
+catalog -> form [dir=both];catalog -> details [dir=both];details -> form [dir=both];
+details -> readings [dir=both];details -> forecast [dir=both];details -> analytics [dir=both];details -> docs [dir=both];
+}

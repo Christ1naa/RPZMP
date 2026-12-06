@@ -1,0 +1,13 @@
+digraph G {
+graph [rankdir=TB,bgcolor=white];
+node [shape=box,fontname="Arial",fontsize=12,style="rounded,filled",fillcolor="#F0F7F7",color="#14686E"];
+edge [fontname="Arial",fontsize=10,color="#526677"];
+input [label="Ручне введення / CSV або JSON / REST"];
+validation [label="Перевірка дат, значень, об'єктів і дублікатів"];
+tx [label="Repository: Room transaction\nтотожний повтор = пропуск\nконфлікт = скасування пакета"];
+db [shape=cylinder,label="Room: objects + readings"];
+flow [label="DAO Flow → EnergyViewModel StateFlow"];
+screens [label="Compose: історія, графік, прогноз"];
+export [label="Знімок даних → PDF / CSV / JSON"];
+input -> validation -> tx -> db -> flow -> screens -> export;
+}

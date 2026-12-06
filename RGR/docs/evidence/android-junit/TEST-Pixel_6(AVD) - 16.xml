@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="13" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-05T10:05:32" hostname="localhost">
+  <testsuite name="ua.kpi.energyforecast.rgr.ApiUiTest" tests="1" failures="0" errors="0" skipped="0" time="10.844" timestamp="2026-12-05T10:05:32" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="userSyncActionReallyUpdatesSavedHistory" classname="ua.kpi.energyforecast.rgr.ApiUiTest" time="10.844" />
+  </testsuite>
+  <testsuite name="ua.kpi.energyforecast.rgr.AppScenarioTest" tests="1" failures="0" errors="0" skipped="0" time="17.524" timestamp="2026-12-05T10:05:32" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="createObjectReadingsForecastAnalyticsAndDocuments" classname="ua.kpi.energyforecast.rgr.AppScenarioTest" time="17.524" />
+  </testsuite>
+  <testsuite name="ua.kpi.energyforecast.rgr.DocumentsTest" tests="3" failures="0" errors="0" skipped="0" time="0.392" timestamp="2026-12-05T10:05:32" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="realMeterPhotoImportPreviewRenameExportAndDelete" classname="ua.kpi.energyforecast.rgr.DocumentsTest" time="0.070" />
+    <testcase name="docxTextPreviewAndInvalidFileRejection" classname="ua.kpi.energyforecast.rgr.DocumentsTest" time="0.051" />
+    <testcase name="pdfReportHasExpectedPagesAndReadablePreview" classname="ua.kpi.energyforecast.rgr.DocumentsTest" time="0.271" />
+  </testsuite>
+  <testsuite name="ua.kpi.energyforecast.rgr.LiveApiTest" tests="1" failures="0" errors="0" skipped="0" time="0.538" timestamp="2026-12-05T10:05:32" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="localFastApiThroughRetrofitRoomAndForecast" classname="ua.kpi.energyforecast.rgr.LiveApiTest" time="0.538" />
+  </testsuite>
+  <testsuite name="ua.kpi.energyforecast.rgr.RepositoryTest" tests="7" failures="0" errors="0" skipped="0" time="0.252" timestamp="2026-12-05T10:05:32" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="saveReadObserveRenameAndDelete" classname="ua.kpi.energyforecast.rgr.RepositoryTest" time="0.049" />
+    <testcase name="duplicateImportIsIdempotentAndConflictRollsBackWholeBatch" classname="ua.kpi.energyforecast.rgr.RepositoryTest" time="0.032" />
+    <testcase name="invalidServerPayloadDoesNotChangeLocalHistory" classname="ua.kpi.energyforecast.rgr.RepositoryTest" time="0.022" />
+    <testcase name="apiSyncPersistsAndOfflineKeepsData" classname="ua.kpi.energyforecast.rgr.RepositoryTest" time="0.034" />
+    <testcase name="unknownObjectAndDuplicateBatchDoNotPartiallyWrite" classname="ua.kpi.energyforecast.rgr.RepositoryTest" time="0.023" />
+    <testcase name="foreignKeyAndUniqueNameAreEnforced" classname="ua.kpi.energyforecast.rgr.RepositoryTest" time="0.016" />
+    <testcase name="persistedHistorySurvivesDatabaseCloseAndOfflineReopen" classname="ua.kpi.energyforecast.rgr.RepositoryTest" time="0.076" />
+  </testsuite>
+</testsuites>

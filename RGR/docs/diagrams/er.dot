@@ -1,0 +1,10 @@
+digraph G {
+graph [rankdir=LR,bgcolor=white,nodesep=.5];
+node [shape=record,fontname="Arial",fontsize=12,color="#14686E",style=filled,fillcolor="#F0F7F7"];
+edge [fontname="Arial",fontsize=11];
+objects [label="{objects (Room)|PK id: String UUID\lUK name: String\ltype: String\laddress: String\l}"];
+readings [label="{readings (Room)|PK, FK objectId: String\lPK date: ISO String\lkwh: Double\l}"];
+attachments [label="{attachments (private files)|id: UUID directory\lbuilding: stable object UUID\lkind, name, size, addedAt\lcontent + metadata.json\l}"];
+objects -> readings [label="1 : N\nFK RESTRICT"];
+objects -> attachments [label="1 : N\napplication relation",style=dashed];
+}

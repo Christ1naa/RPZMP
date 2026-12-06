@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-06",
+  "jvm": {
+    "tests": 26,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "android": {
+    "tests": 13,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "server": {
+    "tests": 4,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Warning": 24
+  },
+  "outsideRgrChanges": [],
+  "publicationScan": "No keystore/local.properties/build cache or recognizable private key/GitHub/AWS credential patterns in included text files.",
+  "brokenLocalMarkdownLinks": [],
+  "reportPageMap": {
+    "Вступ": 4,
+    "1 Аналіз предметної галузі": 6,
+    "2 Проєктування архітектури": 10,
+    "3 Реалізація п’яти модулів": 15,
+    "4 Тестування застосунку": 25,
+    "Висновки": 28,
+    "Список використаних джерел": 29,
+    "Додаток А. Лістинг основних класів": 31,
+    "Додаток Б. Скриншоти екранів": 71,
+    "Додаток В. Результати перевірок": 80
+  },
+  "mainTextPages": 25,
+  "artifacts": {
+    "RGR_Report.pdf": {
+      "pages": 80,
+      "sha256": "0d485722abe611d3b425031bbab813221486354d5306bfa1cee1c3ba6776e422"
+    },
+    "RGR_Presentation.pdf": {
+      "pages": 14,
+      "sha256": "dadab384348a118ade5a1db819d77b6229d2b1485db901393bd426e3b091e7d3"
+    },
+    "RGR_Report.docx": {
+      "sha256": "9bf8e13f42c2640e32ffc82549475f153601eacfa2de4843395234fc5d0b4401"
+    },
+    "RGR_Presentation.pptx": {
+      "sha256": "8c11e9ac52940145419e4d5ccec89ed0d30d03ad36e4536d7916d9e7801fa294"
+    }
+  }
+}

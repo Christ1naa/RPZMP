@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",nodesep=.35,ranksep=.6];
+node [shape=record,fontname="Arial",fontsize=11,color="#14686E",style=filled,fillcolor="#F0F7F7"];
+edge [fontname="Arial",fontsize=9,color="#526677"];
+UI [label="{EnergyApp / Navigation|каталог, деталі, показники\nпрогноз, аналітика, документи|collectAsStateWithLifecycle()}" ];
+VM [label="{EnergyViewModel|state: StateFlow EnergyState|saveObject()\naddReading()\nimportText()\nsync()}" ];
+FVM [label="{ForecastViewModel|state: StateFlow ForecastState|setDays()}"];
+DVM [label="{DocumentsViewModel|state: StateFlow DocumentsState|attach(), preview()\nreport(), exportReport()}" ];
+Repo [label="{EnergyRepository|objects: Flow\nreadings: Flow|saveObject(), importReadings()\naddReading(), deleteReading(), sync()}" ];
+Impl [label="{RoomEnergyRepository|db: EnergyDatabase\napi: EnergyApi|merge() transaction}" ];
+DB [label="{EnergyDatabase|version = 1|dao(): EnergyDao}" ];
+DAO [label="{EnergyDao|objects(), readings()\nobjectSnapshot(), readingSnapshot()|insertObject(), updateObject()\ninsertReadings(), deleteReading()}" ];
+API [label="{EnergyApi|Retrofit REST|GET /v1/readings}" ];
+Forecast [label="{DailyEnergyForecast|mean × hours / 24|calculate()}" ];
+Files [label="{AttachmentStore / EnergyPdf|private files, stable object ID|import(), preview(), export()\nwrite()}" ];
+UI -> VM; UI -> FVM; UI -> DVM;
+VM -> Repo; Impl -> Repo [arrowhead=empty,style=dashed];
+Impl -> DB; DB -> DAO; Impl -> API;
+FVM -> VM [label="StateFlow history"];FVM -> Forecast;DVM -> Files;
+}

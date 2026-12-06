@@ -5,6 +5,11 @@ local.properties
 *.jks
 .idea/
 __pycache__/
+.pytest_cache/
+.presentation-work/
+.presentation-output/
+docs/evidence/screenshots/evidence/
+docs/build/
 .venv/
 docs/sources/*.txt
 !docs/sources/methodology.txt

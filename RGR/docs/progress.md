@@ -1,26 +1,41 @@
-# Продовження роботи RGR
+﻿# Продовження та поточний стан RGR
 
-Поточний етап: базову реалізацію п'яти модулів створено; тривають Android-перевірки.
-Worktree C:/Projects/RPZMP-RGR; гілка feature/rgr; база ee50f979c0132a8ac4a7521b6c7a34405083f1a1.
-Публікацію не дозволено. Попередні PW/CW не змінювати.
+Дата: 05.12.2026, Europe/Amsterdam. Worktree C:/Projects/RPZMP-RGR, тека RGR,
+гілка feature/rgr. База ee50f979c0132a8ac4a7521b6c7a34405083f1a1.
+Коміт основної реалізації cc7e218; фінальний локальний SHA див. git rev-parse HEAD.
+Push/merge/Classroom/Google Play не дозволені та не виконувалися.
 
-Прочитати requirements.md та implementation-plan.md перед продовженням.
-Методичка 22 с. прочитана повністю, обидві локальні PDF тотожні; джерела у docs/sources/.
-Немає підпису викладача; п'ять модулів є проєктним рішенням. Записка/презентація ще НЕ готові.
-Нові результати: debug APK, androidTest APK, 26 JVM-тестів успішно; Lint 0 errors/24 warnings.
-Успішний запуск: docs/evidence/build-20261204-*/result.json з exitCode 0 (див. найновіший).
-4 FastAPI тести успішні: docs/evidence/server-tests.xml. API запущено 127.0.0.1:8000 (PID20908).
-Емулятор Pixel_6 API36 запущено без вікна, emulator-5554. Room/Compose instrumentation
-зараз запущені; перевірити docs/evidence/android-first-run.txt та exec session95666.
-Не використовувати числа PW06 як результати RGR. Документи ще не створено.
+Виконано: аналіз 22-сторінкової методички, порівняння основ, чистий RGR із ядром PW06,
+Room/Retrofit/Navigation/MVVM/StateFlow/Flow/Version Catalog; min24/target34, compile37.
+П’ять модулів; реальна кнопка API → FastAPI → Retrofit → Room → UI/прогноз.
+26 JVM, 13 Android API36, 4 FastAPI успішні; Lint 0 errors/24 warnings.
+Debug APK, androidTest APK, оптимізовані непідписані release APK/AAB успішно зібрано.
+DOCX/PDF звіт: 80 сторінок, основний текст4–28 (25 с.), до додатків30 с.
+PPTX/PDF: 14 слайдів; ескізи, UML/ER/потоки/навігація; README й defence-guide.
+Один компактний набір XML/HTML/Lint — docs/evidence/final; журнали команд залишено.
 
-Після нових підтверджених змін повторювати відповідні перевірки. Код не змінювати під час
-компіляції: це вже спричинило один проміжний compile failure через новий ForecastViewModel;
-стабільний повтор успішний. Виправлено також NetworkSecurityConfig includeSubdomains,
-неповне перенесення ReadingFiles та відсутній desugar cache. TLS не відключали:
-для завантаження використано перевірений локальний CA із PW06-stage3 environment/pw06-cacerts.
+Підпис викладача відсутній; п’ять модулів — проєктне рішення, не цитата завдання.
+Методичка та силабус говорять про дві частини; Classroom має одне завдання за контекстом.
+Погодження порядку здачі — організаційне питання. API24/34 та фізичний Samsung окремо
+не запускалися. SAF-діалоги не охоплено наскрізним UI-тестом. Прогноз не має підтвердженої
+точності на реальній незалежній вибірці. Release локальний HTTP не дозволяє; демонстрація debug.
 
-Доступний Python: C:/Users/tinav/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe.
-PDF-модулі: PYTHONPATH=C:/Projects/PW06-tools, доступ потребував escalated execution.
+Під час знімання був окремий ANR Android System UI емулятора. Кадри з діалогом не використано
+в документах; один збережено як environment/system-ui-anr.png. Після закриття системного
+діалогу сценарій успішно повторено; PixelCopy fence усунув відставання кадру після scroll.
+Фінальні скриншоти: evidence/screenshots, журнал screenshot-render-fence.txt.
+
+Для незалежного аудиту почати з requirements.md, verification.md, local-audit.md і README.
+Не змінювати PW01–PW06/CW й основне брудне дерево RPZMP. Не повторювати повний набір без
+нових змін. Для Android-тестів потрібні FastAPI, емулятор і чиста тестова БД RGR (див. README).
+
+Python: C:/Users/tinav/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe.
+PDF: PYTHONPATH=C:/Projects/PW06-tools; API: PYTHONPATH=C:/Projects/RGR-tools.
 JDK: C:/Program Files/Android/Android Studio/jbr; SDK: C:/Users/tinav/AppData/Local/Android/Sdk.
-Наявний Gradle dependency cache: C:/Projects/RPZMP/tmp/pw06-gradle. Не копіювати кеші у RGR/Git.
+Gradle dependency cache: C:/Projects/RPZMP/tmp/pw06-gradle. Кеш не копіювати в Git.
+TLS: перевірений public-CA truststore PW06-stage3-evidence-20261201/environment/pw06-cacerts.
+LibreOffice26.8.3 розпаковано в C:/Projects/RGR-tools/LibreOffice, підпис MSI The Document
+Foundation перевірено Valid. Платний Office/активація не використовувалися.
+Проміжні рендери/моделі в docs/build і .presentation-* виключено з Git.
+
+Фінальна локальна перевірка 06.12.2026: візуально переглянуто всі 80 сторінок PDF записки та 14 слайдів. Автоматична звірка XML/Lint, комплектності, локальних посилань, меж RGR і контрольних сум — tools/local_audit.py; результати docs/evidence/final/local-checks.json та document-qa.json. Комплект підготовлено для незалежного аудиту. Публікацію не виконувати без окремого дозволу.
