@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1330" viewBox="0 0 1600 1330"><rect width="100%" height="100%" fill="white"/>
+<text x="800" y="56.28" text-anchor="middle" font-family="Arial" font-size="42" font-weight="bold" fill="#17202a">DocTrack: компоненти фінальної реалізації</text>
+<rect x="390" y="105" width="820" height="130" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<rect x="1174" y="117" width="24" height="30" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1167" y="121" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1167" y="137" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<text x="800.0" y="181.56" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#17202a">Android: DocTrackApp / Navigation Compose</text>
+<rect x="60" y="345" width="680" height="150" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<rect x="704" y="357" width="24" height="30" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="697" y="361" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="697" y="377" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<text x="400.0" y="396.56" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#17202a">Локальні екрани</text>
+<line x1="60" y1="423" x2="740" y2="423" stroke="#40546a" stroke-width="3" />
+<text x="400.0" y="469.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="normal" fill="#17202a">Записи, терміни, деталі, форма</text>
+<rect x="890" y="345" width="650" height="150" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<rect x="1504" y="357" width="24" height="30" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1497" y="361" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1497" y="377" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<text x="1215.0" y="396.56" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#17202a">ServerScreen / DocTrackApi</text>
+<line x1="890" y1="423" x2="1540" y2="423" stroke="#40546a" stroke-width="3" />
+<text x="1215.0" y="469.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="normal" fill="#17202a">Демонстраційний JSON, PUT / GET</text>
+<line x1="610" y1="235" x2="400" y2="345" stroke="#40546a" stroke-width="3" />
+<polygon points="400,345 411.43381671496024,331.0979197481566 417.93875876359243,343.51644547736345" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<line x1="1000" y1="235" x2="1200" y2="345" stroke="#40546a" stroke-width="3" />
+<polygon points="1200,345 1182.0951066635296,343.152083711416 1188.8511546874238,330.86836003160823" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<rect x="60" y="600" width="680" height="150" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<rect x="704" y="612" width="24" height="30" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="697" y="616" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="697" y="632" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<text x="400.0" y="651.56" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#17202a">RecordsViewModel / RecordRepository</text>
+<line x1="60" y1="678" x2="740" y2="678" stroke="#40546a" stroke-width="3" />
+<text x="400.0" y="724.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="normal" fill="#17202a">StateFlow; стани читання й запису</text>
+<line x1="400" y1="495" x2="400" y2="600" stroke="#40546a" stroke-width="3" />
+<polygon points="400,600 392.9904698384443,583.4209021079481 407.0095301615557,583.4209021079481" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<rect x="60" y="850" width="680" height="155" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<rect x="704" y="862" width="24" height="30" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="697" y="866" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="697" y="882" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<text x="400.0" y="901.56" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#17202a">RoomRecordRepository / Room</text>
+<line x1="60" y1="928" x2="740" y2="928" stroke="#40546a" stroke-width="3" />
+<text x="400.0" y="977.04" text-anchor="middle" font-family="Arial" font-size="31" font-weight="normal" fill="#17202a">RecordDao; файл doctrack.db</text>
+<line x1="400" y1="750" x2="400" y2="850" stroke="#40546a" stroke-width="3" />
+<polygon points="400,850 392.9904698384443,833.4209021079481 407.0095301615557,833.4209021079481" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<rect x="890" y="600" width="650" height="150" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<rect x="1504" y="612" width="24" height="30" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1497" y="616" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1497" y="632" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<text x="1215.0" y="651.56" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#17202a">FastAPI / Pydantic</text>
+<line x1="890" y1="678" x2="1540" y2="678" stroke="#40546a" stroke-width="3" />
+<text x="1215.0" y="724.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="normal" fill="#17202a">Маршрути; валідація; HTTP-відповіді</text>
+<line x1="1215" y1="495" x2="1215" y2="600" stroke="#40546a" stroke-width="3" />
+<polygon points="1215,600 1207.9904698384444,583.4209021079481 1222.0095301615556,583.4209021079481" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<text x="1215.0" y="532.02" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">HTTP / JSON</text>
+<rect x="890" y="850" width="650" height="155" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<rect x="1504" y="862" width="24" height="30" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1497" y="866" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1497" y="882" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<text x="1215.0" y="901.56" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#17202a">RecordRepository / SQLite</text>
+<line x1="890" y1="928" x2="1540" y2="928" stroke="#40546a" stroke-width="3" />
+<text x="1215.0" y="977.04" text-anchor="middle" font-family="Arial" font-size="31" font-weight="normal" fill="#17202a">Окремий серверний файл records.sqlite3</text>
+<line x1="1215" y1="750" x2="1215" y2="850" stroke="#40546a" stroke-width="3" />
+<polygon points="1215,850 1207.9904698384444,833.4209021079481 1222.0095301615556,833.4209021079481" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<rect x="60" y="1110" width="680" height="150" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<rect x="704" y="1122" width="24" height="30" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="697" y="1126" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="697" y="1142" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<text x="400.0" y="1161.56" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#17202a">Tesseract4Android + ukr.traineddata</text>
+<line x1="60" y1="1188" x2="740" y2="1188" stroke="#40546a" stroke-width="3" />
+<text x="400.0" y="1234.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="normal" fill="#17202a">Локальний OCR → текст у формі → Room</text>
+<rect x="890" y="1110" width="650" height="150" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<rect x="1504" y="1122" width="24" height="30" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1497" y="1126" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<rect x="1497" y="1142" width="12" height="7" fill="white" stroke="#40546a" stroke-width="2"/>
+<text x="1215.0" y="1161.56" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#17202a">Спільні правила model / ui.form</text>
+<line x1="890" y1="1188" x2="1540" y2="1188" stroke="#40546a" stroke-width="3" />
+<text x="1215.0" y="1234.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="normal" fill="#17202a">DocumentRecord; дати; сума; валідація</text>
+<line x1="60" y1="420" x2="25" y2="420" stroke="#40546a" stroke-width="3" />
+<line x1="25" y1="420" x2="25" y2="1185" stroke="#40546a" stroke-width="3" />
+<line x1="25" y1="1185" x2="60" y2="1185" stroke="#40546a" stroke-width="3" />
+<polygon points="60,1185 43.420902107948066,1192.0095301615556 43.420902107948066,1177.9904698384444" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<line x1="740" y1="675" x2="810" y2="675" stroke="#40546a" stroke-width="3" />
+<line x1="810" y1="675" x2="810" y2="1185" stroke="#40546a" stroke-width="3" />
+<line x1="810" y1="1185" x2="890" y2="1185" stroke="#40546a" stroke-width="3" />
+<polygon points="890,1185 873.4209021079481,1192.0095301615556 873.4209021079481,1177.9904698384444" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+</svg>

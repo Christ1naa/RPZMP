@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1350" viewBox="0 0 1600 1350"><rect width="100%" height="100%" fill="white"/>
+<text x="800" y="56.28" text-anchor="middle" font-family="Arial" font-size="42" font-weight="bold" fill="#17202a">DocTrack: основні класи та зв’язки</text>
+<rect x="500" y="110" width="600" height="490" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<text x="800.0" y="160.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="bold" fill="#17202a">DocumentRecord «data class»</text>
+<line x1="500" y1="188" x2="1100" y2="188" stroke="#40546a" stroke-width="3" />
+<text x="800.0" y="255.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">id: String; title: String</text>
+<text x="800.0" y="292.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">type: RecordType</text>
+<text x="800.0" y="329.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">deadline: LocalDate</text>
+<text x="800.0" y="366.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">issuer: String?; issuedOn: LocalDate?</text>
+<text x="800.0" y="403.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">amountMinor: Long?</text>
+<text x="800.0" y="440.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">currency: RecordCurrency?</text>
+<text x="800.0" y="477.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">isPaid: Boolean; note: String?</text>
+<text x="800.0" y="514.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">imagePath: String?</text>
+<text x="800.0" y="551.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">recognizedText: String?</text>
+<rect x="30" y="170" width="380" height="155" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<text x="220.0" y="220.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="bold" fill="#17202a">RecordType</text>
+<line x1="30" y1="248" x2="410" y2="248" stroke="#40546a" stroke-width="3" />
+<text x="220.0" y="277.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">«enum»</text>
+<text x="220.0" y="314.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">DOCUMENT; BILL</text>
+<rect x="1190" y="170" width="380" height="155" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<text x="1380.0" y="220.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="bold" fill="#17202a">RecordCurrency</text>
+<line x1="1190" y1="248" x2="1570" y2="248" stroke="#40546a" stroke-width="3" />
+<text x="1380.0" y="277.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">«enum»</text>
+<text x="1380.0" y="314.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">EUR; UAH; USD</text>
+<line x1="500" y1="250" x2="410" y2="250" stroke="#40546a" stroke-width="3" />
+<polygon points="410,250 426.57909789205195,242.99046983844428 426.57909789205195,257.0095301615557" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<text x="455.0" y="234.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">type</text>
+<line x1="1100" y1="250" x2="1190" y2="250" stroke="#40546a" stroke-width="3" />
+<polygon points="1190,250 1173.420902107948,257.0095301615557 1173.420902107948,242.99046983844428" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<text x="1145.0" y="234.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">currency</text>
+<rect x="30" y="440" width="380" height="170" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<text x="220.0" y="489.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="bold" fill="#17202a">RecordValidator</text>
+<line x1="30" y1="518" x2="410" y2="518" stroke="#40546a" stroke-width="3" />
+<text x="220.0" y="555.5" text-anchor="middle" font-family="Arial" font-size="25" font-weight="normal" fill="#17202a">«object»; validate(record)</text>
+<text x="220.0" y="589.5" text-anchor="middle" font-family="Arial" font-size="25" font-weight="normal" fill="#17202a">→ List&lt;RecordValidationError&gt;</text>
+<line x1="410" y1="520" x2="500" y2="520" stroke="#40546a" stroke-width="3" />
+<polygon points="500,520 483.42090210794805,527.0095301615557 483.42090210794805,512.9904698384443" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<rect x="1190" y="440" width="380" height="170" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<text x="1380.0" y="489.86" text-anchor="middle" font-family="Arial" font-size="29" font-weight="bold" fill="#17202a">RecordDates</text>
+<line x1="1190" y1="518" x2="1570" y2="518" stroke="#40546a" stroke-width="3" />
+<text x="1380.0" y="555.34" text-anchor="middle" font-family="Arial" font-size="26" font-weight="normal" fill="#17202a">«object»; parse(text)</text>
+<text x="1380.0" y="590.34" text-anchor="middle" font-family="Arial" font-size="26" font-weight="normal" fill="#17202a">isSupported(date); formatter</text>
+<rect x="30" y="750" width="700" height="200" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<text x="380.0" y="801.22" text-anchor="middle" font-family="Arial" font-size="33" font-weight="bold" fill="#17202a">RecordsViewModel</text>
+<line x1="30" y1="828" x2="730" y2="828" stroke="#40546a" stroke-width="3" />
+<text x="380.0" y="879.7" text-anchor="middle" font-family="Arial" font-size="30" font-weight="normal" fill="#17202a">records: StateFlow&lt;RecordsUiState&gt;</text>
+<text x="380.0" y="918.7" text-anchor="middle" font-family="Arial" font-size="30" font-weight="normal" fill="#17202a">reload(); save(formId, record, isNew)</text>
+<rect x="870" y="750" width="700" height="200" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<text x="1220.0" y="800.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="bold" fill="#17202a">RecordRepository «interface»</text>
+<line x1="870" y1="828" x2="1570" y2="828" stroke="#40546a" stroke-width="3" />
+<text x="1220.0" y="880.02" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">observeRecords(): Flow&lt;List&lt;DocumentRecord&gt;&gt;</text>
+<text x="1220.0" y="917.02" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">suspend create(record); suspend update(record)</text>
+<line x1="730" y1="850" x2="870" y2="850" stroke="#40546a" stroke-width="3" stroke-dasharray="10 8"/>
+<polygon points="870,850 853.4209021079481,857.0095301615557 853.4209021079481,842.9904698384443" fill="#40546a" stroke="#40546a" stroke-width="3"/>
+<text x="800.0" y="834.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">використовує</text>
+<rect x="870" y="1070" width="700" height="200" rx="12" fill="#f5f7f9" stroke="#40546a" stroke-width="3"/>
+<text x="1220.0" y="1120.54" text-anchor="middle" font-family="Arial" font-size="31" font-weight="bold" fill="#17202a">RoomRecordRepository</text>
+<line x1="870" y1="1148" x2="1570" y2="1148" stroke="#40546a" stroke-width="3" />
+<text x="1220.0" y="1200.02" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">реалізує RecordRepository</text>
+<text x="1220.0" y="1237.02" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">RecordDao ↔ RecordEntity ↔ DocumentRecord</text>
+<line x1="1220" y1="1070" x2="1220" y2="950" stroke="#40546a" stroke-width="3" stroke-dasharray="10 8"/>
+<polygon points="1220,950 1227.0095301615556,966.5790978920519 1212.9904698384444,966.5790978920519" fill="white" stroke="#40546a" stroke-width="3"/>
+<text x="1220.0" y="994.52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="normal" fill="#17202a">реалізація</text>
+<text x="390" y="1069.38" text-anchor="middle" font-family="Arial" font-size="32" font-weight="normal" fill="#17202a">statusOn(today) — функція-розширення.</text>
+<text x="390" y="1110.38" text-anchor="middle" font-family="Arial" font-size="32" font-weight="normal" fill="#17202a">Обчислений статус не зберігається.</text>
+<text x="390" y="1151.38" text-anchor="middle" font-family="Arial" font-size="32" font-weight="normal" fill="#17202a">OCR-текст зберігається локально;</text>
+<text x="390" y="1192.38" text-anchor="middle" font-family="Arial" font-size="32" font-weight="normal" fill="#17202a">imagePath — резервне поле.</text>
+</svg>
