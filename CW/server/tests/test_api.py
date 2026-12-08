@@ -85,12 +85,13 @@ def test_concurrent_put_creates_one_complete_row(tmp_path):
         assert connection.execute("SELECT COUNT(*) FROM records").fetchone() == (1,)
 
 
-def test_failed_storage_returns_only_generic_message(tmp_path):
+@pytest.mark.parametrize("method", ["get", "put"])
+def test_failed_storage_returns_only_generic_message(tmp_path, method):
     path = tmp_path / "records.sqlite3"
     with TestClient(create_app(path)) as client:
         with closing(sqlite3.connect(path)) as connection, connection:
             connection.execute("DROP TABLE records")
-        response = client.get(RECORD_PATH)
+        response = client.request(method, RECORD_PATH, **({"json": BILL} if method == "put" else {}))
         assert response.status_code == 503
         assert response.json() == {"detail": "Record storage unavailable"}
         assert client.get("/health").status_code == 200
